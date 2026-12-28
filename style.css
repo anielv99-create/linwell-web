@@ -110,3 +110,12 @@ li { margin: 6px 0; }
 .foot { border-top: 1px solid var(--border); padding: 20px 0 32px; color: var(--muted); }
 .foot p { margin: 4px 0; }
 .small { font-size: 14px; }
+
+/* getlinwell.com/get: descargar la app */
+.stores { display: grid; gap: 12px; margin: 20px 0; max-width: 420px; }
+.store { display: block; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--brand-600); color: var(--brand-600); text-decoration: none; font-weight: 700; text-align: center; }
+.store small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.store:hover { background: var(--note); }
+html[data-os="android"] #get-android, html[data-os="ios"] #get-ios { background: var(--brand-600); color: #fff; }
+html[data-os="android"] #get-android small, html[data-os="ios"] #get-ios small { color: #e6ecff; }
+.status { font-weight: 600; min-height: 1.5em; }
