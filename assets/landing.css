@@ -95,8 +95,6 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
 .nav .nav-lang { display: none; }
 .lang { color: var(--text); text-decoration: none; font-weight: 550; font-size: 13.5px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .7); transition: border-color .2s, background-color .2s; }
 .lang:hover { border-color: #CCD5E8; background: #fff; }
-.dl { display: inline-flex; align-items: center; min-height: 40px; padding: 0 17px; border-radius: 999px; background: var(--text); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 6px 16px -6px rgba(14, 23, 48, .45); transition: transform .3s var(--ease), background-color .2s; }
-.dl:hover { background: var(--brand-700); transform: translateY(-1px); }
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .8); padding: 0; cursor: pointer; color: var(--text); }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 17px; height: 1.6px; border-radius: 2px; background: currentColor; margin: 0 auto; transition: transform .4s var(--ease), background-color .2s; }
 .menu-btn span { position: relative; }
@@ -119,7 +117,6 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
   }
   .js .top.is-open .nav { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s; }
   .js .nav a { padding: 13px 14px; font-size: 16px; border-radius: 14px; color: var(--text); }
-  .dl { min-height: 44px; padding: 0 16px; }
   html:not(.js) .top-in { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; }
   html:not(.js) .nav { order: 3; width: 100%; overflow-x: auto; }
 }
@@ -594,14 +591,18 @@ html:not(.js) .sys-notif, .n-on .sys-notif { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .js .end-art .cp { transform: none; } }
 
 /* Columnas del pie dentro del mismo bloque azul, separadas por una línea fina */
-.end-cols { display: grid; gap: 26px; margin-top: 52px; padding-top: 34px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14.5px; }
-@media (min-width: 700px) { .end-cols { grid-template-columns: 1fr 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
+.end-cols { display: grid; grid-template-columns: 1fr 1fr 1.12fr; column-gap: 12px; row-gap: 22px; align-items: start; margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 13.5px; }
+.f-brand { grid-column: 1 / -1; }
+@media (min-width: 700px) { .end-cols { column-gap: 26px; font-size: 14.5px; margin-top: 52px; padding-top: 34px; } }
 @media (min-width: 1024px) { .end-cols { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; } .f-brand { grid-column: auto; } }
-.end .brand { color: #fff; font-size: 17px; margin: 0; }
+@media (max-width: 699px) { .end > .wrap { padding-left: 16px; padding-right: 16px; } }
+.end .brand { color: #fff; font-size: 17px; margin: 0; min-height: 0; }
 .f-brand p { margin: 8px 0 0; color: #C7D2EE; max-width: 320px; }
-.f-col h3 { font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #9FB2E0; }
-.f-col ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.f-col a { display: inline-flex; align-items: center; min-height: 44px; color: #EEF2FC; text-decoration: none; font-weight: 500; }
+.f-col { min-width: 0; }
+.f-col h3 { margin: 0; font-size: 11px; line-height: 16px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #9FB2E0; }
+.f-col ul { list-style: none; margin: 2px 0 0; padding: 0; }
+/* zona táctil de 44 px por enlace, sin espacio extra entre uno y otro */
+.f-col a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.3; color: #EEF2FC; text-decoration: none; font-weight: 500; overflow-wrap: break-word; }
 .f-col a:hover { color: #9DBBFF; }
-@media (min-width: 1024px) { .f-col a { min-height: 36px; } }
+@media (min-width: 700px) { .f-col h3 { font-size: 12px; letter-spacing: .14em; } .f-col ul { margin-top: 6px; } }
 .f-copy { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12.5px; color: #B3C0E0; }
