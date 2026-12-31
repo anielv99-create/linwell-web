@@ -24,19 +24,20 @@
   <div class="wrap top-in">
     <a class="brand" href="./" aria-label="Linwell, home"><img src="assets/img/logo-64.webp" alt="" width="30" height="30">Linwell</a>
     <nav class="nav" id="nav" aria-label="Linwell">
-      <a href="./" aria-current="page">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="delete-account.html">Delete account</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-lang" href="es/" hreflang="es" lang="es">Español</a>
     </nav>
     <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
+    <a class="dl" href="#download">Download</a>
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false"><span></span><b class="sr-only">Menu</b></button>
   </div>
 </header>
 
 <main id="main">
 
-<!-- Hero: texto a la izquierda, teléfono a la derecha y mapa vivo dibujado detrás -->
+<!-- Hero: Leo va en camino, llega a Trabajo, llega el aviso y la lista cambia (landing.js) -->
 <section class="hero" data-pause>
   <div class="hero-bg" aria-hidden="true">
     <div class="light l1"></div><div class="light l2"></div>
@@ -53,17 +54,24 @@
             </defs>
             <g id="streets"></g>
             <path id="route" fill="none" stroke="rgba(13,95,230,.16)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-            <path id="trail-old" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
-            <path id="trail" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
-            <g id="car" transform="translate(250 540)">
-              <svg id="car-sprite" x="-28" y="-28" width="56" height="56" viewBox="0 0 128 128"><image href="assets/img/car-sprites.webp" width="1536" height="768"/></svg>
+            <g id="work" transform="translate(-100 -100)">
+              <circle class="work-geo" r="38" fill="rgba(13,95,230,.1)" stroke="#0D5FE6" stroke-width="1.6" stroke-dasharray="5 5"/>
+              <circle class="work-ring" r="38" fill="none" stroke="#0D5FE6" stroke-width="2"/>
+              <g transform="translate(0 -46)"><rect x="-17" y="-17" width="34" height="34" rx="11" fill="#2F6BFF"/><g transform="translate(-9 -9) scale(.82)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="6" width="19" height="14" rx="2.6"/><path d="M7.5 6V4.2A1.7 1.7 0 0 1 9.2 2.5h3.6a1.7 1.7 0 0 1 1.7 1.7V6M1.5 12h19"/></g></g>
             </g>
-            <g id="bubble" transform="translate(250 500)">
-              <g transform="translate(-64 -24)" filter="url(#bub-shadow)">
-                <rect width="128" height="34" rx="17" fill="#fff" stroke="#E3E9F5"/>
-                <path d="M58 33.5l6 6 6-6z" fill="#fff"/>
-                <image href="assets/img/leo-avatar.webp" x="4" y="4" width="26" height="26" clip-path="url(#av-clip)"/>
-                <text id="mph" class="mph" x="38" y="21.5" data-name="Leo">Leo · 24 mph</text>
+            <g id="story">
+              <path id="trail" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
+              <path id="trail2" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
+              <g id="car" transform="translate(250 540)">
+                <svg id="car-sprite" x="-28" y="-28" width="56" height="56" viewBox="0 0 128 128"><image href="assets/img/car-sprites.webp" width="1536" height="768"/></svg>
+              </g>
+              <g id="bubble" transform="translate(250 500)">
+                <g id="bubble-in" transform="translate(-64 -24)" filter="url(#bub-shadow)">
+                  <rect id="bub-bg" width="128" height="34" rx="17" fill="#fff" stroke="#E3E9F5"/>
+                  <path id="bub-tip" d="M58 33.5l6 6 6-6z" fill="#fff"/>
+                  <image href="assets/img/leo-avatar.webp" x="4" y="4" width="26" height="26" clip-path="url(#av-clip)"/>
+                  <text id="mph" class="mph" x="38" y="21.5" data-name="Leo" data-at="Leo · At Work">Leo · 24 mph</text>
+                </g>
               </g>
             </g>
           </svg>
@@ -77,10 +85,10 @@
         <span class="pill">Family location sharing</span>
         <h1 class="h1">
           <span class="w name" style="--i:0">Linwell</span><span class="br"></span>
-          <span class="w" style="--i:1">Your</span> <span class="w" style="--i:2">family,</span> <em class="w serif" style="--i:3">close</em> <span class="w" style="--i:4">by.</span>
+          <span class="w" style="--i:1">Your</span> <span class="w" style="--i:2">family,</span> <span class="nw"><em class="w serif" style="--i:3">close</em> <span class="w" style="--i:4">by.</span></span>
         </h1>
         <p class="lead">Linwell lets family members see each other on a map, get arrival and departure notices, speed and SOS alerts, and talk in a family chat.</p>
-        <div class="cta">
+        <div class="cta ">
           <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
           <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
@@ -94,6 +102,7 @@
           <div class="phone">
             <div class="screen">
               <img src="assets/img/map-en-800.webp" srcset="assets/img/map-en-400.webp 400w, assets/img/map-en-800.webp 800w" sizes="(min-width: 761px) 300px, 70vw" width="800" height="1778" alt="Linwell family map with the Rivera Family: three members and their places on a map of New York." fetchpriority="high">
+              <div class="scr-live" aria-hidden="true"><span class="scr-a"><span class="scr-chip">Driving</span></span><span class="scr-b">Arrives at Work in ~2 min</span></div>
               <div class="screen-shine"></div>
             </div>
           </div>
@@ -109,9 +118,8 @@
   </div>
 </section>
 
-<!-- Funciones: bento -->
-<section class="section features" data-pause>
-  <div class="light l1" aria-hidden="true"></div>
+<!-- Funciones: cuatro tarjetas con los dibujos de bienvenida de la app y un estado real pequeño -->
+<section class="section features tint" id="features" data-pause>
   <div class="wrap">
     <div class="head">
       <span class="pill reveal">What Linwell does</span>
@@ -120,57 +128,82 @@
     <div class="bento">
       <div class="tilt reveal c-map" data-tilt="0">
         <article class="card card--blue">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">01</span></div>
-          <div class="viz art art-map"><svg class="art-svg" viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell welcome illustration: Leo driving on the map, Ana and Manuel at home."><defs><filter id="maenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="maenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="maencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="maenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#maenmb" transform="translate(0 0) scale(-1 1)"/><use href="#maenmb" transform="translate(684 0) scale(-1 1)"/><path d="M70 210C90 180 120 160 147 150S200 128 230 123" stroke="#2F6BFF" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><g class="pin " filter="url(#maenpin)"><path d="M59 239L77 239L68 250Z" fill="#FFFFFF"/><circle cx="68" cy="210.0" r="32.0" fill="#FFFFFF"/><clipPath id="maenc1"><circle cx="68" cy="210.0" r="28.0"/></clipPath><image href="assets/img/av-ana-160.webp" x="40.0" y="182" width="56" height="56" clip-path="url(#maenc1)" preserveAspectRatio="xMidYMid slice"/></g><g><g class="pin " filter="url(#maenpin)"><path d="M249 323L267 323L258 334Z" fill="#FFFFFF"/><circle cx="258" cy="294.0" r="32.0" fill="#FFFFFF"/><clipPath id="maenc2"><circle cx="258" cy="294.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="230.0" y="266" width="56" height="56" clip-path="url(#maenc2)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#maenpill)"><rect x="218.5" y="341" width="79.0" height="25.0" rx="12.5" fill="#fff"/><circle cx="231.5" cy="353.5" r="4" fill="#16A34A"/><text x="241.5" y="357.8" font-size="12" font-weight="600" fill="#0F172A">At Home</text></g></g><g class="leo-go"><g filter="url(#maenpill)"><rect x="195.3" y="18" width="121.4" height="27.0" rx="13.5" fill="#fff"/><circle cx="209.3" cy="31.5" r="4" fill="#2F6BFF"/><text x="219.3" y="35.8" font-size="12" font-weight="600" fill="#0F172A">Leo · Driving</text></g><circle class="ring" cx="256" cy="75.0" r="22" fill="none" stroke="#2F6BFF" stroke-width="2.5"/><g class="pin " filter="url(#maenpin)"><path d="M249 94.0L263 94.0L256 103.0Z" fill="#2F6BFF"/><circle cx="256" cy="75.0" r="22.0" fill="#2F6BFF"/><clipPath id="maenc3"><circle cx="256" cy="75.0" r="19.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="237.0" y="56.0" width="38" height="38" clip-path="url(#maenc3)" preserveAspectRatio="xMidYMid slice"/></g><svg x="222" y="82.0" width="68" height="68" viewBox="768 128 128 128"><image href="assets/img/car-sprites.webp" width="1536" height="768"/></svg></g></svg></div>
+          <span class="state" style="--c:#7CF0B5"><span class="dot"></span>Leo · on the way</span>
+          <div class="viz art art-map"><svg class="art-svg " viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell welcome illustration: Leo driving on the map, Ana and Manuel at home."><defs><filter id="maenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="maenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="maencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="maenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#maenmb" transform="translate(0 0) scale(-1 1)"/><use href="#maenmb" transform="translate(684 0) scale(-1 1)"/><path d="M70 210C90 180 120 160 147 150S200 128 230 123" stroke="#2F6BFF" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><g class="hop"><g class="pin " filter="url(#maenpin)"><path d="M59 239L77 239L68 250Z" fill="#FFFFFF"/><circle cx="68" cy="210.0" r="32.0" fill="#FFFFFF"/><clipPath id="maenc1"><circle cx="68" cy="210.0" r="28.0"/></clipPath><image href="assets/img/av-ana-160.webp" x="40.0" y="182" width="56" height="56" clip-path="url(#maenc1)" preserveAspectRatio="xMidYMid slice"/></g></g><g class="hop h2"><g class="pin " filter="url(#maenpin)"><path d="M249 323L267 323L258 334Z" fill="#FFFFFF"/><circle cx="258" cy="294.0" r="32.0" fill="#FFFFFF"/><clipPath id="maenc2"><circle cx="258" cy="294.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="230.0" y="266" width="56" height="56" clip-path="url(#maenc2)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#maenpill)"><rect x="218.5" y="341" width="79.0" height="25.0" rx="12.5" fill="#fff"/><circle cx="231.5" cy="353.5" r="4" fill="#16A34A"/><text x="241.5" y="357.8" font-size="12" font-weight="600" fill="#0F172A">At Home</text></g></g><g class="leo-go"><g filter="url(#maenpill)"><rect x="195.3" y="18" width="121.4" height="27.0" rx="13.5" fill="#fff"/><circle cx="209.3" cy="31.5" r="4" fill="#2F6BFF"/><text x="219.3" y="35.8" font-size="12" font-weight="600" fill="#0F172A">Leo · Driving</text></g><circle class="ring" cx="256" cy="75.0" r="22" fill="none" stroke="#2F6BFF" stroke-width="2.5"/><g class="pin " filter="url(#maenpin)"><path d="M249 94.0L263 94.0L256 103.0Z" fill="#2F6BFF"/><circle cx="256" cy="75.0" r="22.0" fill="#2F6BFF"/><clipPath id="maenc3"><circle cx="256" cy="75.0" r="19.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="237.0" y="56.0" width="38" height="38" clip-path="url(#maenc3)" preserveAspectRatio="xMidYMid slice"/></g><svg x="222" y="82.0" width="68" height="68" viewBox="768 128 128 128"><image href="assets/img/car-sprites.webp" width="1536" height="768"/></svg></g></svg></div>
           <h3>Live family map</h3>
-          <p>See each other on a map and get notices when someone arrives at or leaves a place like “Home”.</p>
+          <p>Know where everyone is in real time, without having to call or text.</p>
         </article>
       </div>
       <div class="tilt reveal c-sos" data-tilt="1">
-        <article class="card">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">02</span></div>
-          <div class="viz art"><svg class="art-svg" viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell welcome illustration: Manuel sent an SOS and the family sees it on the map."><defs><filter id="saenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="saenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="saencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="saenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#saenmb" transform="translate(0 0) scale(-1 1)"/><use href="#saenmb" transform="translate(684 0) scale(-1 1)"/><circle cx="171" cy="268" r="120" fill="#E5484D" fill-opacity=".07"/><circle cx="171" cy="268" r="86" fill="#E5484D" fill-opacity=".1"/><circle cx="171" cy="268" r="54" fill="#E5484D" fill-opacity=".16"/><circle class="wave" cx="171" cy="268" r="120" fill="#E5484D"/><circle class="wave w2" cx="171" cy="268" r="120" fill="#E5484D"/><g class="pin " filter="url(#saenpin)"><path d="M158 275L176 275L167 286Z" fill="#E5484D"/><circle cx="167" cy="246.0" r="32.0" fill="#E5484D"/><clipPath id="saenc1"><circle cx="167" cy="246.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="139.0" y="218" width="56" height="56" clip-path="url(#saenc1)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#saenpill)"><rect x="130" y="362" width="120.0" height="30" rx="15" fill="#E5484D"/></g><circle cx="148" cy="377" r="4" fill="#fff"/><text x="158" y="381.6" font-size="13" font-weight="700" fill="#fff">SOS active</text><g filter="url(#saencard)"><rect x="14" y="22" width="314" height="73" rx="18" fill="#fff" fill-opacity=".97"/></g><rect x="28" y="40.5" width="36" height="36" rx="10" fill="#E5484D"/><text x="46" y="62.4" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing=".3">SOS</text><text x="76" y="45" font-size="12" font-weight="500" fill="#64748B">Linwell</text><text x="314" y="45" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">now</text><text x="76" y="64" font-size="15" font-weight="700" fill="#0F172A">Manuel sent an SOS</text><text x="76" y="81" font-size="12.5" fill="#475569">Tap to see their location on the map</text></svg></div>
+        <article class="card ">
+          <span class="state" style="--c:#E5484D"><span class="dot"></span>SOS active</span>
+          <div class="viz art"><svg class="art-svg " viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell welcome illustration: Manuel sent an SOS and the family sees it on the map."><defs><filter id="saenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="saenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="saencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="saenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#saenmb" transform="translate(0 0) scale(-1 1)"/><use href="#saenmb" transform="translate(684 0) scale(-1 1)"/><circle cx="171" cy="268" r="120" fill="#E5484D" fill-opacity=".07"/><circle cx="171" cy="268" r="86" fill="#E5484D" fill-opacity=".1"/><circle cx="171" cy="268" r="54" fill="#E5484D" fill-opacity=".16"/><circle class="wave" cx="171" cy="268" r="120" fill="#E5484D"/><circle class="wave w2" cx="171" cy="268" r="120" fill="#E5484D"/><g class="hop"><g class="pin " filter="url(#saenpin)"><path d="M158 275L176 275L167 286Z" fill="#E5484D"/><circle cx="167" cy="246.0" r="32.0" fill="#E5484D"/><clipPath id="saenc1"><circle cx="167" cy="246.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="139.0" y="218" width="56" height="56" clip-path="url(#saenc1)" preserveAspectRatio="xMidYMid slice"/></g></g><g filter="url(#saenpill)"><rect x="130" y="362" width="120.0" height="30" rx="15" fill="#E5484D"/></g><circle cx="148" cy="377" r="4" fill="#fff"/><text x="158" y="381.6" font-size="13" font-weight="700" fill="#fff">SOS active</text><g class="notice "><g filter="url(#saencard)"><rect x="14" y="22" width="314" height="73" rx="18" fill="#fff" fill-opacity=".97"/></g><rect x="28" y="40.5" width="36" height="36" rx="10" fill="#E5484D"/><text x="46" y="62.4" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing=".3">SOS</text><text x="76" y="45" font-size="12" font-weight="500" fill="#64748B">Linwell</text><text x="314" y="45" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">now</text><text x="76" y="64" font-size="15" font-weight="700" fill="#0F172A">Manuel sent an SOS</text><text x="76" y="81" font-size="12.5" fill="#475569">Tap to see their location on the map</text></g></svg></div>
           <h3>SOS and alerts</h3>
           <p>Send an SOS to your family and receive speed, low-battery and weather alerts.</p>
         </article>
       </div>
       <div class="tilt reveal c-chat" data-tilt="2">
         <article class="card card--glass">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">03</span></div>
-          <div class="viz chat-viz"><div class="chat" role="img" aria-label="Linwell family chat with messages from Ana, Manuel and Leo."><div class="m o" style="--i:0"><img class="av" src="assets/img/av-ana-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm ana">Ana</b><span>Good morning, family! All good?</span><time>9:05 AM</time></div></div><div class="m o" style="--i:1"><img class="av" src="assets/img/av-manuel-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm manuel">Manuel</b><span>Going to the park with Toby</span><time>9:40 AM</time></div></div><div class="m o" style="--i:2"><span class="av"></span><div class="b ph"><img src="assets/img/toby-360.webp" alt="" width="360" height="360" loading="lazy"><time>9:40 AM</time></div></div><div class="m me" style="--i:3"><div class="b"><span>📍 My location</span><small>Tap to open in maps</small><time>9:41 AM <svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.2 7 17.5 16.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 16.4 12.3 17.5 21.8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></time></div></div><div class="m o" style="--i:4"><img class="av" src="assets/img/av-ana-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm ana">Ana</b><span>Perfect, see you this afternoon</span><time>9:42 AM</time></div></div></div></div>
+          <span class="state" style="--c:#2563EB"><span class="dot"></span>3 messages</span>
+          <div class="viz chat-viz"><div class="chat" role="img" aria-label="Linwell family chat with messages from Ana, Manuel and Leo."><div class="m o"><img class="av" src="assets/img/av-ana-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm ana">Ana</b><span>Good morning, family! All good?</span><time>9:05 AM</time></div></div><div class="m o"><img class="av" src="assets/img/av-manuel-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm manuel">Manuel</b><span>Going to the park with Toby</span><time>9:40 AM</time></div></div><div class="m o"><span class="av"></span><div class="b ph"><img src="assets/img/toby-360.webp" alt="" width="360" height="360" loading="lazy"><time>9:40 AM</time></div></div><div class="m me"><div class="b"><span>📍 My location</span><small>Tap to open in maps</small><time>9:41 AM <svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.2 7 17.5 16.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 16.4 12.3 17.5 21.8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></time></div></div><div class="m o last"><img class="av" src="assets/img/av-ana-160.webp" alt="" width="30" height="30" loading="lazy"><div class="b"><b class="nm ana">Ana</b><span>Perfect, see you this afternoon</span><time>9:42 AM</time></div></div></div></div>
           <h3>Family chat</h3>
           <p>Talk with your family, share photos and send your location in a message.</p>
         </article>
       </div>
-      <div class="tilt reveal c-priv" data-tilt="3">
-        <article class="card">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">04</span></div>
-          <div class="viz art"><svg class="art-svg" viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell welcome illustration: Ana, Leo and Manuel on the map and the Share my location switch."><defs><filter id="paenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="paenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="paencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="paenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#paenmb" transform="translate(0 0) scale(-1 1)"/><use href="#paenmb" transform="translate(684 0) scale(-1 1)"/><g class="pin bob b1" filter="url(#paenpin)"><path d="M63 211L81 211L72 222Z" fill="#FFFFFF"/><circle cx="72" cy="182.0" r="32.0" fill="#FFFFFF"/><clipPath id="paenc1"><circle cx="72" cy="182.0" r="28.0"/></clipPath><image href="assets/img/av-ana-160.webp" x="44.0" y="154" width="56" height="56" clip-path="url(#paenc1)" preserveAspectRatio="xMidYMid slice"/></g><g class="pin bob b2" filter="url(#paenpin)"><path d="M219 101L237 101L228 112Z" fill="#FFFFFF"/><circle cx="228" cy="72.0" r="32.0" fill="#FFFFFF"/><clipPath id="paenc2"><circle cx="228" cy="72.0" r="28.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="200.0" y="44" width="56" height="56" clip-path="url(#paenc2)" preserveAspectRatio="xMidYMid slice"/></g><g class="pin bob b3" filter="url(#paenpin)"><path d="M253 251L271 251L262 262Z" fill="#FFFFFF"/><circle cx="262" cy="222.0" r="32.0" fill="#FFFFFF"/><clipPath id="paenc3"><circle cx="262" cy="222.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="234.0" y="194" width="56" height="56" clip-path="url(#paenc3)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#paencard)"><rect x="14" y="322" width="314" height="82" rx="18" fill="#fff"/></g><rect x="30" y="343" width="40" height="40" rx="12" fill="#E8F7EE"/><g transform="translate(39 352)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" transform="scale(.917)"/><path d="M9 12l2 2 4-4" transform="scale(.917)"/></g><text x="82" y="352" font-size="15" font-weight="700" fill="#0F172A">Share my location</text><text x="82" y="370" font-size="12" fill="#64748B">Only with your family ·</text><text x="82" y="385" font-size="12" fill="#64748B">pause anytime</text><rect class="sw" x="264" y="349" width="48" height="28" rx="14" fill="#16A34A"/><circle class="sw-k" cx="298" cy="363" r="11" fill="#fff"/></svg></div>
-          <h3>Privacy first</h3>
-          <p>No ads, no marketing profiles, and we never sell your data. Each member can pause sharing, leave the family or delete their account at any time.</p>
+      <div class="tilt reveal c-place" data-tilt="3">
+        <article class="card ">
+          <span class="state" style="--c:#16A34A"><span class="dot"></span>Leo · at Work</span>
+          <div class="viz art"><svg class="art-svg " viewBox="0 0 342 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linwell illustration: Leo enters the Work place and the family gets the notice “Leo arrived at Work”."><defs><filter id="laenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="laenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="laencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><g id="laenmb"><rect width="342" height="440" fill="#EEF1F5"/><rect x="14" y="14" width="120" height="96" rx="10" fill="#E2E7EE"/><rect x="160" y="14" width="168" height="96" rx="10" fill="#E2E7EE"/><rect x="14" y="136" width="96" height="140" rx="10" fill="#D9EBDF"/><rect x="136" y="136" width="192" height="64" rx="10" fill="#E2E7EE"/><rect x="136" y="226" width="90" height="50" rx="10" fill="#E2E7EE"/><rect x="252" y="226" width="76" height="120" rx="10" fill="#E2E7EE"/><rect x="14" y="302" width="212" height="44" rx="10" fill="#E2E7EE"/><rect x="14" y="372" width="140" height="56" rx="10" fill="#E2E7EE"/><rect x="180" y="372" width="148" height="56" rx="10" fill="#DCE6F3"/><path d="M0 123H342M0 289H342M0 359H342M147 0V440M123 123V359M239 213V440M123 213H342" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 123H342M147 0V440" stroke="#F6D88B" stroke-width="3" fill="none" opacity=".8"/></g><use href="#laenmb" transform="translate(0 0) scale(-1 1)"/><use href="#laenmb" transform="translate(684 0) scale(-1 1)"/><circle class="geo" cx="232" cy="300" r="78" fill="#2F6BFF" fill-opacity=".14" stroke="#2F6BFF" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M40 400 C 80 380, 120 360, 147 330 S 172 298, 185 288" stroke="#2F6BFF" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><g filter="url(#laenpill)"><rect x="210" y="278" width="44" height="44" rx="14" fill="#2F6BFF"/></g><g transform="translate(221 289)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="6" width="19" height="14" rx="2.6"/><path d="M7.5 6V4.2A1.7 1.7 0 0 1 9.2 2.5h3.6a1.7 1.7 0 0 1 1.7 1.7V6M1.5 12h19"/></g><g filter="url(#laenpill)"><rect x="208.6" y="328" width="46.9" height="25.0" rx="12.5" fill="#fff"/><text x="218.6" y="344.8" font-size="12" font-weight="700" fill="#0F172A">Work</text></g><g class="walk"><g class="hop"><g class="pin " filter="url(#laenpin)"><path d="M172 263L190 263L181 274Z" fill="#2F6BFF"/><circle cx="181" cy="236.0" r="30.0" fill="#2F6BFF"/><clipPath id="laenc1"><circle cx="181" cy="236.0" r="26.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="155.0" y="210" width="52" height="52" clip-path="url(#laenc1)" preserveAspectRatio="xMidYMid slice"/></g></g></g><g class="notice arrive"><g filter="url(#laencard)"><rect x="14" y="22" width="314" height="73" rx="18" fill="#fff" fill-opacity=".97"/></g><rect x="28" y="40.5" width="36" height="36" rx="10" fill="#2F6BFF"/><g transform="translate(37 49.5) scale(.75)" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></g><text x="76" y="45" font-size="12" font-weight="500" fill="#64748B">Linwell</text><text x="314" y="45" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">now</text><text x="76" y="64" font-size="15" font-weight="700" fill="#0F172A">Leo arrived at Work</text><text x="76" y="81" font-size="12.5" fill="#475569">Just now</text></g></svg></div>
+          <h3>Places and alerts</h3>
+          <p>Create Places like Home or Work and get an alert on arrival or departure.</p>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Franja: frases de marca (grande) y funciones (pequeña), en sentidos contrarios -->
+<!-- Franja: frases de marca en una sola línea -->
 <section class="band" data-pause aria-label="Linwell: your family, always close">
   <div class="marquee m1">
-    <div class="marquee-track"><span class="bp"><span class="bp-t">Your family, <span class="blue"><em class="serif">always</em> close</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">Knowing they <span class="blue">got there <em class="serif">safe</em></span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">Your location, <span class="blue"><em class="serif">only</em> for your family</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">No ads. <span class="blue">We <em class="serif">never</em> sell your data</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">SOS, <span class="blue">one <em class="serif">tap</em> away</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span></div>
-    <div class="marquee-track" aria-hidden="true"><span class="bp"><span class="bp-t">Your family, <span class="blue"><em class="serif">always</em> close</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">Knowing they <span class="blue">got there <em class="serif">safe</em></span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">Your location, <span class="blue"><em class="serif">only</em> for your family</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">No ads. <span class="blue">We <em class="serif">never</em> sell your data</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span><span class="bp"><span class="bp-t">SOS, <span class="blue">one <em class="serif">tap</em> away</span></span><img src="assets/img/logo-64.webp" alt="" width="40" height="40" loading="lazy"></span></div>
+    <div class="marquee-track"><span class="bp"><span class="bp-t">Your family, <span class="blue"><em class="serif">always</em> close</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">Knowing they <span class="blue">got there <em class="serif">safe</em></span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">Your location, <span class="blue"><em class="serif">only</em> for your family</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">No ads. <span class="blue">We <em class="serif">never</em> sell your data</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">SOS, <span class="blue">one <em class="serif">tap</em> away</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span></div>
+    <div class="marquee-track" aria-hidden="true"><span class="bp"><span class="bp-t">Your family, <span class="blue"><em class="serif">always</em> close</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">Knowing they <span class="blue">got there <em class="serif">safe</em></span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">Your location, <span class="blue"><em class="serif">only</em> for your family</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">No ads. <span class="blue">We <em class="serif">never</em> sell your data</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span><span class="bp"><span class="bp-t">SOS, <span class="blue">one <em class="serif">tap</em> away</span></span><img src="assets/img/logo-64.webp" alt="" width="48" height="48" loading="lazy"></span></div>
   </div>
-  <div class="marquee m2" aria-hidden="true">
-    <div class="marquee-track"><span class="bs">LIVE FAMILY MAP</span><i>·</i><span class="bs">SOS</span><i>·</i><span class="bs">PLACES</span><i>·</i><span class="bs">DRIVING SUMMARY</span><i>·</i><span class="bs">FAMILY CHAT</span><i>·</i><span class="bs">LIVE FAMILY MAP</span><i>·</i><span class="bs">SOS</span><i>·</i><span class="bs">PLACES</span><i>·</i><span class="bs">DRIVING SUMMARY</span><i>·</i><span class="bs">FAMILY CHAT</span><i>·</i></div>
-    <div class="marquee-track"><span class="bs">LIVE FAMILY MAP</span><i>·</i><span class="bs">SOS</span><i>·</i><span class="bs">PLACES</span><i>·</i><span class="bs">DRIVING SUMMARY</span><i>·</i><span class="bs">FAMILY CHAT</span><i>·</i><span class="bs">LIVE FAMILY MAP</span><i>·</i><span class="bs">SOS</span><i>·</i><span class="bs">PLACES</span><i>·</i><span class="bs">DRIVING SUMMARY</span><i>·</i><span class="bs">FAMILY CHAT</span><i>·</i></div>
+</section>
+
+<!-- Cómo funciona: tres pasos (textos de la app: circle-setup.tsx y family.tsx) -->
+<section class="section how" id="how-it-works">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill reveal">How it works</span>
+      <h2 class="h2" data-lines>Ready in <em class="serif">three</em> steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal" style="--d:0ms">
+        <div class="step-viz v1" aria-hidden="true"><img src="assets/img/logo-64.webp" alt="" width="56" height="56" loading="lazy"><span class="v1-ring"></span></div>
+        <span class="step-n">1</span>
+        <h3>Create your family</h3>
+        <p>Download Linwell, create your account and create your family. You’ll be the admin and decide who sees whom.</p>
+      </li>
+      <li class="step reveal" style="--d:110ms">
+        <div class="step-viz v2" aria-hidden="true"><span class="code-l">Invite code</span><span class="code"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="join">Join with a code</span></div>
+        <span class="step-n">2</span>
+        <h3>Invite them with a code</h3>
+        <p>Share your invite code. Each person downloads Linwell (Android or iPhone), creates their account, chooses “Join with a code” and enters it.</p>
+      </li>
+      <li class="step reveal" style="--d:220ms">
+        <div class="step-viz v3" aria-hidden="true"><img src="assets/img/av-manuel-160.webp" alt="" width="40" height="40" loading="lazy"><span class="who"><b>Manuel</b><span class="sw-h"><i></i></span></span><span class="ok">Approve</span></div>
+        <span class="step-n">3</span>
+        <h3>Approve and choose who sees whom</h3>
+        <p>Only approve people you know. Until approved, they can’t see anyone. Then turn on the people each one will see on the map.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- Cada miembro: la ficha de Leo -->
-<section class="section leo">
+<section class="section leo tint">
   <div class="wrap">
     <div class="leo-box reveal">
-      <div class="light" aria-hidden="true"></div>
       <div class="leo-copy copy">
         <span class="pill">Each member</span>
         <h2 class="h2" data-lines>When they <em class="serif">urgently</em> need to reach you</h2>
@@ -188,9 +221,10 @@
   <div class="wrap">
     <div class="hand-grid">
       <div class="hand-visual">
-        <div class="light" aria-hidden="true"></div>
+        <div class="hand-light" aria-hidden="true"></div>
+        <div class="hand-contact" aria-hidden="true"></div>
         <div class="hand-move" data-parallax>
-          <img src="assets/img/hand-summary-800.webp" srcset="assets/img/hand-summary-520.webp 520w, assets/img/hand-summary-800.webp 800w" sizes="(min-width: 900px) 440px, 78vw" width="800" height="1250" alt="A hand holding a phone with the Linwell driving summary for the Rivera Family: 13% Safe this week, 67.7 mi, 12 trips and no speeding." loading="lazy" decoding="async">
+          <img src="assets/img/hand-summary-800.webp" srcset="assets/img/hand-summary-520.webp 520w, assets/img/hand-summary-800.webp 800w" sizes="(min-width: 900px) 440px, 78vw" width="800" height="1250" alt="A hand holding a phone with the Linwell driving summary for the Rivera Family: 67.7 mi, 12 trips and no speeding this week." loading="lazy" decoding="async">
         </div>
         <div class="float-card reveal" aria-hidden="true">
           <img src="assets/img/logo-64.webp" alt="" width="34" height="34" loading="lazy">
@@ -199,39 +233,122 @@
       </div>
       <div class="hand-copy copy">
         <span class="pill reveal">Driving summary</span>
-        <h2 class="h2" data-lines>Driving summary for <span class="nw">the <em class="serif">admin</em></span></h2>
+        <h2 class="h2" data-lines>Driving summary for <span class="nw">your <em class="serif">family</em></span></h2>
         <p class="reveal">Trips, miles and speeding by day, week or month.</p>
+        <div class="range reveal" aria-hidden="true"><span>Day</span><span class=on>Week</span><span>Month</span></div>
+        <ul class="stats reveal"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.5h14M7 17.5V13l2-4.5h6l2 4.5v4.5M7 13h10" /><circle cx="8.5" cy="17.5" r="1.6"/><circle cx="15.5" cy="17.5" r="1.6"/></svg>Trips</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-8 13-8 16 0"/><path d="M12 18l4-5"/></svg>Miles</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Speeding</li></ul>
+        <p class="reveal small-p">People who can see you on the map can also see your driving summary.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Solo tu familia: privacidad (una sola vez) -->
-<section class="section privacy">
-  <div class="light l1" aria-hidden="true"></div>
+<!-- Solo tu familia: privacidad a ancho completo, con quién ve a quién -->
+<section class="section privacy tint" id="privacy" data-pause>
   <div class="wrap">
+    <div class="priv-grid">
+      <div class="priv-copy">
+        <span class="pill reveal">Only your family</span>
+        <h2 class="h2" data-lines>Your location is shown <em class="serif">only</em> to family members the admin has allowed</h2>
+        <p class="lead reveal">Enforced on our server, not just in the app.</p>
+        <div class="promises">
+        <p class="promise reveal" style="--d:0ms"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Routes are deleted automatically after 30 days.</p>
+        <p class="promise reveal" style="--d:90ms"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>We do not use your data for advertising and we never sell it.</p>
+        <p class="promise reveal" style="--d:180ms"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Every member can pause or stop sharing their location, leave the family or delete their account at any time.</p>
+        </div>
+      </div>
+      <div class="priv-art reveal"><svg class="who-svg" viewBox="0 0 520 440" role="img" aria-label="Illustration: Leo can see Ana on the map; whether he sees Manuel depends on the switch the admin turns on."><defs><filter id="pvenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="pvenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="pvencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><rect width="520" height="440" rx="28" fill="#EEF1F5"/><g fill="#E2E7EE"><rect x="18" y="18" width="150" height="110" rx="12"/><rect x="196" y="18" width="130" height="110" rx="12"/><rect x="354" y="18" width="148" height="110" rx="12"/><rect x="18" y="156" width="110" height="130" rx="12"/><rect x="354" y="156" width="148" height="70" rx="12"/><rect x="18" y="314" width="160" height="108" rx="12"/><rect x="354" y="254" width="148" height="168" rx="12"/></g><rect x="156" y="156" width="170" height="130" rx="12" fill="#D9EBDF"/><path d="M0 142H520M0 300H520M182 0V440M340 0V440" stroke="#fff" stroke-width="14" fill="none"/><path d="M170 250 L300 112" stroke="#2F6BFF" stroke-width="4" stroke-linecap="round" fill="none"/><path class="link-off" d="M190 262 L392 262" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 10" fill="none"/><path class="link-on" d="M190 262 L392 262" stroke="#2F6BFF" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(235 181)"><circle r="17" fill="#fff" stroke="#DCE6F8"/><path d="M-9 0c2.5-4.5 6-6.5 9-6.5s6.5 2 9 6.5c-2.5 4.5-6 6.5-9 6.5s-6.5-2-9-6.5z" fill="none" stroke="#2F6BFF" stroke-width="2"/><circle r="2.6" fill="#2F6BFF"/></g><g transform="translate(291 262)"><circle r="17" fill="#fff" stroke="#DCE6F8"/><g class="eye-on"><path d="M-9 0c2.5-4.5 6-6.5 9-6.5s6.5 2 9 6.5c-2.5 4.5-6 6.5-9 6.5s-6.5-2-9-6.5z" fill="none" stroke="#2F6BFF" stroke-width="2"/><circle r="2.6" fill="#2F6BFF"/></g><g class="eye-off"><path d="M-9 0c2.5-4.5 6-6.5 9-6.5s6.5 2 9 6.5c-2.5 4.5-6 6.5-9 6.5s-6.5-2-9-6.5z" fill="none" stroke="#94A3B8" stroke-width="2"/><path d="M-8 -8L8 8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></g></g><g class="pin hop" filter="url(#pvenpin)"><path d="M303 91L321 91L312 102Z" fill="#FFFFFF"/><circle cx="312" cy="62.0" r="32.0" fill="#FFFFFF"/><clipPath id="pvenc1"><circle cx="312" cy="62.0" r="28.0"/></clipPath><image href="assets/img/av-ana-160.webp" x="284.0" y="34" width="56" height="56" clip-path="url(#pvenc1)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#pvenpill)"><rect x="279.9" y="102" width="64.2" height="22.4" rx="11.2" fill="#fff"/><circle cx="292.9" cy="113.2" r="4" fill="#2F6BFF"/><text x="302.9" y="117.3" font-size="11.5" font-weight="700" fill="#0F172A">Admin</text></g><g class="pin " filter="url(#pvenpin)"><path d="M141 283L159 283L150 294Z" fill="#2F6BFF"/><circle cx="150" cy="250.0" r="36.0" fill="#2F6BFF"/><clipPath id="pvenc2"><circle cx="150" cy="250.0" r="32.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="118.0" y="218" width="64" height="64" clip-path="url(#pvenc2)" preserveAspectRatio="xMidYMid slice"/></g><g class="pin mn" filter="url(#pvenpin)"><path d="M411 287L429 287L420 298Z" fill="#FFFFFF"/><circle cx="420" cy="258.0" r="32.0" fill="#FFFFFF"/><clipPath id="pvenc3"><circle cx="420" cy="258.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="392.0" y="230" width="56" height="56" clip-path="url(#pvenc3)" preserveAspectRatio="xMidYMid slice"/></g><g filter="url(#pvencard)"><rect x="40" y="318" width="440" height="104" rx="20" fill="#fff"/></g><text x="62" y="346" font-size="15" font-weight="700" fill="#0F172A">Leo · Can see</text><text x="62" y="364" font-size="12" fill="#64748B">Turn on the people they will see on the map.</text><clipPath id="pvenr0"><circle cx="76" cy="394" r="14"/></clipPath><image href="assets/img/av-ana-160.webp" x="62" y="380" width="28" height="28" clip-path="url(#pvenr0)"/><text x="100" y="399" font-size="13.5" font-weight="600" fill="#0F172A">Ana</text><g class="sw-on"><rect class="trk" x="190" y="381" width="46" height="26" rx="13" fill="#16A34A"/><circle class="knb" cx="223" cy="394" r="10" fill="#fff"/></g><clipPath id="pvenr1"><circle cx="288" cy="394" r="14"/></clipPath><image href="assets/img/av-manuel-160.webp" x="274" y="380" width="28" height="28" clip-path="url(#pvenr1)"/><text x="312" y="399" font-size="13.5" font-weight="600" fill="#0F172A">Manuel</text><g class="sw-tg"><rect class="trk" x="402" y="381" width="46" height="26" rx="13" fill="#16A34A"/><circle class="knb" cx="435" cy="394" r="10" fill="#fff"/></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas frecuentes: respuestas tomadas de Privacy y Terms -->
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
     <div class="head">
-      <span class="pill reveal">Only your family</span>
-      <h2 class="h2" data-lines>Your location is shown <em class="serif">only</em> to family members the admin has allowed</h2>
-      <p class="lead reveal">Enforced on our server, not just in the app.</p>
+      <span class="pill reveal">FAQ</span>
+      <h2 class="h2" data-lines>Questions, <em class="serif">answered</em></h2>
     </div>
-    <div class="promises">
-      <p class="promise reveal"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Routes are deleted automatically after 30 days.</p>
-      <p class="promise reveal" style="--d:90ms"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>We do not use your data for advertising and we never sell it.</p>
+    <div class="qas">
+      <details class="qa reveal" style="--d:0ms">
+        <summary><span>Who can see my location?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>Your family’s admin can see your location and driving details. Other members can see you only if the admin allows it, and see speed and routes only with that permission. These rules are enforced on our server, not just in the app.</p><p class="src">From our <a href="privacy.html">Privacy Policy</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:60ms">
+        <summary><span>Can I pause sharing my location?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>Every member can pause or stop sharing their location, leave the family or delete their account at any time.</p><p class="src">From our <a href="terms.html">Terms</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:120ms">
+        <summary><span>Does it work on iPhone?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>On iPhone, Linwell asks iOS for location access “Always”, so your family can see you when Linwell is not open. If you choose “While Using the App”, your family may not see you while Linwell is closed.</p><p class="src">From our <a href="privacy.html">Privacy Policy</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:180ms">
+        <summary><span>How much does it cost?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>Linwell is free during the launch period. In the future, some features may require a paid plan. If that happens, we will let you know at least 30 days in advance. You will never be charged unless you agree to it first.</p><p class="src">From our <a href="terms.html">Terms</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:240ms">
+        <summary><span>How long are routes kept?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>Routes are kept for up to 30 days and then deleted automatically. Place arrivals and departures and speed alerts are kept for up to 90 days and then deleted automatically.</p><p class="src">From our <a href="privacy.html">Privacy Policy</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:240ms">
+        <summary><span>Who can use Linwell?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>You must be at least 18 years old to use Linwell, join a family or create one.</p><p class="src">From our <a href="privacy.html">Privacy Policy</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:240ms">
+        <summary><span>Does Linwell replace emergency services?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>Linwell does not replace emergency services. In an emergency, call 911. The SOS button alerts your family, not emergency services (outside the U.S., call your local emergency number).</p><p class="src">From our <a href="terms.html">Terms</a></p></div>
+      </details>
+      <details class="qa reveal" style="--d:240ms">
+        <summary><span>How do I delete my account?</span><i aria-hidden="true"></i></summary>
+        <div class="qa-a"><p>In the app: My settings → Delete account (at the bottom of the screen). If you don’t have the app installed, email <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a> with the subject “Delete my account” from your account’s email address and we will delete it within 30 days.</p><p class="src">From our <a href="delete-account.html">Delete account</a></p></div>
+      </details>
     </div>
+  </div>
+</section>
+
+<!-- Cierre: azul noche, nuestro mapa de fondo y los tres en Casa -->
+<section class="end" id="download" data-pause>
+  <svg class="end-map" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1440" height="640" fill="#0B1638"/><rect x="9" y="9" width="102" height="72" rx="6" fill="#102047"/><rect x="9" y="99" width="102" height="102" rx="6" fill="#12224F"/><rect x="9" y="219" width="102" height="72" rx="6" fill="#102047"/><rect x="9" y="309" width="102" height="102" rx="6" fill="#102047"/><rect x="9" y="429" width="102" height="82" rx="6" fill="#102047"/><rect x="9" y="529" width="102" height="122" rx="6" fill="#11204A"/><rect x="129" y="9" width="92" height="72" rx="6" fill="#11204A"/><rect x="129" y="219" width="92" height="72" rx="6" fill="#102047"/><rect x="129" y="309" width="92" height="102" rx="6" fill="#102047"/><rect x="129" y="429" width="92" height="82" rx="6" fill="#12224F"/><rect x="129" y="529" width="92" height="122" rx="6" fill="#102047"/><rect x="239" y="9" width="132" height="72" rx="6" fill="#102047"/><rect x="239" y="219" width="132" height="72" rx="6" fill="#11204A"/><rect x="239" y="429" width="132" height="82" rx="6" fill="#102047"/><rect x="389" y="9" width="72" height="72" rx="6" fill="#12224F"/><rect x="389" y="99" width="72" height="102" rx="6" fill="#11204A"/><rect x="389" y="219" width="72" height="72" rx="6" fill="#102047"/><rect x="389" y="309" width="72" height="102" rx="6" fill="#11204A"/><rect x="389" y="429" width="72" height="82" rx="6" fill="#12224F"/><rect x="389" y="529" width="72" height="122" rx="6" fill="#12224F"/><rect x="479" y="9" width="122" height="72" rx="6" fill="#11204A"/><rect x="479" y="99" width="122" height="102" rx="6" fill="#12224F"/><rect x="479" y="219" width="122" height="72" rx="6" fill="#102047"/><rect x="479" y="309" width="122" height="102" rx="6" fill="#11204A"/><rect x="479" y="429" width="122" height="82" rx="6" fill="#11204A"/><rect x="479" y="529" width="122" height="122" rx="6" fill="#12224F"/><rect x="619" y="9" width="132" height="72" rx="6" fill="#11204A"/><rect x="619" y="99" width="132" height="102" rx="6" fill="#11204A"/><rect x="619" y="219" width="132" height="72" rx="6" fill="#11204A"/><rect x="619" y="309" width="132" height="102" rx="6" fill="#102047"/><rect x="619" y="429" width="132" height="82" rx="6" fill="#11204A"/><rect x="619" y="529" width="132" height="122" rx="6" fill="#11204A"/><rect x="769" y="9" width="72" height="72" rx="6" fill="#12224F"/><rect x="769" y="99" width="72" height="102" rx="6" fill="#12224F"/><rect x="769" y="219" width="72" height="72" rx="6" fill="#12224F"/><rect x="769" y="309" width="72" height="102" rx="6" fill="#11204A"/><rect x="769" y="529" width="72" height="122" rx="6" fill="#11204A"/><rect x="859" y="99" width="122" height="102" rx="6" fill="#11204A"/><rect x="859" y="219" width="122" height="72" rx="6" fill="#11204A"/><rect x="859" y="309" width="122" height="102" rx="6" fill="#11204A"/><rect x="859" y="429" width="122" height="82" rx="6" fill="#11204A"/><rect x="859" y="529" width="122" height="122" rx="6" fill="#12224F"/><rect x="999" y="99" width="102" height="102" rx="6" fill="#11204A"/><rect x="999" y="309" width="102" height="102" rx="6" fill="#102047"/><rect x="999" y="429" width="102" height="82" rx="6" fill="#11204A"/><rect x="999" y="529" width="102" height="122" rx="6" fill="#12224F"/><rect x="1119" y="9" width="122" height="72" rx="6" fill="#102047"/><rect x="1119" y="99" width="122" height="102" rx="6" fill="#11204A"/><rect x="1119" y="429" width="122" height="82" rx="6" fill="#11204A"/><rect x="1119" y="529" width="122" height="122" rx="6" fill="#12224F"/><rect x="1259" y="9" width="92" height="72" rx="6" fill="#12224F"/><rect x="1259" y="309" width="92" height="102" rx="6" fill="#11204A"/><rect x="1259" y="529" width="92" height="122" rx="6" fill="#102047"/><rect x="1369" y="9" width="102" height="72" rx="6" fill="#102047"/><rect x="1369" y="99" width="102" height="102" rx="6" fill="#102047"/><rect x="1369" y="309" width="102" height="102" rx="6" fill="#102047"/><rect x="1369" y="529" width="102" height="122" rx="6" fill="#102047"/><path d="M760 300 Q980 260 1110 420 T1440 470" stroke="#1A2C63" stroke-width="22" fill="none"/><path d="M0 520 L520 0" stroke="#17295C" stroke-width="18" fill="none"/><ellipse cx="300" cy="380" rx="120" ry="70" fill="#0F2A4A"/></svg>
+  <div class="end-glow" aria-hidden="true"></div>
+  <div class="wrap end-grid">
+    <div class="end-copy">
+      <img class="end-logo reveal" src="assets/img/logo-64.webp" alt="" width="56" height="56" loading="lazy">
+      <h2 class="h2" data-lines>Your family, <em class="serif">always</em> close</h2>
+      <p class="reveal">Download Linwell and invite your family.</p>
+      <div class="cta reveal">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+          <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+            Try on iPhone<small>TestFlight beta</small>
+          </a>
+        </div>
+      <p class="fine reveal">Linwell for iPhone is in beta on TestFlight · For adults 18+ · Free during the launch period</p>
+    </div>
+    <div class="end-art reveal"><svg class="cluster" viewBox="0 0 380 330" role="img" aria-label="Ana, Leo and Manuel at Home on the Linwell map."><defs><filter id="clenpin" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity=".28"/></filter><filter id="clenpill" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity=".18"/></filter><filter id="clencard" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0F172A" flood-opacity=".22"/></filter></defs><circle cx="190" cy="196" r="118" fill="#2F6BFF" fill-opacity=".2" stroke="#7FA6FF" stroke-width="2.5" stroke-dasharray="7 7"/><circle class="c-ring" cx="190" cy="196" r="118" fill="none" stroke="#9DBBFF" stroke-width="2"/><g filter="url(#clenpill)"><rect x="164" y="170" width="52" height="52" rx="16" fill="#2F6BFF"/></g><g transform="translate(177 183)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" transform="scale(1.08)"/></g><g class="cp p1"><g class="pin " filter="url(#clenpin)"><path d="M87 173L105 173L96 184Z" fill="#FFFFFF"/><circle cx="96" cy="144.0" r="32.0" fill="#FFFFFF"/><clipPath id="clenc1"><circle cx="96" cy="144.0" r="28.0"/></clipPath><image href="assets/img/av-ana-160.webp" x="68.0" y="116" width="56" height="56" clip-path="url(#clenc1)" preserveAspectRatio="xMidYMid slice"/></g></g><g class="cp p2"><g class="pin " filter="url(#clenpin)"><path d="M181 117L199 117L190 128Z" fill="#FFFFFF"/><circle cx="190" cy="88.0" r="32.0" fill="#FFFFFF"/><clipPath id="clenc2"><circle cx="190" cy="88.0" r="28.0"/></clipPath><image href="assets/img/av-leo-160.webp" x="162.0" y="60" width="56" height="56" clip-path="url(#clenc2)" preserveAspectRatio="xMidYMid slice"/></g></g><g class="cp p3"><g class="pin " filter="url(#clenpin)"><path d="M275 173L293 173L284 184Z" fill="#FFFFFF"/><circle cx="284" cy="144.0" r="32.0" fill="#FFFFFF"/><clipPath id="clenc3"><circle cx="284" cy="144.0" r="28.0"/></clipPath><image href="assets/img/av-manuel-160.webp" x="256.0" y="116" width="56" height="56" clip-path="url(#clenc3)" preserveAspectRatio="xMidYMid slice"/></g></g><g filter="url(#clenpill)"><rect x="146.5" y="238" width="87.0" height="28.2" rx="14.1" fill="#fff"/><circle cx="161.5" cy="252.1" r="4" fill="#16A34A"/><text x="171.5" y="256.8" font-size="13" font-weight="700" fill="#0F172A">At Home</text></g></svg></div>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <a class="brand" href="./"><img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a>
-    <nav class="foot-links" aria-label="Documents">
-      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="es/" hreflang="es" lang="es">Español</a><a href="https://play.google.com/store/apps/details?id=com.getlinwell.app">Get it on Google Play</a>
-    </nav>
-    <p>Questions? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
-    <p class="small">© 2026 Linwell · Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="f-brand">
+        <a class="brand" href="./"><img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a>
+        <p>Family location sharing, privacy first.</p>
+        <div class="cta cta-foot">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+          <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+            Try on iPhone<small>TestFlight beta</small>
+          </a>
+        </div>
+      </div>
+      <nav class="f-col" aria-label="Product"><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+      <nav class="f-col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="delete-account.html">Delete account</a></li></ul></nav>
+      <nav class="f-col" aria-label="Contact"><h3>Contact</h3><ul><li><a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li></ul></nav>
+    </div>
+    <p class="f-copy">© 2026 Linwell · Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 </body>

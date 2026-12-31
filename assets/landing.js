@@ -1,7 +1,8 @@
-// Linwell · página de inicio v10 — sin dependencias.
+// Linwell · página de inicio v11 — sin dependencias.
 // Cabecera, menú móvil, titulares que se revelan por líneas, apariciones, pausa de lo que no se ve,
 // parallax en capas (CSS scroll-driven donde existe; aquí el respaldo para Safari y móviles antiguos),
-// tilt suave con luz en las tarjetas (escritorio) y el carro que recorre el mapa dibujado del hero.
+// luz en las tarjetas (escritorio), cartas ligadas al scroll y la historia del hero: Leo va en camino,
+// se detiene en Trabajo, llega el aviso y la lista cambia; pausa y vuelve a empezar con un fundido.
 (function () {
   'use strict';
 
@@ -134,21 +135,19 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
   }
 
-  // ---------- Tarjetas: tilt 3D suave y luz que sigue al cursor (solo ratón) ----------
+  // ---------- Tarjetas: luz que sigue al cursor y los pines del dibujo saltan (solo ratón; la tarjeta no se mueve) ----------
   if (finePointer && !reduce) {
     document.querySelectorAll('.card').forEach(function (card) {
       var raf = 0, ev = null;
       function apply() {
         raf = 0;
         var r = card.getBoundingClientRect();
-        var x = clamp((ev.clientX - r.left) / r.width), y = clamp((ev.clientY - r.top) / r.height);
-        card.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y) * 5).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 6).toFixed(2) + 'deg) translate3d(0,-4px,0)';
-        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        card.style.setProperty('--mx', (clamp((ev.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (clamp((ev.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
       }
       card.addEventListener('pointerenter', function () { card.classList.add('is-hover'); });
       card.addEventListener('pointermove', function (e) { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
-      card.addEventListener('pointerleave', function () { card.classList.remove('is-hover'); card.style.transform = ''; });
+      card.addEventListener('pointerleave', function () { card.classList.remove('is-hover'); });
     });
   }
 
@@ -173,7 +172,8 @@
       var gap = parseFloat(getComputedStyle(bentoEl).rowGap) || 20;
       cards.forEach(function (c) {
         var w = c.el.offsetWidth, h = c.el.offsetHeight;
-        c.top = docTop(c.el);
+        c.top = docTop(c.el); c.h = h;
+        c.col = c.el.getBoundingClientRect().left - bentoEl.getBoundingClientRect().left > 40; // segunda columna: un poco después
         var a = ANG[c.i % 4] * (mobile ? 0.6 : 1), tx = TXS[c.i % 4] * (mobile ? 0.35 : 1);
         c.ty = mobile ? 38 : 60;
         var maxX = mobile ? w / 2 + 14 : w / 2 + gap / 2 + 8, maxY = h / 2 + gap / 2 + 8;
@@ -186,14 +186,16 @@
         c.a = a; c.tx = tx;
       });
     }
+    // 0 cuando el borde de arriba entra por abajo; 1 cuando el centro de la tarjeta llega al centro de la pantalla
     function targetOf(c, vh) {
-      var raw = (vh - (c.top - window.scrollY)) / (vh * 0.72);
-      return clamp(raw - c.i * 0.09);
+      var topRel = c.top - window.scrollY;
+      var raw = (vh - topRel) / Math.max(vh * 0.35, vh / 2 + c.h / 2);
+      return clamp(raw - (c.col ? 0.06 : 0));
     }
     function applyCard(c) {
-      var e = 1 - Math.pow(1 - c.cur, 3), k = 1 - e;
+      var e = 1 - Math.pow(1 - c.cur, 2.2), k = 1 - e;
       c.el.style.transform = 'translate3d(' + (c.tx * k).toFixed(2) + 'px,' + (c.ty * k).toFixed(2) + 'px,0) rotate(' + (c.a * k).toFixed(3) + 'deg) scale(' + (S0 + (1 - S0) * e).toFixed(4) + ')';
-      c.el.style.opacity = (0.4 + 0.6 * Math.min(1, c.cur * 1.7)).toFixed(3);
+      c.el.style.opacity = (0.82 + 0.18 * Math.min(1, c.cur * 8)).toFixed(3); // opaca casi desde el principio
       c.sh.style.opacity = e.toFixed(3);
     }
     function cardsTick(now) {
@@ -234,17 +236,24 @@
     var streets = document.getElementById('streets');
     var route = document.getElementById('route');
     var trail = document.getElementById('trail');
-    var trailOld = document.getElementById('trail-old');
+    var trail2 = document.getElementById('trail2');
+    var story = document.getElementById('story');
+    var work = document.getElementById('work');
+    var bubIn = document.getElementById('bubble-in'), bubBg = document.getElementById('bub-bg'), bubTip = document.getElementById('bub-tip');
     var car = document.getElementById('car');
     var sprite = document.getElementById('car-sprite');
     var bubble = document.getElementById('bubble');
     var mph = document.getElementById('mph');
     var visual = document.querySelector('.hero-visual');
     var label = mph ? mph.getAttribute('data-name') + ' · ' : '';
+    var atLabel = mph ? mph.getAttribute('data-at') : '';
+    var heroSec = document.querySelector('.hero');
     var es = doc.lang === 'es';
     var NAMES = es ? { st: ['Calle Olmo', 'Calle Cedro', 'Av. del Puerto', 'Calle Arce', 'Calle Tilo', 'Av. Mirador'], park: 'Parque del Tilo', water: 'Arroyo Azul' }
                    : { st: ['Elm St', 'Cedar St', 'Harbor Ave', 'Maple St', 'Linden St', 'Overlook Ave'], park: 'Linden Park', water: 'Blue Creek' };
-    var L = 1, s = 0, v = 0, VMAX = 118, VMIN = 46, shownMph = 0, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0, frameIdx = -1;
+    var L = 1, s = 0, v = 0, VMAX = 118, VMIN = 46, ACC = 70, shownMph = 0, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0, frameIdx = -1;
+    // historia: Leo sale «en camino» desde sStart, recorre DIST y se detiene en Trabajo (sWork)
+    var sWork = 0, sStart = 0, DIST = 1, went = 0, phase = 'drive', phaseT = 0, bubW = 0;
 
     function roundedPath(pts, r) {
       var n = pts.length, d = '';
@@ -359,14 +368,26 @@
         (water ? '<path d="' + water + '" stroke="#CFE2F6" stroke-width="42" fill="none" stroke-linecap="round"/>' : '') +
         '<path d="' + main + diag + curve + '" stroke="#DDE3EC" stroke-width="20" stroke-linecap="round" fill="none"/>' +
         '<path d="' + main + diag + curve + '" stroke="#FFFFFF" stroke-width="15.5" stroke-linecap="round" fill="none"/>' +
-        '<path d="' + diag + curve + '" stroke="#FBEFC9" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' + labels +
-        '<g transform="translate(' + R.toFixed(0) + ' ' + (T - 44).toFixed(0) + ')"><circle r="15" fill="#fff" stroke="#D6E0F2"/><rect x="-7" y="-4" width="14" height="10" rx="2" fill="#0D5FE6"/><rect x="-3" y="-7" width="6" height="4" rx="1" fill="none" stroke="#0D5FE6" stroke-width="1.6"/></g>';
+        '<path d="' + diag + curve + '" stroke="#FBEFC9" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' + labels;
       var d = roundedPath(pts, 24);
-      route.setAttribute('d', d); trail.setAttribute('d', d); trailOld.setAttribute('d', d);
-      var frac = L > 1 ? s / L : 0.3;
+      route.setAttribute('d', d); trail.setAttribute('d', d); trail2.setAttribute('d', d);
+      var keep = L > 1 ? went / DIST : 0;
       L = route.getTotalLength();
-      s = frac * L;
-      trailOld.style.strokeDasharray = L + ' ' + L;
+      // Trabajo: en la avenida de la derecha, a la vista junto al teléfono
+      // (en móvil y tableta, en la calle de abajo del teléfono, con el icono a la izquierda del círculo)
+      var wx = wide ? R : R - (R - Lx) * 0.2, wy = wide ? (R2 ? M - (M - T) * 0.35 : T + (B - T) * 0.55) : B, best = 1e9;
+      var ico = work.querySelector('g'), geo = work.querySelectorAll('circle');
+      ico.setAttribute('transform', wide ? 'translate(0 -46)' : 'translate(-46 0)');
+      for (var gi = 0; gi < geo.length; gi++) geo[gi].setAttribute('r', wide ? 38 : 30);
+      for (var q = 0; q <= 400; q++) {
+        var pp = route.getPointAtLength(L * q / 400), dd2 = (pp.x - wx) * (pp.x - wx) + (pp.y - wy) * (pp.y - wy);
+        if (dd2 < best) { best = dd2; sWork = L * q / 400; }
+      }
+      var wp = route.getPointAtLength(sWork);
+      work.setAttribute('transform', 'translate(' + wp.x.toFixed(1) + ' ' + wp.y.toFixed(1) + ')');
+      DIST = Math.min(L * 0.86, Math.max(900, L * 0.7));
+      sStart = ((sWork - DIST) % L + L) % L;
+      went = reduce ? DIST : keep * DIST;
       frameIdx = -1;
       place(1e9);
     }
@@ -378,42 +399,59 @@
       var dd = Math.abs(((headingAt(at + 34) - headingAt(at) + 540) % 360) - 180);
       return Math.min(1, dd / 90);
     }
+    function setLabel(txt) {
+      if (!mph || mph.textContent === txt) return;
+      mph.textContent = txt;
+      var w = Math.ceil(38 + mph.getComputedTextLength() + 13);
+      if (w !== bubW) { bubW = w; bubBg.setAttribute('width', w); bubTip.setAttribute('transform', 'translate(' + (w / 2 - 64) + ' 0)'); bubIn.setAttribute('transform', 'translate(' + (-w / 2) + ' -24)'); }
+    }
+    function drawTrail() { // la línea va de sStart al carro; si pasa por el final del recorrido, sigue desde el principio
+      var end = sStart + went;
+      if (end <= L) { trail.style.strokeDasharray = went.toFixed(1) + ' ' + (L + 10); trail.style.strokeDashoffset = (-sStart).toFixed(1); trail2.style.strokeDasharray = '0 ' + (L + 10); }
+      else { trail.style.strokeDasharray = (L - sStart).toFixed(1) + ' ' + (L + 10); trail.style.strokeDashoffset = (-sStart).toFixed(1); trail2.style.strokeDasharray = (end - L).toFixed(1) + ' ' + (L + 10); trail2.style.strokeDashoffset = '0'; }
+    }
     function place(now) {
+      s = (sStart + went) % L;
       var p = route.getPointAtLength(s);
       car.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')');
       // el carro 3D de la app: 72 rumbos (cada 5°) en una hoja de 12×6; se elige el cuadro del rumbo
       var f = Math.round((((headingAt(s) % 360) + 360) % 360) / 5) % 72;
       if (f !== frameIdx) { frameIdx = f; sprite.setAttribute('viewBox', (f % 12) * 128 + ' ' + Math.floor(f / 12) * 128 + ' 128 128'); }
-      bubble.setAttribute('transform', 'translate(' + Math.max(72, Math.min(MW - 72, p.x)).toFixed(2) + ' ' + (p.y - 34).toFixed(2) + ')');
-      trail.style.strokeDasharray = s.toFixed(1) + ' ' + L;
-      if (mph && now - lastLabel > 300) {
+      bubble.setAttribute('transform', 'translate(' + Math.max(84, Math.min(MW - 84, p.x)).toFixed(2) + ' ' + (p.y - 34).toFixed(2) + ')');
+      drawTrail();
+      if (phase !== 'drive' || reduce) { setLabel(atLabel); return; }
+      if (now - lastLabel > 300) {
         lastLabel = now;
-        var m = Math.round(8 + 18 * (v / VMAX));
-        if (m !== shownMph) { shownMph = m; mph.textContent = label + m + ' mph'; }
+        var m = Math.max(0, Math.round(26 * (v / VMAX)));
+        if (m !== shownMph) { shownMph = m; setLabel(label + m + ' mph'); }
       }
     }
+    function arrive() { phase = 'here'; phaseT = 0; v = 0; heroSec.classList.add('is-arrived'); }
     function tick(now) {
       raf2 = 0;
       if (!running) return;
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      v += (VMAX - (VMAX - VMIN) * turnAhead(s) - v) * Math.min(1, dt * 2.2);
-      s += v * dt;
-      if (s >= L) { // vuelta completa: la línea vieja se desvanece y empieza otra
-        s -= L;
-        trailOld.style.transition = 'none'; trailOld.style.opacity = '1';
-        void trailOld.getBoundingClientRect();
-        trailOld.style.transition = 'opacity 1.1s ease'; trailOld.style.opacity = '0';
+      if (phase === 'drive') {
+        var left = DIST - went;
+        var vt = Math.min(VMAX - (VMAX - VMIN) * turnAhead(s), Math.sqrt(2 * ACC * Math.max(0, left))); // frena para detenerse en Trabajo
+        v += (vt - v) * Math.min(1, dt * (vt < v ? 6 : 2.2));
+        went = Math.min(DIST, went + Math.max(v, left < 40 ? 12 : 0) * dt);
+        if (DIST - went < 0.5) { went = DIST; arrive(); }
+      } else {
+        phaseT += dt;
+        if (phase === 'here' && phaseT > 4.6) { phase = 'out'; phaseT = 0; story.classList.add('is-out'); heroSec.classList.remove('is-arrived'); }
+        else if (phase === 'out' && phaseT > 0.8) { phase = 'drive'; went = 0; v = 0; shownMph = -1; story.classList.remove('is-out'); }
       }
       place(now);
       raf2 = requestAnimationFrame(tick);
     }
     function start() { if (reduce || running) return; running = true; last = 0; if (!raf2) raf2 = requestAnimationFrame(tick); }
-    v = VMAX * 0.7;
+    if (reduce) { phase = 'here'; heroSec.classList.add('is-arrived'); } // quieto: Leo ya llegó a Trabajo
     build();
     var rt = 0;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); }, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { built = ''; build(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { built = ''; build(); bubW = 0; var t0 = mph.textContent; mph.textContent = ''; setLabel(t0); });
     var heroEl = document.querySelector('.hero');
     pauseCbs.push(function (el, vis) { if (el !== heroEl) return; if (vis) start(); else running = false; });
     document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (heroEl.getBoundingClientRect().bottom > 0) start(); });
