@@ -27,7 +27,11 @@ body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: var(--text
 .p3d-still { object-fit: contain; transition: opacity .35s ease; }
 .p3d.is-live .p3d-still { opacity: 0; pointer-events: none; }
 .hint { text-align: center; font-size: 13px; color: var(--body); margin: 0; }
-.fps { position: fixed; right: 10px; bottom: 10px; z-index: 9; font: 600 12px/1 ui-monospace, Menlo, monospace; background: rgba(14,23,48,.85); color: #fff; padding: 6px 8px; border-radius: 6px; }
+.fps { position: fixed; right: 10px; top: 46px; z-index: 9; font: 600 12px/1 ui-monospace, Menlo, monospace; background: rgba(14,23,48,.85); color: #fff; padding: 6px 8px; border-radius: 6px; }
+.diag { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 10; display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgba(14, 23, 48, .9); color: #fff; font: 500 12px/1.35 ui-monospace, Menlo, monospace; }
+.diag b { color: #FDE68A; }
+.diag .bad { color: #FCA5A5; font-weight: 700; }
+.diag span:empty { display: none; }
 .filler { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; display: grid; gap: 16px; }
 .filler div { height: 220px; border-radius: 20px; background: #F4F6FB; border: 1px solid var(--line); }
 @media (min-width: 900px) {
@@ -53,6 +57,23 @@ body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: var(--text
   </section>
   <section class="filler" aria-hidden="true"><div></div><div></div><div></div></section>
 </main>
+<!-- Aviso de diagnóstico TEMPORAL (sólo en esta página de prueba): dice por qué se ve o no el teléfono 3D -->
+<div class="diag" id="diag" role="status"><b>Diagnóstico v4</b><span id="dg-rm"></span><span id="dg-gl"></span><span id="dg-3d">Three.js: esperando…</span><span id="dg-err"></span><span id="dg-dev"></span></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('dg-rm').textContent = 'Reducir movimiento / Quitar animaciones: ' + (rm ? 'SÍ (activado en el teléfono)' : 'no');
+  var gl = 'no';
+  try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') ? 'WebGL 2' : (c.getContext('webgl') || c.getContext('experimental-webgl')) ? 'WebGL 1' : 'NO HAY WebGL'; } catch (e) { gl = 'error al probar WebGL: ' + e.message; }
+  $('dg-gl').textContent = 'WebGL: ' + gl;
+  $('dg-dev').textContent = 'Navegador: ' + ((navigator.userAgent.match(/(SamsungBrowser|Chrome|CriOS|Firefox|Version)\/[\d.]+/) || ['?'])[0]) + ' · ' + innerWidth + ' px · DPR ' + (window.devicePixelRatio || 1);
+  window.__diagErr = function (m) { var el = $('dg-err'); if (!el) return; el.textContent = 'ERROR: ' + String(m).slice(0, 220); el.className = 'bad'; };
+  window.__diag3d = function (m, bad) { var el = $('dg-3d'); if (!el) return; el.textContent = 'Three.js: ' + m; el.className = bad ? 'bad' : ''; };
+  window.addEventListener('error', function (e) { __diagErr((e.message || 'error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
+  window.addEventListener('unhandledrejection', function (e) { __diagErr(e.reason && (e.reason.message || e.reason)); });
+})();
+</script>
 <script type="module">
 const q = new URLSearchParams(location.search);
 const lang = q.get('lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en');
@@ -65,19 +86,26 @@ if (lang === 'es') {
   img.alt = 'Mapa familiar de Linwell en un teléfono: Leo ya llegó a Trabajo.';
   hint.textContent = 'Arrastra el teléfono para girarlo';
 }
+// «Reducir movimiento» ya no quita el 3D: el teléfono se ve en 3D y se gira con el dedo, pero quieto (sin vaivén ni muelle)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 const still = q.has('still');
-if (still) { img.remove(); hint.remove(); document.body.style.background = 'transparent'; }
-if ((!reduce || still) && hasGL()) {
+if (still) { img.remove(); hint.remove(); document.getElementById('diag').remove(); document.body.style.background = 'transparent'; }
+if (hasGL()) {
   let el = null;
   if (q.has('fps')) { el = document.createElement('div'); el.className = 'fps'; el.textContent = '… fps'; document.body.appendChild(el); }
-  import('./assets/proto3d/telefono-3d.js?v=2').then((m) => {
-    const p = m.start(stage, { lang, still, onFps: (f) => { window.__fps = (window.__fps || []).concat(+f.toFixed(1)); if (el) el.textContent = f.toFixed(0) + ' fps'; } });
+  const t0 = performance.now();
+  window.__diag3d && __diag3d('cargando…');
+  import('./assets/telefono-3d.js?v=4').then((m) => {
+    window.__diag3d && __diag3d('cargado en ' + Math.round(performance.now() - t0) + ' ms, creando el teléfono…');
+    const p = m.start(stage, { lang, still, reduce: reduce && !still, onFps: (f) => { window.__fps = (window.__fps || []).concat(+f.toFixed(1)); if (el) el.textContent = f.toFixed(0) + ' fps'; } });
     window.__p3d = p;
-    p.ready.then(() => { stage.classList.add('is-live'); window.__p3dReady = true; });
-  }).catch(() => { /* se queda la imagen fija */ });
-} else { hint.remove(); }
+    return p.ready.then(() => {
+      stage.classList.add('is-live'); window.__p3dReady = true;
+      window.__diag3d && __diag3d('OK, teléfono 3D a la vista' + (reduce ? ' (quieto por «Reducir movimiento»)' : ''));
+    });
+  }).catch((e) => { window.__diag3d && __diag3d('NO cargó o falló: ' + (e && (e.message || e)), true); });
+} else { hint.remove(); window.__diag3d && __diag3d('no se intenta: este navegador no tiene WebGL (se ve la imagen fija)', true); }
 </script>
 </body>
 </html>

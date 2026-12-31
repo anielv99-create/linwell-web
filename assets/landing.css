@@ -190,71 +190,19 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
 
 /* Teléfono propio (estilo Android: cámara perforada); pantalla = captura real de Familia Rivera */
 .hero-visual { position: relative; width: min(270px, 70vw); margin: 8px auto 0; }
-.phone-stage { transform-origin: 50% 0; will-change: transform; }
-.phone {
-  position: relative; padding: 7px; border-radius: 42px;
-  background: linear-gradient(150deg, #2B344F, #0D1328 42%, #1C243F);
-  box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, .16), inset 0 0 0 3.5px #060A18, var(--shadow-lg);
-}
-.phone::before { content: ""; position: absolute; width: 2.5px; border-radius: 3px; background: #1C243F; right: -2.5px; top: 21%; height: 12%; }
-.screen { position: relative; aspect-ratio: 800 / 1778; border-radius: 35px; overflow: hidden; background: #E9EEF7; container-type: inline-size; }
-.screen img { width: 100%; height: 100%; object-fit: contain; }
-.screen::after { content: ""; position: absolute; z-index: 5; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #060A18; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .06); }
-/* barra de estado: la captura va sin la suya (quedaba pegada arriba, bajo la esquina) y aquí se dibuja centrada
-   en la cámara (.screen::after: top 11px, 11px de alto → centro a 16,5px), con un velo blanco suave para leerse sobre el mapa */
-.scr-status { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 8.5% 0 9%; pointer-events: none; color: #0E1730;
-  background: linear-gradient(rgba(255, 255, 255, .82), rgba(255, 255, 255, .5) 60%, rgba(255, 255, 255, 0)); }
-.st-time, .st-ico { height: 33px; display: flex; align-items: center; }
-.st-time { font-size: max(11px, 3.9cqw); font-weight: 620; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.st-ico { gap: 1.6cqw; }
-.st-ico svg { display: block; fill: currentColor; }
-.st-wifi { width: max(13px, 4.6cqw); }
-.st-bat { width: max(18px, 6.2cqw); }
-.screen-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .2), transparent 30%); }
-/* Teléfono en ángulo (3D, dibujado con código). Solo gira en el eje vertical, con perspectiva amplia para que
-   no se deforme: unos 10° hacia el texto que bajan a unos 3° con el scroll (teléfono: 5° → 2°).
-   Grosor real: 14 capas con el mismo contorno redondeado apiladas hacia atrás forman el canto, pegado al marco.
-   Mientras se ve la notificación, el teléfono se pone recto para que el texto se lea nítido.
-   Reducir movimiento: ángulo fijo suave. Marco genérico: oscuro, redondeado, cámara de agujero centrada. */
-@property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --tilt { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --dk { syntax: "<number>"; inherits: true; initial-value: 1; }
-.phone-stage { position: relative; --t: 0; --a0: 10; --a1: 3; --ang: calc(var(--a0) - (var(--a0) - var(--a1)) * var(--t)); --tilt: var(--ang); --drag: 0; --dk: 1; transition: --tilt .9s cubic-bezier(.3, .7, .2, 1), --dk .9s cubic-bezier(.3, .7, .2, 1); perspective: 2000px; perspective-origin: 50% 50%;
-  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.phone-stage.is-grab { cursor: grabbing; }
-.phone-stage img { -webkit-user-drag: none; }
-@media (max-width: 760px) { .phone-stage { --a0: 5; --a1: 2; } }
-.hero.n-on .phone-stage { --tilt: 0; --dk: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .phone-stage, .hero.n-on .phone-stage { --ang: 6; --tilt: var(--ang); --dk: 1; transition: none; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 760px) { .phone-stage, .hero.n-on .phone-stage { --ang: 3; } }
-.phone-3d { position: relative; z-index: 1; transform-style: preserve-3d; transform: rotateY(calc((var(--tilt) + var(--drag) * var(--dk)) * -1deg)); }
-.phone-3d > .phone { box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, .16), inset 0 0 0 3.5px #060A18; }
-.phone::before { display: none; }
-.phone-body { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.phone-body i { position: absolute; inset: 0; border-radius: 42px; transform: translateZ(calc(var(--z) * -2px)); background: #1A2240; }
-/* luz suave en el canto: más clara a media profundidad, oscura junto al cristal y detrás */
-.phone-body i:nth-child(n+3):nth-child(-n+11) { background: #333E62; }
-.phone-body i:nth-child(n+5):nth-child(-n+9) { background: #4A5680; }
-.phone-body i:last-child { background: #0D1328; box-shadow: var(--shadow-lg); }
-/* reflejo del cristal: franja suave que se desplaza un poco con el ángulo */
-.phone-3d .screen-shine { background: linear-gradient(calc(105deg + (var(--tilt) + var(--drag) * var(--dk)) * 1deg), rgba(255, 255, 255, .22), rgba(255, 255, 255, .06) 24%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 80%, rgba(255, 255, 255, .05)); }
-/* sombra en el suelo: se desplaza hacia el lado del canto cuanto más girado está */
-.phone-floor {
-  position: absolute; z-index: 0; left: 8%; right: 8%; bottom: -28px; height: 56px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(14, 23, 48, .3), rgba(14, 23, 48, .12) 60%, rgba(14, 23, 48, 0));
-  transform: translateX(calc((var(--tilt) + var(--drag) * var(--dk)) * 1.4px));
-}
-/* Fila de Leo en la lista mientras va en camino (textos de la app: «Manejando», «Llega a Trabajo en ~2 min»);
-   al llegar se funde y queda la captura real («En un lugar · En Trabajo») */
-.scr-live { position: absolute; inset: 0; pointer-events: none; transition: opacity .6s ease; }
-html:not(.js) .scr-live { display: none; }
-.hero.is-arrived .scr-live { opacity: 0; }
-.scr-a, .scr-b { position: absolute; display: flex; align-items: center; background: #fff; white-space: nowrap; }
-.scr-a { left: 26.1%; top: 73.4%; width: 54%; height: 2.8%; }
-.scr-b { left: 22.6%; top: 76.15%; width: 56%; height: 2.4%; font-size: 3.25cqw; line-height: 1; color: #4B5563; letter-spacing: -.005em; }
-.scr-chip { display: inline-flex; align-items: center; height: 4.6cqw; padding: 0 1.6cqw; border-radius: 99px; background: #EAF1FF; border: .25cqw solid #BCD2FF; color: #1D4ED8; font-size: 2.75cqw; font-weight: 650; line-height: 1; }
+/* Teléfono 3D del hero (Three.js, assets/telefono-3d.js, licencia MIT). El hueco .hero-visual conserva el tamaño
+   del teléfono anterior; el lienzo sobresale (30 % a cada lado, 10 % arriba y 18 % abajo) para el giro y la sombra.
+   Mientras carga Three.js (después de que la página se ve) o sin WebGL: la imagen fija del mismo teléfono. */
+.hero-visual { aspect-ratio: 7040 / 15182; }
+.p3d { position: absolute; z-index: 1; left: -30%; right: -30%; top: -10%; bottom: -18%; transform-origin: 50% 30%; }
+.p3d-in { position: absolute; inset: 0; }
+.p3d-still, .p3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p3d-still { -webkit-user-drag: none; user-select: none; transition: opacity .35s ease; }
+.p3d-canvas { pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.p3d.is-live .p3d-canvas { opacity: 1; }
+.p3d.is-live .p3d-still { opacity: 0; }
+.hero-visual.is-3d { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.hero-visual.is-3d:has(.is-drag) { cursor: grabbing; }
 /* Notificación del sistema DENTRO de la pantalla, debajo de la barra de estado: baja, se queda unos 3 s y sube.
    La recorta la propia pantalla (overflow hidden), así que nunca se sale del teléfono. */
 .sys-notif {
@@ -300,18 +248,17 @@ html:not(.js) .sys-notif, .n-on .sys-notif { transform: none; opacity: 1; }
   .hero .cta > :nth-child(1) { animation-delay: .64s; }
   .hero .cta > :nth-child(2) { animation-delay: .72s; }
   .hero .fine { animation: fadeUp .8s var(--ease) .8s both; }
-  .phone-stage > .phone { animation: phoneIn 1.2s cubic-bezier(.34, 1.3, .64, 1) .45s both; }
+  .p3d-in { animation: phoneIn 1.2s cubic-bezier(.34, 1.3, .64, 1) .45s both; }
   .hero-map, .hero-fg { animation: fade 1.6s ease .2s both; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-copy, .phone-stage { animation: fade .6s ease both; } }
+@media (prefers-reduced-motion: reduce) { .hero-copy, .p3d-in { animation: fade .6s ease both; } }
 
 /* Ligado al scroll (parallax en capas): CSS donde se puede; si no, landing.js con los mismos valores */
 @keyframes phoneAway { to { transform: translateY(36px) scale(.9); } }
 @keyframes mapDrift { to { transform: translateY(80px); opacity: .25; } }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes tiltT { to { --t: 1; } }
-    .phone-stage { animation: phoneAway linear both, tiltT linear both; animation-timeline: scroll(root), scroll(root); animation-range: 0 85vh, 0 85vh; }
+    .p3d { animation: phoneAway linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
     .hero-map-move, .hero-fg-move { animation: mapDrift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   }
 }
@@ -596,7 +543,11 @@ html:not(.js) .sys-notif, .n-on .sys-notif { transform: none; opacity: 1; }
 .stats svg { width: 20px; height: 20px; color: var(--brand-600); }
 /* pantalla del teléfono de la foto (800×1250: x 299–702, y 48–957): recorta la notificación */
 .hand-scr { position: absolute; left: 37.4%; top: 3.84%; width: 50.4%; height: 72.7%; border-radius: 5.4% / 2.6%; overflow: hidden; container-type: inline-size; pointer-events: none; }
-.hand-scr .sys-notif { top: 6.4%; left: 3%; right: 3%; }
+.hand-scr .sys-notif { top: 5.6%; left: 2.6%; right: 2.6%; z-index: 5; padding: 5.4cqw 4cqw 5.4cqw 3.4cqw; border-radius: 6cqw; background: #fff; border-color: rgba(14, 23, 48, .07);
+  box-shadow: 0 1px 2px rgba(14, 23, 48, .12), 0 6px 14px -4px rgba(14, 23, 48, .22), 0 18px 40px -12px rgba(13, 47, 140, .5); }
+/* aviso por encima de todo dentro de la pantalla: tapa entera la fila de pestañas y el selector de días (no asoman textos) */
+.hand-scr .sys-notif .notif-body { font-size: 4.6cqw; }
+.hand-scr .sys-notif .notif-head { font-size: 3.8cqw; }
 @media (min-width: 900px) {
   .hand-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
   .hand-visual { width: 440px; margin: 0 auto 0 0; }
@@ -711,9 +662,3 @@ html:not(.js) .sys-notif, .n-on .sys-notif { transform: none; opacity: 1; }
   .end .beta .b-short { display: inline; }
   .end-copy > p.fine { margin-top: 12px; }
 }
-/* Leo en la pantalla del teléfono del hero: maneja por el mapa y llega junto al maletín (landing.js) */
-.scr-leo { position: absolute; z-index: 2; left: 0; top: 0; width: 12.6cqw; pointer-events: none; will-change: transform; transition: opacity .4s ease; }
-.scr-leo img { width: 12.6cqw; height: 12.6cqw; border-radius: 50%; border: .9cqw solid #22C55E; box-shadow: inset 0 0 0 .5cqw #fff, 0 .8cqw 2cqw rgba(14, 23, 48, .3); object-fit: cover; background: #F3E9D7; }
-.scr-leo::after { content: ""; position: absolute; left: 50%; top: 11.9cqw; margin-left: -1.3cqw; border: 1.3cqw solid transparent; border-top: 1.6cqw solid #22C55E; border-bottom: 0; }
-.scr-leo span { position: absolute; left: 50%; top: 15.2cqw; transform: translateX(-50%); padding: .5cqw 1.8cqw; border-radius: 99px; background: #fff; font-size: 2.7cqw; font-weight: 650; line-height: 1.2; color: #111827; box-shadow: 0 .3cqw 1cqw rgba(14, 23, 48, .18); }
-.scr-leo.is-out { opacity: 0; }

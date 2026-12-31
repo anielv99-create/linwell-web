@@ -3,5 +3,5 @@
 import { build } from 'esbuild';
 await build({
   entryPoints: ['main.js'], bundle: true, minify: true, format: 'esm', target: 'es2019', legalComments: 'eof',
-  outfile: process.argv[2] || '../../assets/proto3d/telefono-3d.js'
+  outfile: process.argv[2] || '../../assets/telefono-3d.js'
 });

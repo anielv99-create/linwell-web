@@ -12,6 +12,8 @@
   var cssView = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
   var hasIO = 'IntersectionObserver' in window;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var scriptSrc = (document.currentScript && document.currentScript.src) || '';
+  var heroState = null;   // la historia del hero (abajo) se la cuenta al teléfono 3D
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function px(el, name) { return parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0; }
@@ -104,7 +106,7 @@
 
   if (!reduce) {
     var hero = document.querySelector('.hero');
-    var stage = document.querySelector('.phone-stage');
+    var stage = document.querySelector('.p3d');
     var fly = document.querySelector('.notif-fly');
     var mapMoves = document.querySelectorAll('.hero-map-move, .hero-fg-move');
     if (hero && !cssScroll) {
@@ -113,7 +115,6 @@
         var y = window.scrollY;
         var p = clamp(y / (0.85 * vh));
         if (stage) stage.style.transform = 'translate3d(0,' + (36 * p).toFixed(2) + 'px,0) scale(' + (1 - 0.14 * p).toFixed(4) + ')';
-        if (stage) stage.style.setProperty('--t', p.toFixed(4));   // el teléfono se endereza al bajar
         var q = clamp((y - 0.03 * vh) / (0.52 * vh));
         if (fly) fly.style.transform = 'translate3d(' + (nx * q).toFixed(2) + 'px,' + (ny * q).toFixed(2) + 'px,0) rotate(' + (nr * q).toFixed(3) + 'deg)';
         var m = clamp(y / vh);
@@ -282,20 +283,12 @@
     var label = mph ? mph.getAttribute('data-name') + ' · ' : '';
     var atLabel = mph ? mph.getAttribute('data-at') : '';
     var driveLabel = mph ? mph.getAttribute('data-drive') : '';
-    // Leo en la pantalla del teléfono: va de «from» a «to» (px de la captura de 800) al ritmo del carro del mapa
-    var scrLeo = document.querySelector('.scr-leo');
-    var sFrom = scrLeo ? scrLeo.getAttribute('data-from').split(',').map(Number) : [0, 0];
-    var sTo = scrLeo ? scrLeo.getAttribute('data-to').split(',').map(Number) : [0, 0];
-    var lastScr = '';
-    function scrAt(p) {
-      if (!scrLeo) return;
-      p = Math.max(0, Math.min(1, p));
-      var x = sFrom[0] + (sTo[0] - sFrom[0]) * p, y = sFrom[1] + (sTo[1] - sFrom[1]) * p;
-      var t = 'translate(' + (x / 8 - 6.3).toFixed(3) + 'cqw, ' + (y / 8 - 6.3).toFixed(3) + 'cqw)';
-      if (t === lastScr) return;   // sin redondeo por pasos: Leo avanza en cada fotograma en que avanza el carro
-      lastScr = t;
-      scrLeo.style.transform = t;
-    }
+    // Leo en la pantalla del teléfono: el teléfono 3D lo mueve de «from» a «to» al ritmo del carro del mapa (heroP = 0…1)
+    var scrLeo = null, heroP = 0;
+    function scrAt(p) { heroP = Math.max(0, Math.min(1, p)); }
+    heroState = function () {
+      return { p: heroP, notif: heroSec.classList.contains('n-on'), arrived: heroSec.classList.contains('is-arrived'), out: story.classList.contains('is-out') };
+    };
     var es = doc.lang === 'es';
     var NAMES = es ? { st: ['Calle Olmo', 'Calle Cedro', 'Av. del Puerto', 'Calle Arce', 'Calle Tilo'], park: 'Parque del Tilo' }
                    : { st: ['Elm St', 'Cedar St', 'Harbor Ave', 'Maple St', 'Linden St'], park: 'Linden Park' };
@@ -471,61 +464,32 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (heroSec.getBoundingClientRect().bottom > 0) start(); });
     if (!hasIO) start();
   }
-  // ---------- Teléfono del hero: se gira arrastrándolo (ratón o dedo) y en escritorio sigue un poco al ratón ----------
-  // Solo eje vertical. --drag (grados) se suma al ángulo del scroll (--tilt, CSS); el total nunca pasa de ±25°.
-  // Al soltar vuelve con un muelle amortiguado (~0,6 s). Con la notificación, CSS anula el giro (--dk → 0).
-  // Reducir movimiento: sin seguir al ratón y sin rebote (vuelve de golpe).
+  // ---------- Teléfono 3D del hero (Three.js, MIT) ----------
+  // Se carga cuando la página ya se ve (después de «load», en un momento libre) y el hero está a la vista; hasta entonces,
+  // y si no hay WebGL o algo falla, queda la imagen fija del mismo teléfono. Con «Reducir movimiento» el teléfono 3D
+  // se ve quieto (sin vaivén ni muelle) y se puede girar con el dedo.
   (function () {
-    var stage = document.querySelector('.phone-stage');
-    if (!stage || !window.PointerEvent) return;
-    var MAX = 25, HOVER = 8, K = 170, C = 16, PX = 0.3;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var x = 0, vel = 0, target = 0, dragging = false, id = null, x0 = 0, d0 = 0, raf = 0, last = 0, lastT = 0;
-    function base() { return parseFloat(getComputedStyle(stage).getPropertyValue('--tilt')) || 0; }
-    function clampTotal(d) { var b = base(); return Math.max(-MAX - b, Math.min(MAX - b, d)); }
-    function set(d) { x = d; stage.style.setProperty('--drag', d.toFixed(2)); }
-    function loop(now) {
-      raf = 0;
-      var dt = last ? Math.min(0.032, (now - last) / 1000) : 0.016;
-      last = now;
-      if (!dragging) { vel += (-K * (x - target) - C * vel) * dt; set(clampTotal(x + vel * dt)); }
-      if (!dragging && (Math.abs(x - target) > 0.02 || Math.abs(vel) > 0.05)) raf = requestAnimationFrame(loop);
-      else { if (!dragging) { vel = 0; set(target); } last = 0; }
+    var box = document.querySelector('.p3d'), inner = document.querySelector('.p3d-in'), vis = document.querySelector('.hero-visual');
+    if (!box || !inner || !vis || !window.Promise || !scriptSrc) return;
+    try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return; } catch (e) { return; }
+    var dyn; try { dyn = new Function('u', 'return import(u)'); } catch (e) { return; }   // navegadores sin import(): imagen fija
+    var xy = function (a) { return (box.getAttribute(a) || '').split(',').map(Number); };
+    var started = false;
+    function go() {
+      if (started) return; started = true;
+      dyn(new URL('telefono-3d.js?v=' + (box.getAttribute('data-v') || '1'), scriptSrc).href).then(function (m) {
+        var api = m.start(inner, {
+          lang: box.getAttribute('data-lang'), base: new URL('../', scriptSrc).href, screenSrc: box.getAttribute('data-screen'), from: xy('data-from'), to: xy('data-to'),
+          reduce: reduce, hit: vis, fit: { x: 0.3, t: 0.1, b: 0.18 },
+          getState: heroState || function () { return { p: 1, notif: false, arrived: true, out: false }; }
+        });
+        vis.classList.add('is-3d');
+        return api.ready.then(function () { box.classList.add('is-live'); window.__p3d = api; });
+      }).catch(function () { vis.classList.remove('is-3d'); });
     }
-    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    stage.addEventListener('pointerdown', function (e) {
-      if (e.button > 0) return;
-      dragging = true; id = e.pointerId; x0 = e.clientX; d0 = x; vel = 0; lastT = e.timeStamp;
-      if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
-      try { stage.setPointerCapture(id); } catch (er) {}
-      stage.classList.add('is-grab');
-    });
-    stage.addEventListener('pointermove', function (e) {
-      if (dragging) {
-        if (e.pointerId !== id) return;
-        var d = clampTotal(d0 - (e.clientX - x0) * PX), dts = (e.timeStamp - lastT) / 1000;
-        if (dts > 0.004) vel = (d - x) / dts;
-        lastT = e.timeStamp; set(d);
-        return;
-      }
-      if (fine && !reduce && e.pointerType === 'mouse') {
-        var r = stage.getBoundingClientRect(), off = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        target = -Math.max(-1, Math.min(1, off)) * HOVER; kick();
-      }
-    });
-    function release(e) {
-      if (!dragging || (e && e.pointerId !== id)) return;
-      dragging = false; stage.classList.remove('is-grab'); target = 0;
-      if (reduce) { vel = 0; set(0); return; }
-      vel = Math.max(-240, Math.min(240, vel)); kick();
-    }
-    stage.addEventListener('pointerup', release);
-    stage.addEventListener('pointercancel', release);
-    stage.addEventListener('lostpointercapture', release);
-    stage.addEventListener('pointerleave', function (e) {
-      if (dragging || e.pointerType !== 'mouse') return;
-      target = 0; if (reduce) set(0); else kick();
-    });
+    function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 150); })(go, { timeout: 1200 }); }
+    function afterLoad() { if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle); }
+    if (hasIO) new IntersectionObserver(function (en, ob) { if (en[en.length - 1].isIntersecting) { ob.disconnect(); afterLoad(); } }, { rootMargin: '200px 0px' }).observe(vis);
+    else afterLoad();
   })();
 })();
