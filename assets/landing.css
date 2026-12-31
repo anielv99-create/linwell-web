@@ -519,3 +519,11 @@ em.serif, .serif {
 .m1 .marquee-track i { color: var(--brand-300); }
 .card > .card-top { position: static; }
 .card .live { position: relative; z-index: 1; }
+/* v6: la franja va después de las tarjetas; tarjetitas de la ficha */
+.band { padding: 8px 0 24px; }
+.chip.c1 svg { color: var(--brand-600); }
+.chip .dot { margin: 0 4px 0 3px; }
+.chip.c1 { top: 24%; }
+.chip.c2 { top: 58%; }
+@media (prefers-reduced-motion: no-preference) { .chip .dot::after { animation: pulse 2s cubic-bezier(.2, .6, .35, 1) infinite; } }
+.nw { white-space: nowrap; }

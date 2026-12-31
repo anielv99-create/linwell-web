@@ -120,7 +120,8 @@
       var wide = false;
       var measureCards = function () {
         wide = window.matchMedia('(min-width: 900px)').matches;
-        var cx = list.offsetWidth / 2, cy = list.offsetHeight / 2;
+        // el montón se forma en la primera fila: así nunca tapa el título de la sección
+        var cx = list.offsetWidth / 2, cy = slots[0].offsetTop + slots[0].offsetHeight / 2;
         geo = slots.map(function (s, i) {
           var x = s.offsetLeft + s.offsetWidth / 2, y = s.offsetTop + s.offsetHeight / 2;
           var prevTop = i ? slots[i - 1].offsetTop : 0;
