@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba — teléfono 3D (prototipo, no enlazado)</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic-latin.woff2") format("woff2"); font-weight: 300 400; font-style: italic; font-display: swap; }
+:root { --text: #0E1730; --body: #5B6478; --line: #E3E8F2; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: var(--text); background: radial-gradient(120% 70% at 75% 10%, #EEF3FF 0%, #FFFFFF 60%) no-repeat, #fff; }
+.bar { padding: 10px 20px; font-size: 13px; color: var(--body); border-bottom: 1px solid var(--line); background: #FFFBEA; }
+.bar b { color: var(--text); }
+.bar a { color: inherit; }
+.hero { max-width: 1200px; margin: 0 auto; padding: 32px 20px 40px; display: grid; gap: 8px; }
+.h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 650; margin: 0; }
+.h1 em { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -.02em; }
+.lead { font-size: 18px; line-height: 1.5; color: var(--body); max-width: 34em; margin: 16px 0 0; }
+.p3d { position: relative; width: min(440px, 100%); aspect-ratio: 440 / 600; margin: 0 auto; }
+.p3d-canvas, .p3d-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p3d-canvas { cursor: grab; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.p3d.is-drag .p3d-canvas { cursor: grabbing; }
+.p3d-still { object-fit: contain; transition: opacity .35s ease; }
+.p3d.is-live .p3d-still { opacity: 0; pointer-events: none; }
+.hint { text-align: center; font-size: 13px; color: var(--body); margin: 0; }
+.fps { position: fixed; right: 10px; bottom: 10px; z-index: 9; font: 600 12px/1 ui-monospace, Menlo, monospace; background: rgba(14,23,48,.85); color: #fff; padding: 6px 8px; border-radius: 6px; }
+.filler { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; display: grid; gap: 16px; }
+.filler div { height: 220px; border-radius: 20px; background: #F4F6FB; border: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.1fr 1fr; align-items: center; padding-top: 56px; }
+  .p3d { width: 440px; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><b>Prototipo</b> · página de prueba no enlazada · <a href="?lang=en">EN</a> / <a href="?lang=es">ES</a> · <a href="?fps=1">FPS</a></div>
+<main>
+  <section class="hero">
+    <div>
+      <h1 class="h1" id="h1">Linwell<br>Your family, <em>close</em> by.</h1>
+      <p class="lead" id="lead">Linwell lets family members see each other on a map, get arrival and departure notices, speed and SOS alerts, and talk in a family chat.</p>
+    </div>
+    <div>
+      <div class="p3d" id="p3d">
+        <img class="p3d-still" id="still" src="assets/proto3d/telefono-quieto-en.webp" width="880" height="1200" alt="Linwell family map on a phone: Leo has arrived at Work.">
+      </div>
+      <p class="hint" id="hint">Drag the phone to turn it</p>
+    </div>
+  </section>
+  <section class="filler" aria-hidden="true"><div></div><div></div><div></div></section>
+</main>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en');
+const stage = document.getElementById('p3d'), img = document.getElementById('still'), hint = document.getElementById('hint');
+if (lang === 'es') {
+  document.documentElement.lang = 'es';
+  document.getElementById('h1').innerHTML = 'Linwell<br>Tu familia, <em>cerca.</em>';
+  document.getElementById('lead').textContent = 'Linwell permite a los miembros de una familia ver su ubicación en un mapa, recibir avisos de llegada y salida, alertas de velocidad y SOS, y hablar en un chat familiar.';
+  img.src = 'assets/proto3d/telefono-quieto-es.webp';
+  img.alt = 'Mapa familiar de Linwell en un teléfono: Leo ya llegó a Trabajo.';
+  hint.textContent = 'Arrastra el teléfono para girarlo';
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+const still = q.has('still');
+if (still) { img.remove(); hint.remove(); document.body.style.background = 'transparent'; }
+if ((!reduce || still) && hasGL()) {
+  let el = null;
+  if (q.has('fps')) { el = document.createElement('div'); el.className = 'fps'; el.textContent = '… fps'; document.body.appendChild(el); }
+  import('./assets/proto3d/telefono-3d.js?v=2').then((m) => {
+    const p = m.start(stage, { lang, still, onFps: (f) => { window.__fps = (window.__fps || []).concat(+f.toFixed(1)); if (el) el.textContent = f.toFixed(0) + ' fps'; } });
+    window.__p3d = p;
+    p.ready.then(() => { stage.classList.add('is-live'); window.__p3dReady = true; });
+  }).catch(() => { /* se queda la imagen fija */ });
+} else { hint.remove(); }
+</script>
+</body>
+</html>
