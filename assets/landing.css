@@ -1,4 +1,4 @@
-/* Linwell · página de inicio v8 (getlinwell.com y /es/). Estático, sin dependencias externas.
+/* Linwell · página de inicio v9 (getlinwell.com y /es/). Estático, sin dependencias externas.
    Fuentes: Geist y Fraunces cursiva (SIL OFL 1.1, ver assets/fonts/OFL-*.txt), servidas desde aquí.
    Solo se animan transform y opacity (y filter en las entradas). «Reducir movimiento»: solo fundidos. */
 
@@ -181,34 +181,33 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
 .hero-visual { position: relative; width: min(270px, 70vw); margin: 8px auto 0; }
 .phone-stage { transform-origin: 50% 0; will-change: transform; }
 .phone {
-  position: relative; aspect-ratio: 9 / 19.6; padding: 7px; border-radius: 42px;
+  position: relative; padding: 7px; border-radius: 42px;
   background: linear-gradient(150deg, #2B344F, #0D1328 42%, #1C243F);
   box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, .16), inset 0 0 0 3.5px #060A18, var(--shadow-lg);
 }
 .phone::before { content: ""; position: absolute; width: 2.5px; border-radius: 3px; background: #1C243F; right: -2.5px; top: 21%; height: 12%; }
-.screen { position: relative; height: 100%; border-radius: 35px; overflow: hidden; background: #E9EEF7; }
-.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.screen { position: relative; aspect-ratio: 800 / 1778; border-radius: 35px; overflow: hidden; background: #E9EEF7; }
+.screen img { width: 100%; height: 100%; object-fit: contain; }
 .screen::after { content: ""; position: absolute; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #060A18; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .06); }
 .screen-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .2), transparent 30%); }
-.notif-fly { position: absolute; z-index: 3; left: 50%; top: 8.5%; width: 90%; margin-left: -45%; --nx: 54px; --ny: 96px; --nr: 4deg; will-change: transform; }
+.notif-fly { position: absolute; z-index: 3; left: 50%; top: -3%; width: 86%; margin-left: -43%; --nx: 44px; --ny: 26px; --nr: 3deg; will-change: transform; }
 .notif {
-  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; text-align: left;
-  border: 1px solid transparent;
-  background: linear-gradient(rgba(255, 255, 255, .92), rgba(255, 255, 255, .92)) padding-box, linear-gradient(130deg, rgba(13, 95, 230, .3), rgba(232, 236, 244, .9) 40%, rgba(20, 198, 240, .3)) border-box;
+  display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 8px; border-radius: 16px; text-align: left;
+  background: rgba(255, 255, 255, .94); border: 1px solid #E2E8F3;
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: 0 2px 6px rgba(14, 23, 48, .06), 0 24px 44px -16px rgba(13, 47, 140, .34);
+  box-shadow: 0 2px 6px rgba(14, 23, 48, .06), 0 18px 36px -14px rgba(13, 47, 140, .32);
 }
-.notif-ico { flex: none; width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 3px 8px rgba(10, 47, 184, .25); align-self: center; }
+.notif-ico { flex: none; width: 30px; height: 30px; border-radius: 8px; }
 .notif-txt { flex: 1; min-width: 0; }
-.notif p { margin: 0; }
-.notif-head { display: flex; align-items: baseline; gap: 6px; }
-.notif-head b { font-size: 13px; line-height: 1.25; font-weight: 620; }
-.notif .when { margin-left: auto; font-size: 11.5px; color: var(--soft); white-space: nowrap; }
-.notif-body { font-size: 13px; line-height: 1.3; color: var(--text); margin-top: 1px !important; }
+.notif p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-head { font-size: 11.5px; line-height: 1.3; color: var(--soft); }
+.notif-head b { font-weight: 600; color: var(--body); }
+.notif-head .when::before { content: " · "; }
+.notif-body { font-size: 13.5px; line-height: 1.3; font-weight: 560; color: var(--text); }
 @media (min-width: 761px) {
   .hero { padding: 120px 0 var(--gap); }
   .hero-visual { width: 300px; }
-  .notif-fly { width: 280px; margin-left: -140px; --nx: -190px; --ny: 150px; --nr: -4deg; }
+  .notif-fly { width: 250px; margin-left: -125px; --nx: -200px; --ny: 150px; --nr: -4deg; }
 }
 @media (min-width: 1024px) {
   .hero { min-height: min(900px, 100svh); display: flex; align-items: center; padding: 100px 0 56px; }
@@ -381,37 +380,28 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
   .is-paused .dot::after, .is-paused .pin b, .is-paused .sos i, .is-paused .bub, .is-paused .orbit { animation-play-state: paused; }
 }
 
-/* Franja de avisos (tarjetitas con textos reales de la app), dos filas en sentidos contrarios */
-.band { position: relative; padding: 4px 0 var(--gap); overflow: clip; display: grid; gap: 12px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee { display: flex; width: max-content; }
-.marquee-track { display: flex; flex: none; align-items: center; gap: 12px; padding-right: 12px; }
-.nc {
-  flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 18px; white-space: nowrap;
-  border: 1px solid transparent;
-  background: linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, .9)) padding-box, linear-gradient(130deg, rgba(13, 95, 230, .22), var(--line) 45%, rgba(20, 198, 240, .22)) border-box;
-  box-shadow: var(--shadow-sm);
-}
-.nc-ico, .nc-av { flex: none; width: 30px; height: 30px; }
-.nc-ico { border-radius: 8px; }
-.nc-av { border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #CFE0FB; }
-.nc-t { display: flex; flex-direction: column; line-height: 1.25; }
-.nc b { font-size: 15px; font-weight: 580; color: var(--text); letter-spacing: -.01em; }
-.nc small { font-size: 12.5px; color: var(--body); }
-@media (min-width: 761px) { .nc b { font-size: 16px; } .nc small { font-size: 13px; } }
-@keyframes marqueeL { to { transform: translateX(-50%); } }
-@keyframes marqueeR { from { transform: translateX(-50%); } to { transform: none; } }
+/* Franja de frases de marca: una sola fila, logo + frase, pasa de derecha a izquierda sin cortes */
+.band { position: relative; padding: 8px 0 var(--gap); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marquee { display: flex; flex-wrap: nowrap; width: max-content; }
+.marquee-track { display: flex; flex: none; flex-wrap: nowrap; align-items: center; }
+.bp { flex: none; display: inline-flex; align-items: center; gap: 14px; margin-right: 64px; white-space: nowrap;
+  font-size: 21px; line-height: 1.3; font-weight: 520; letter-spacing: -.025em; color: var(--text); }
+.bp img { flex: none; width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(10, 47, 184, .2); }
+.bp .serif { font-weight: 300; padding-right: .08em; }
+.bp .grad { background: linear-gradient(100deg, var(--brand-900), var(--brand-600) 55%, var(--brand-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (min-width: 761px) { .bp { font-size: 30px; gap: 16px; margin-right: 88px; } .bp img { width: 32px; height: 32px; } }
+@keyframes marqueeL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .m1 { animation: marqueeL 60s linear infinite; }
-  .m2 { animation: marqueeR 68s linear infinite; }
-  .is-paused .m1, .is-paused .m2 { animation-play-state: paused; }
-  @media (hover: hover) and (pointer: fine) { .band:hover .marquee { animation-play-state: paused; } }
+  .marquee { animation: marqueeL 46s linear infinite; will-change: transform; }
+  .is-paused .marquee { animation-play-state: paused; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* quieta: frases en columna, centradas, sin solaparse */
   .band { -webkit-mask-image: none; mask-image: none; }
-  .marquee { width: auto; justify-content: center; padding: 0 var(--gutter); }
+  .marquee { width: auto; display: block; padding: 0 var(--gutter); }
   .marquee-track[aria-hidden] { display: none; }
-  .marquee-track { flex-wrap: wrap; justify-content: center; flex: 0 1 auto; padding: 0; }
+  .marquee-track { flex-direction: column; gap: 14px; }
+  .bp { margin: 0; white-space: normal; text-align: center; justify-content: center; }
 }
 
 /* Cada miembro: caja de vidrio con la ficha real de Leo (recorte, sin «Lost phone») */
