@@ -43,13 +43,13 @@ T = {
   c2=('SOS and alerts', 'Send an SOS to your family and receive speed, low-battery and weather alerts.'),
   c3=('Family chat', 'Talk with your family, share photos and send your location in a message.'),
   c4=('Places and alerts', 'Create Places like Home or Work and get an alert on arrival or departure.'),
-  now='now', leoDriving='Leo · Driving', atHome='At Home', sosActive='SOS active',
+  now='now', leoDriving='Leo · Driving', atHome='At Home', atPark='At Park', sosActive='SOS active',
   sosN='Manuel sent an SOS', sosS='Tap to see their location on the map',
   work='Work', placeN='Leo arrived at Work', placeS='Just now',
   loc='📍 My location', openMap='Tap to open in maps',
   msgs=['Good morning, family! All good?', 'Going to the park with Toby', 'Perfect, see you this afternoon'],
   times=['9:05 AM', '9:40 AM', '9:41 AM', '9:42 AM'],
-  mapAlt='Linwell welcome illustration: Leo driving on the map, Ana and Manuel at home.',
+  mapAlt='Linwell welcome illustration: Leo driving on the map, Ana nearby and Manuel at the park.',
   sosAlt='Linwell welcome illustration: Manuel sent an SOS and the family sees it on the map.',
   placeAlt='Linwell illustration: Leo enters the Work place and the family gets the notice “Leo arrived at Work”.',
   chatAlt='Linwell family chat with messages from Ana, Manuel and Leo.',
@@ -116,13 +116,13 @@ T = {
   c2=('SOS y alertas', 'Envía un SOS a tu familia y recibe alertas de velocidad, batería baja y clima.'),
   c3=('Chat familiar', 'Habla con tu familia, comparte fotos y envía tu ubicación en un mensaje.'),
   c4=('Lugares y avisos', 'Crea Lugares como Casa o Trabajo y recibe un aviso al llegar o salir.'),
-  now='ahora', leoDriving='Leo · Manejando', atHome='En Casa', sosActive='SOS activo',
+  now='ahora', leoDriving='Leo · Manejando', atHome='En Casa', atPark='En Parque', sosActive='SOS activo',
   sosN='Manuel envió un SOS', sosS='Toca para ver su ubicación en el mapa',
   work='Trabajo', placeN='Leo llegó a Trabajo', placeS='Hace un momento',
   loc='📍 Mi ubicación', openMap='Toca para abrir en el mapa',
   msgs=['¡Buenos días, familia! ¿Todo bien?', 'Voy con Toby al parque', 'Perfecto, nos vemos en la tarde'],
   times=['9:05 a. m.', '9:40 a. m.', '9:41 a. m.', '9:42 a. m.'],
-  mapAlt='Ilustración de bienvenida de Linwell: Leo manejando en el mapa, Ana y Manuel en casa.',
+  mapAlt='Ilustración de bienvenida de Linwell: Leo manejando en el mapa, Ana cerca y Manuel en el parque.',
   sosAlt='Ilustración de bienvenida de Linwell: Manuel envió un SOS y la familia lo ve en el mapa.',
   placeAlt='Ilustración de Linwell: Leo entra al lugar Trabajo y la familia recibe el aviso «Leo llegó a Trabajo».',
   chatAlt='Chat familiar de Linwell con mensajes de Ana, Manuel y Leo.',
@@ -229,7 +229,7 @@ def map_art(t, pre):
     s += f'<path class="dk-only" d="M44 168C74 144 112 132 146 127S204 122 226 120" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
     s += f'<path class="mo-only" d="M64 158C88 140 118 134 150 132S204 132 226 132" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
     s += '<g class="dk-l"><g class="hop">' + pin(px, 1, 78, 134, 60, 4, '#FFFFFF', pre + 'assets/img/av-ana-160.webp') + '</g></g>'
-    p, h = pill(px, 268, 238, t['atHome'], GREEN, (5, 9))
+    p, h = pill(px, 268, 238, t['atPark'], GREEN, (5, 9))
     s += '<g class="dk-r"><g class="hop h2">' + pin(px, 2, 268, 166, 60, 4, '#FFFFFF', pre + 'assets/img/av-manuel-160.webp') + p + '</g></g>'
     lp, lh = pill(px, 196, 10, t['leoDriving'], BLUE, (6, 10))
     top = 10 + lh + 6
@@ -518,10 +518,9 @@ STAT_ICONS = [
 
 def hand(t):
     pre = t['pre']; a, b, c = t['handH2']
-    img = 'mano-' + t['lang']
     stats = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{STAT_ICONS[k]}</svg>{esc(s)}</li>' for k, s in enumerate(t['handStats']))
     rng = ''.join(f'<span{" class=on" if k == 1 else ""}>{r}</span>' for k, r in enumerate(t['handRange']))
-    return f'''<!-- La mano con el Resumen de manejo: teléfono Android genérico con la captura real de la app (ver assets/img/hand-phone-NOTA.md) -->
+    return f'''<!-- La mano con el Resumen de manejo: teléfono Android genérico con la captura REAL de la app, sin cambios (ver assets/img/hand-phone-NOTA.md) -->
 <section class="section hand" data-pause>
   <div class="wrap">
     <div class="hand-grid">
@@ -529,7 +528,7 @@ def hand(t):
         <div class="hand-light" aria-hidden="true"></div>
         <div class="hand-contact" aria-hidden="true"></div>
         <div class="hand-move" data-parallax>
-          <img src="{pre}assets/img/{img}-800.webp" srcset="{pre}assets/img/{img}-520.webp 520w, {pre}assets/img/{img}-800.webp 800w" sizes="(min-width: 900px) 440px, 78vw" width="800" height="1250" alt="{esc(t['handAlt'])}" loading="lazy" decoding="async">
+          <img src="{pre}assets/img/mano-{t['lang']}-880.webp" srcset="{pre}assets/img/mano-{t['lang']}-440.webp 440w, {pre}assets/img/mano-{t['lang']}-700.webp 700w, {pre}assets/img/mano-{t['lang']}-880.webp 880w, {pre}assets/img/mano-{t['lang']}-1320.webp 1320w" sizes="(min-width: 900px) 440px, min(90vw, 350px)" width="1320" height="2572" alt="{esc(t['handAlt'])}" loading="lazy" decoding="async">
           <div class="hand-scr" aria-hidden="true">{sysnotif(pre, t['notifWhen'], '<b>Linwell</b>', esc(t['leftB']), 'left')}</div>
         </div>
       </div>

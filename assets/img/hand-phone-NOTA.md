@@ -46,12 +46,14 @@ letra), para que las dos digan lo mismo.
 Las insignias oficiales de Google Play (google-play-badge-en/es.png) recortadas a su borde, sin el margen
 transparente, para que en EN y ES midan lo mismo y queden alineadas con el texto.
 
-## mano-en / mano-es (520 y 800) — la foto que usa ahora la web
-Base: mano-generico.png (800×1250, fondo transparente), una mano con un teléfono Android genérico
-(cámara perforada, sin marca) con la tira de 3 botones de Android (☰ ○ ‹) abajo. Encima de su pantalla
-se puso la captura real de la app (familia-app docs/play-store/capturas-originales/{en,es}/4-drive.png,
-Familia Rivera): filas 78–2340 (sin su barra de estado ni su barrita de gestos), escalada a 402 px de
-ancho y colocada de x 300, y 90 hasta y 917, recortada con la forma de la pantalla de la foto.
-Para que encaje sin estirarla se quitaron 40 filas de fondo vacío (10 en la 365, 25 en la 1420 y 5 en
-la 1824); no se dibujó ni se cambió ningún dato. Se conservan la barra de estado y la cámara de la foto
-y la tira de los 3 botones queda a la vista. hand-summary-* (aspecto de iPhone) ya no se usa en la web.
+## mano-en / mano-es (440, 700, 880 y 1320) — v14, la foto que usa ahora la web
+Base: mano-generico.png (800×1250, fondo transparente), una mano con un teléfono Android genérico (cámara
+perforada, sin marca) con la tira de 3 botones de Android (☰ ○ ‹). Recortada a x 215–795, y 20–1150 (se quita
+mano y muñeca, no el teléfono) y ampliada a 1320 px (3x de los 440 px de escritorio).
+Encima de su pantalla va la captura REAL de la app, entera y sin cambios (familia-app
+docs/play-store/capturas-originales/{en,es}/4-drive.png, 1080×2400, Familia Rivera): filas 75–2345 (solo se
+quitan su barra de estado y su barrita de gestos), escalada a 402 px de la foto y colocada de y 72 a y 917,
+recortada con la forma de la pantalla. No se redibujó, quitó ni movió nada de la app.
+En la barra de estado de la foto (no es de la app) la hora pasa de 9:41 a 5:30, para que «Leo left Work» encaje
+con la historia del hero (llega a las 9:41). La notificación es HTML encima (tools/gen_landing.py, sysnotif).
+hand-summary-* (aspecto de iPhone) ya no se usa en la web.

@@ -346,7 +346,7 @@
       MW = W; MH = H; bx0 = wide ? pr - ox + 8 : 6; bx1 = W - (wide ? 8 : 6);
       setBox(mapEl, ox, oy, W, H); setBox(fgEl, ox, oy, W, H);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); fgSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var pts = wide ? [[xa, yBot], [xa, yTop], [xc, yTop], [xc, yW - 42]] : [[xa, yBot], [xa, yTop], [xc - 44, yTop]];
+      var pts = wide ? [[xa, yBot], [xa, yTop], [xc, yTop], [xc, yW - 42]] : [[xa, yBot], [xa, yTop], [xc - 60, yTop]];
       var rnd = rng(7);
       var avX = [xa, xc], avY = [yTop, yBot];
       var mx = fill(avX, W, rnd).filter(function (x) { return avX.every(function (a) { return Math.abs(a - x) > 30; }); });
@@ -417,8 +417,8 @@
       if (f !== frameIdx) { frameIdx = f; sprite.setAttribute('viewBox', (f % 12) * 128 + ' ' + Math.floor(f / 12) * 128 + ' 128 128'); }
       scrAt(phase === 'drive' && !reduce ? went / L : 1);
       if (phase !== 'drive' || reduce) setLabel(atLabel);
-      else if (now - lastLabel > 250) {
-        lastLabel = now;
+      else if (now === 1e9 || now - lastLabel > 250) {   // 1e9 = colocación inicial: no cuenta como hora (si no, la 1.ª vuelta no cambiaba la velocidad)
+        if (now !== 1e9) lastLabel = now;
         var m = Math.max(6, Math.round(28 * (v / VMAX)));
         if (m !== shownMph) { shownMph = m; setLabel(label + m + ' mph'); }
       }
@@ -437,11 +437,10 @@
         var vt = Math.min(VMAX - (VMAX - VMIN) * turnAhead(went), Math.sqrt(2 * ACC * Math.max(0, left)));
         v += (vt - v) * Math.min(1, dt * (vt < v ? 6 : 1.8));
         went = Math.min(L, went + Math.max(v, left < 30 ? 10 : 0) * dt);
-        if (L - went < 0.5) { went = L; v = 0; phase = 'here'; phaseT = 0; heroSec.classList.add('n-on'); }
+        if (L - went < 0.5) { went = L; v = 0; phase = 'here'; phaseT = 0; heroSec.classList.add('n-on'); heroSec.classList.add('is-arrived'); } // etiqueta, aviso y lista a la vez
       } else {
         phaseT += dt;
         if (phase === 'here') {
-          if (phaseT > 0.7) heroSec.classList.add('is-arrived');    // la lista cambia a «En Trabajo»
           if (phaseT > 3.9) heroSec.classList.remove('n-on');        // la notificación vuelve a subir
           if (phaseT > 5.4) { phase = 'out'; phaseT = 0; story.classList.add('is-out'); bubble.classList.add('is-out'); if (scrLeo) scrLeo.classList.add('is-out'); heroSec.classList.remove('is-arrived'); }
         } else if (phase === 'out' && phaseT > 0.8) {
