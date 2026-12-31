@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="stylesheet" href="../style.css">
 <script src="../get.js" defer></script>
+<link rel="stylesheet" href="../assets/pie.css">
 </head>
 <body>
 <header class="top">
@@ -37,10 +38,21 @@
 </section>
 </article>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <p>Questions? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
-    <p class="small">© 2026 Linwell · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+<!-- Pie común a toda la web: lo escribe tools/pie.py (no editar a mano) -->
+<footer class="pie">
+  <div class="pie-glow" aria-hidden="true"></div>
+  <div class="pie-wrap">
+    <div class="pie-cols">
+      <div class="pie-brand"><a href="../"><img src="../assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a><p>Family location sharing, privacy first.</p></div>
+      <nav class="pie-col" aria-label="Product"><h3>Product</h3><ul><li><a href="../#features">Features</a></li><li><a href="../#how-it-works">How it works</a></li><li><a href="../#privacy">Privacy</a></li><li><a href="../#faq">FAQ</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../delete-account.html">Delete account</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Contact"><h3>Contact</h3><ul><li><a href="mailto:hello@getlinwell.com">hello<wbr>@getlinwell.com</a></li><li><a href="../es/get/" hreflang="es" lang="es">Español</a></li></ul></nav>
+    </div>
+    <nav class="pie-mini" aria-label="Legal">
+      <ul class="pie-line" aria-label="Legal"><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../delete-account.html">Delete account</a></li></ul>
+      <ul class="pie-line" aria-label="Contact"><li><a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></li><li><a href="../es/get/" hreflang="es" lang="es">Español</a></li></ul>
+    </nav>
+    <p class="pie-copy">© 2026 Linwell · Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 </body>

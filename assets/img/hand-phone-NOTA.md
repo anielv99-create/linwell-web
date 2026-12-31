@@ -22,3 +22,26 @@ reproducción de viajes (familia-app assets/carro/carro-b-*.png), reducida para 
 Fotos ficticias del onboarding de la app (familia-app assets/onboarding/), reducidas.
 Las tarjetas de funciones redibujan en SVG las ilustraciones de bienvenida de la app
 (familia-app src/components/onboarding/welcome-art.tsx: MapArt, SosArt, PlacesArt y PrivacyArt).
+
+# v13 (31-dic-2026)
+
+## hand-summary-en-520.webp / hand-summary-en-800.webp
+La misma foto con la pantalla en inglés hecha igual que la española: encima se puso la captura real
+de la app en inglés (familia-app docs/play-store/capturas-originales/en/4-drive.png, Familia Rivera),
+sin su barra de estado, escalada a 403×860 px con las esquinas de abajo redondeadas (radio 43), en x 299,
+y 97. Así EN y ES muestran la misma pestaña (Admin), la de la pantalla real del Resumen de manejo.
+hand-summary-520/800.webp (la de Gemini con la pantalla en inglés) ya no se usa en la web.
+
+## map2-en / map2-es (400 y 800)
+Las capturas del mapa del hero (map-en / map-es) sin el pin fijo de Leo: encima del pin se copió un trozo
+de calles de la misma captura (con los bordes suavizados) y se reconstruyó el borde del maletín con su
+propia mitad izquierda. En la web, un Leo dibujado con código maneja por esa pantalla y llega junto al
+maletín cuando la lista cambia a «En Trabajo». No se cambió ningún otro dato de la captura.
+
+## leo-card-es (560 y 1080)
+El clima decía 39° y en inglés 38°: se copió el «38°» de la tarjeta en inglés encima (misma posición y
+letra), para que las dos digan lo mismo.
+
+## play-badge-en.png / play-badge-es.png
+Las insignias oficiales de Google Play (google-play-badge-en/es.png) recortadas a su borde, sin el margen
+transparente, para que en EN y ES midan lo mismo y queden alineadas con el texto.

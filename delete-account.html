@@ -2,55 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Delete your Linwell account · Linwell</title>
 <meta name="description" content="You can delete your Linwell account and its data at any time, from the app or by email.">
 <link rel="canonical" href="https://getlinwell.com/delete-account.html">
 <link rel="alternate" hreflang="en" href="https://getlinwell.com/delete-account.html">
 <link rel="alternate" hreflang="es" href="https://getlinwell.com/es/delete-account.html">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/pie.css">
+<link rel="stylesheet" href="assets/legal.css">
+<script>document.documentElement.className += ' js';</script>
+<script src="assets/legal.js" defer></script>
 </head>
-<body>
-<header class="top">
+<body class="legal legal-delete-account">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top is-scrolled legal-top">
   <div class="wrap top-in">
-    <a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Linwell</a>
+    <a class="brand" href="./" aria-label="Linwell, home"><img src="assets/img/logo-64.webp" alt="" width="30" height="30">Linwell</a>
+    <nav class="nav" id="nav" aria-label="Linwell">
+      <a href="./#features">Features</a>
+      <a href="./#how-it-works">How it works</a>
+      <a href="./#privacy">Privacy</a>
+      <a href="./#faq">FAQ</a>
+      <a class="nav-lang" href="es/delete-account.html" hreflang="es" lang="es">Español</a>
+    </nav>
     <a class="lang" href="es/delete-account.html" hreflang="es" lang="es">Español</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false"><span></span><b class="sr-only">Menu</b></button>
   </div>
-  <nav class="wrap nav" aria-label="Linwell"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html" aria-current="page">Delete account</a></nav>
+  <div class="read-bar" aria-hidden="true"><i></i></div>
 </header>
-<main class="wrap">
+
+<main id="main" class="legal-main">
+<div class="wrap">
 <article class="doc">
-<h1>Delete your Linwell account</h1>
+<header class="doc-head">
+<h1>Delete your Linwell <em class="serif">account</em></h1>
 <p class="lead">You can delete your Linwell account and its data at any time, from the app or by email.</p>
-<section><h2>From the app</h2>
-<ol class="steps"><li>Open Linwell and sign in.</li><li>Go to the <b>Family</b> tab (<b>Admin</b> if you are an admin) and tap your photo at the top right to open <b>My settings</b>.</li><li>At the bottom of <b>My settings</b>, tap <b>Delete account</b>.</li><li>Confirm by tapping <b>Delete</b>.</li></ol>
+</header>
+<div class="doc-body">
+<div class="doc-text">
+<section class="steps-sec" id="s1"><h2>From the app</h2>
+<ol class="steps"><li>Open Linwell and sign in.</li><li>Go to the <b>Family</b> tab (<b>Admin</b> if you are an admin) and tap the gear at the top right to open <b>My settings</b>.</li><li>At the bottom of <b>My settings</b>, tap <b>Delete account</b>.</li><li>Confirm by tapping <b>Delete</b>.</li></ol>
 <p class="note">If you're your family's only admin, your family will also be deleted for all its members. To keep it, appoint another admin first. If there is another admin, only your account is deleted and the family stays.</p>
 </section>
-<section><h2>If you no longer have the app</h2>
+<section class="mail-card" id="s2"><h2>If you no longer have the app</h2>
 <p>Email <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a> with the subject “Delete my account” from your account's email address. We will delete it within 30 days.</p>
 <p><a class="button" href="mailto:hello@getlinwell.com?subject=Delete%20my%20account">Email us</a></p>
 </section>
-<section><h2>What is deleted</h2>
+<div class="two-cols">
+<section class="col-del" id="s3"><h2>What is deleted</h2>
 <ul><li>Your profile, name and email</li><li>Your profile photo</li><li>Your location (latest and route history)</li><li>Your driving data, place arrivals and departures, and your alerts (speed, SOS, battery and weather)</li><li>Your chat messages (including your private conversations, also the messages sent to you) and the photos you sent</li><li>Your notification and privacy preferences</li><li>Your phone's technical data, location service events and your problem reports</li><li>Your notification and location engine identifiers</li></ul>
 </section>
-<section id="kept"><h2>What is kept</h2>
+<section class="col-kept" id="kept"><h2>What is kept</h2>
 <p>If your family continues (because you were not its only admin), what you created for the family stays with it, <b>without your name</b>:</p>
 <ul><li><b>Places</b> you created (for example “Home”): they stay with the family until an admin deletes them.</li><li><b>Pets and things</b> you added (with their photos): they stay with the family until it deletes them. Messages from people who find them are deleted after 90 days.</li><li><b>Lost mode activations</b> you made as an admin: the message and contact phone number stay, without saying who turned it on, and are deleted 90 days after activation (once it is turned off).</li><li><b>SOS alerts from other members that you marked as resolved</b>: they stay, without saying who resolved them, and are deleted after 90 days.</li></ul>
 <p>Also:</p>
 <ul><li><b>Reports about your messages</b> made by other members: the copy of the reported message stays, without your name, and is deleted after 90 days.</li><li><b>Notifications already delivered</b> to your family's phones: they stay on those phones until each person clears them. We can't delete them remotely.</li><li><b>Temporary copies of changed tables</b>: if you delete your account while one of these copies exists (at most 14 days, see the Privacy Policy), your family membership may remain in that copy until it is deleted automatically.</li><li><b>Your deletion request email</b> (if you asked by email): we delete it once the request is completed.</li></ul>
 <p>Nothing else: no other records with your name.</p>
 </section>
-<section><h2>When</h2>
+</div>
+<section id="s5"><h2>When</h2>
 <ul><li>From the app: your data is permanently deleted when you confirm. This cannot be undone.</li><li>By email: within 30 days of your request.</li></ul>
 <p>More details in the <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
+</div>
+</div>
 </article>
+</div>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <p>Questions? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
-    <p class="small">© 2026 Linwell · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete account</a></p>
+
+<!-- Pie común a toda la web: lo escribe tools/pie.py (no editar a mano) -->
+<footer class="pie">
+  <div class="pie-glow" aria-hidden="true"></div>
+  <div class="pie-wrap">
+    <div class="pie-cols">
+      <div class="pie-brand"><a href="./"><img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a><p>Family location sharing, privacy first.</p></div>
+      <nav class="pie-col" aria-label="Product"><h3>Product</h3><ul><li><a href="./#features">Features</a></li><li><a href="./#how-it-works">How it works</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="./privacy.html">Privacy Policy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./delete-account.html">Delete account</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Contact"><h3>Contact</h3><ul><li><a href="mailto:hello@getlinwell.com">hello<wbr>@getlinwell.com</a></li><li><a href="es/delete-account.html" hreflang="es" lang="es">Español</a></li></ul></nav>
+    </div>
+    <nav class="pie-mini" aria-label="Legal">
+      <ul class="pie-line" aria-label="Legal"><li><a href="./privacy.html">Privacy Policy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./delete-account.html">Delete account</a></li></ul>
+      <ul class="pie-line" aria-label="Contact"><li><a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></li><li><a href="es/delete-account.html" hreflang="es" lang="es">Español</a></li></ul>
+    </nav>
+    <p class="pie-copy">© 2026 Linwell · Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 </body>

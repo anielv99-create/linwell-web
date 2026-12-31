@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="../../logo.png">
 <link rel="stylesheet" href="../../style.css">
 <script src="../../get.js" defer></script>
+<link rel="stylesheet" href="../../assets/pie.css">
 </head>
 <body>
 <header class="top">
@@ -37,10 +38,21 @@
 </section>
 </article>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <p>¿Preguntas? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
-    <p class="small">© 2026 Linwell · <a href="../privacy.html">Privacidad</a> · <a href="../terms.html">Términos</a></p>
+<!-- Pie común a toda la web: lo escribe tools/pie.py (no editar a mano) -->
+<footer class="pie">
+  <div class="pie-glow" aria-hidden="true"></div>
+  <div class="pie-wrap">
+    <div class="pie-cols">
+      <div class="pie-brand"><a href="../"><img src="../../assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a><p>Ubicación familiar, con la privacidad primero.</p></div>
+      <nav class="pie-col" aria-label="Producto"><h3>Producto</h3><ul><li><a href="../#funciones">Funciones</a></li><li><a href="../#como-funciona">Cómo funciona</a></li><li><a href="../#privacidad">Privacidad</a></li><li><a href="../#preguntas">Preguntas</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="../privacy.html">Política de privacidad</a></li><li><a href="../terms.html">Términos</a></li><li><a href="../delete-account.html">Borrar cuenta</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Contacto"><h3>Contacto</h3><ul><li><a href="mailto:hello@getlinwell.com">hello<wbr>@getlinwell.com</a></li><li><a href="../../get/" hreflang="en" lang="en">English</a></li></ul></nav>
+    </div>
+    <nav class="pie-mini" aria-label="Legal">
+      <ul class="pie-line" aria-label="Legal"><li><a href="../privacy.html">Política de privacidad</a></li><li><a href="../terms.html">Términos</a></li><li><a href="../delete-account.html">Borrar cuenta</a></li></ul>
+      <ul class="pie-line" aria-label="Contacto"><li><a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></li><li><a href="../../get/" hreflang="en" lang="en">English</a></li></ul>
+    </nav>
+    <p class="pie-copy">© 2026 Linwell · Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
   </div>
 </footer>
 </body>

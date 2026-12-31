@@ -1,0 +1,130 @@
+/* Linwell · páginas legales (Privacy, Terms, Delete account) con el diseño de la principal.
+   Usa landing.css (letras, cabecera, pie azul) y añade solo lo del documento.
+   El texto legal es el de siempre: aquí solo cambia cómo se ve. */
+
+body.legal { background: #fff; }
+.legal-main { position: relative; isolation: isolate; padding-top: 64px; }
+
+/* barra de lectura de 2 px bajo la cabecera (solo Privacy) */
+.read-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; display: none; }
+.read-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand-600), #14C6F0); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.legal-privacy .read-bar { display: block; }
+
+/* ---------- Cabecera del documento ---------- */
+.doc { max-width: none; }
+.doc-head { position: relative; padding: 48px 0 26px; max-width: 760px; }
+.doc-head h1 { font-size: 36px; line-height: 1.08; letter-spacing: -.04em; font-weight: 580; }
+.doc-head h1 .serif { font-weight: 300; color: var(--brand-700); }
+.doc-head .updated { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
+.doc-head .lead { margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: var(--body); max-width: 68ch; }
+@media (min-width: 761px) {
+  .doc-head { padding: 96px 0 40px; }
+  .doc-head h1 { font-size: 56px; }
+  .doc-head .lead { font-size: 19px; }
+}
+
+/* ---------- Texto ---------- */
+.doc-text { min-width: 0; max-width: 700px; }
+.doc-text section { padding: 26px 0 6px; scroll-margin-top: 130px; }
+.doc-text h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; color: var(--text); }
+@media (min-width: 761px) { .doc-text h2 { font-size: 26px; } }
+.doc-text p, .doc-text li { font-size: 17px; line-height: 1.7; color: #334155; }
+.doc-text p { margin: 14px 0 0; }
+.doc-text ul, .doc-text ol { margin: 14px 0 0; padding-left: 1.25em; }
+.doc-text li { margin: 7px 0 0; padding-left: .2em; }
+.doc-text li::marker { color: var(--brand-600); }
+.doc-text b { font-weight: 620; color: var(--text); }
+.doc-text a { font-weight: 550; overflow-wrap: anywhere; }
+
+/* aparición muy suave (0,2 s, sin desenfoque). Solo si legal.js arrancó: sin él, el texto se ve igual */
+.anim-on .doc-text section { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.anim-on .doc-text section.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .anim-on .doc-text section { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Índice (Privacy: con punto azul que avanza; Terms: simple) ---------- */
+.toc summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--text); }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--brand-600); border-bottom: 2px solid var(--brand-600); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
+.toc details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.toc-track { position: relative; }
+.toc-list { list-style: none; margin: 0; padding: 4px 0 10px; }
+.toc-list a { display: flex; align-items: center; min-height: 40px; padding: 6px 0; color: var(--body); text-decoration: none; font-size: 14.5px; line-height: 1.35; font-weight: 500; }
+.toc-list a:hover { color: var(--text); }
+.toc-list a.on { color: var(--brand-700); font-weight: 600; }
+
+/* teléfono: «En esta página» fijo bajo la cabecera (Privacy) o cerrado en el sitio (Terms) */
+@media (max-width: 1023px) {
+  .toc { margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .toc-route { position: sticky; top: 64px; z-index: 20; }
+  .toc-list { max-height: 60vh; overflow: auto; border-top: 1px solid var(--line); }
+  .toc-dot { display: none; }
+  .toc-simple { margin-top: 4px; }
+}
+
+/* escritorio: índice fijo a la izquierda (Privacy) o a la derecha (Terms) */
+@media (min-width: 1024px) {
+  .doc-body { display: grid; gap: 72px; align-items: start; }
+  .legal-privacy .doc-body { grid-template-columns: 260px minmax(0, 700px); }
+  .legal-terms .doc-body { grid-template-columns: minmax(0, 760px) 240px; justify-content: space-between; }
+  .toc { position: sticky; top: 104px; }
+  .toc summary { display: none; }
+  .toc-route .toc-track { padding-left: 22px; }
+  .toc-route .toc-track::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 16px; width: 2px; border-radius: 2px; background: repeating-linear-gradient(to bottom, #D6E2F7 0 4px, transparent 4px 9px); }
+  .toc-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-600); box-shadow: 0 0 0 4px rgba(13, 95, 230, .16); transform: translateY(var(--y, 18px)); transition: transform .35s var(--ease); }
+  .toc-route .toc-list a { font-size: 14px; min-height: 36px; }
+  .toc-simple { border-left: 1px solid var(--line); padding-left: 22px; }
+  .toc-simple .toc-dot { display: none; }
+  .toc-simple .toc-list a { min-height: 34px; font-size: 14px; }
+}
+
+/* ---------- Privacy: «documento con guía» ---------- */
+.doc-map { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 420px; opacity: .55; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+@media (max-width: 760px) { .doc-map { height: 300px; } }
+
+/* ---------- Terms: «una hoja clara» ---------- */
+.legal-terms .legal-main { background: linear-gradient(#EEF4FF, #F7FAFF 260px, #fff 520px); }
+.legal-terms .doc-text section { position: relative; }
+.legal-terms .num { display: block; font-size: 30px; line-height: 1; font-weight: 500; letter-spacing: -.04em; color: var(--brand-600); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+@media (min-width: 761px) {
+  .legal-terms .doc-text section { padding-left: 76px; }
+  .legal-terms .num { position: absolute; left: 0; top: 24px; width: 60px; font-size: 40px; margin: 0; }
+}
+.legal-terms .callout { margin: 22px 0 8px; padding: 22px 22px 22px; border-radius: 20px; background: #FFF7EA; border: 1px solid #F3D49A; box-shadow: 0 10px 30px -20px rgba(146, 96, 10, .45); }
+.legal-terms .callout .num { color: #B45309; }
+.legal-terms .callout p { color: #3F2D0B; }
+@media (min-width: 761px) { .legal-terms .callout { padding: 24px 28px 26px 104px; } .legal-terms .callout .num { left: 28px; } }
+
+/* ---------- Delete account: «guía de ayuda» ---------- */
+.legal-delete-account .legal-main { background: #FAFBFE; }
+.legal-delete-account .doc-text { max-width: none; }
+.legal-delete-account .doc-text > section:not(.steps-sec):not(.mail-card) { max-width: 760px; }
+/* los 4 pasos en tarjetas numeradas, unidas por una línea de ruta fina */
+.steps-sec ol.steps { counter-reset: st; list-style: none; padding: 0; margin: 20px 0 0; position: relative; display: grid; gap: 14px; }
+.steps-sec ol.steps::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: repeating-linear-gradient(to bottom, #9DBBFF 0 5px, transparent 5px 11px); }
+.steps-sec ol.steps li { counter-increment: st; position: relative; margin: 0; padding: 14px 16px 14px 60px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-size: 16.5px; line-height: 1.55; }
+.steps-sec ol.steps li::before { content: counter(st); position: absolute; left: 8px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-600); color: #fff; font-size: 14px; font-weight: 650; box-shadow: 0 0 0 4px #FAFBFE; }
+@media (min-width: 1024px) {
+  .steps-sec ol.steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .steps-sec ol.steps::before { left: 24px; right: 24px; top: 33px; bottom: auto; width: auto; height: 2px; background: repeating-linear-gradient(to right, #9DBBFF 0 5px, transparent 5px 11px); }
+  .steps-sec ol.steps li { padding: 64px 18px 20px; }
+  .steps-sec ol.steps li::before { left: 18px; top: 19px; }
+}
+/* aviso del único administrador: recuadro ámbar justo después de los pasos */
+.steps-sec .note { margin: 18px 0 0; padding: 16px 18px 16px 50px; position: relative; border-radius: 16px; background: #FFF7E6; border: 1px solid #F1CB7A; color: #4A3407; font-size: 16px; line-height: 1.6; }
+.steps-sec .note::before { content: "!"; position: absolute; left: 16px; top: 16px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #D97706; color: #fff; font-weight: 700; font-size: 14px; line-height: 1; }
+/* correo en su propia tarjeta, con la dirección grande y el botón */
+.mail-card { margin-top: 30px; padding: 24px 22px 24px !important; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.mail-card p:first-of-type a { display: block; margin: 8px 0; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; color: var(--brand-700); text-decoration: none; }
+.mail-card .button { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--text); color: #fff; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 24px -12px rgba(14, 23, 48, .6); transition: transform .2s ease, background-color .2s ease; }
+.mail-card .button:hover { background: var(--brand-700); transform: translateY(-1px); }
+@media (min-width: 761px) { .mail-card { padding: 30px 34px !important; } .mail-card .button { display: inline-flex; } }
+/* «Qué se borra» y «Qué se conserva», bien separados */
+.two-cols { display: grid; gap: 16px; margin-top: 14px; }
+.two-cols > section { padding: 22px 20px 20px !important; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+.two-cols > .col-del { border-top: 3px solid var(--brand-600); }
+.two-cols > .col-kept { border-top: 3px solid #14B8A6; }
+.two-cols li { font-size: 16px; }
+@media (min-width: 900px) { .two-cols { grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; } }
+
+/* ---------- Pie azul sin el bloque de descarga ---------- */

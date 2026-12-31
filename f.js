@@ -78,6 +78,9 @@
       };
 
   var app = document.getElementById('app');
+  // Pie común (tools/pie.py): en navegadores en español se usa la versión en español que trae la página
+  var pieEs = document.getElementById('pie-es'), pie = document.querySelector('footer.pie');
+  if (es && pieEs && pie && pieEs.content) pie.parentNode.replaceChild(document.importNode(pieEs.content, true), pie);
   var privacyFoot = document.getElementById('privacy-foot');
   if (privacyFoot) {
     privacyFoot.textContent = T.privacy;

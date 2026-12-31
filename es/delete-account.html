@@ -2,55 +2,94 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Borrar tu cuenta de Linwell · Linwell</title>
 <meta name="description" content="Puedes borrar tu cuenta de Linwell y sus datos cuando quieras, desde la app o por correo.">
 <link rel="canonical" href="https://getlinwell.com/es/delete-account.html">
 <link rel="alternate" hreflang="en" href="https://getlinwell.com/delete-account.html">
 <link rel="alternate" hreflang="es" href="https://getlinwell.com/es/delete-account.html">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="../logo.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/pie.css">
+<link rel="stylesheet" href="../assets/legal.css">
+<script>document.documentElement.className += ' js';</script>
+<script src="../assets/legal.js" defer></script>
 </head>
-<body>
-<header class="top">
+<body class="legal legal-delete-account">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top is-scrolled legal-top">
   <div class="wrap top-in">
-    <a class="brand" href="./"><img src="../logo.png" alt="" width="32" height="32">Linwell</a>
+    <a class="brand" href="./" aria-label="Linwell, inicio"><img src="../assets/img/logo-64.webp" alt="" width="30" height="30">Linwell</a>
+    <nav class="nav" id="nav" aria-label="Linwell">
+      <a href="./#funciones">Funciones</a>
+      <a href="./#como-funciona">Cómo funciona</a>
+      <a href="./#privacidad">Privacidad</a>
+      <a href="./#preguntas">Preguntas</a>
+      <a class="nav-lang" href="../delete-account.html" hreflang="en" lang="en">English</a>
+    </nav>
     <a class="lang" href="../delete-account.html" hreflang="en" lang="en">English</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false"><span></span><b class="sr-only">Menú</b></button>
   </div>
-  <nav class="wrap nav" aria-label="Linwell"><a href="./">Inicio</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="delete-account.html" aria-current="page">Borrar cuenta</a></nav>
+  <div class="read-bar" aria-hidden="true"><i></i></div>
 </header>
-<main class="wrap">
+
+<main id="main" class="legal-main">
+<div class="wrap">
 <article class="doc">
-<h1>Borrar tu cuenta de Linwell</h1>
+<header class="doc-head">
+<h1>Borrar tu cuenta de <em class="serif">Linwell</em></h1>
 <p class="lead">Puedes borrar tu cuenta de Linwell y sus datos cuando quieras, desde la app o por correo.</p>
-<section><h2>Desde la app</h2>
-<ol class="steps"><li>Abre Linwell e inicia sesión.</li><li>Ve a la pestaña <b>Familia</b> (<b>Admin</b> si eres administrador) y toca tu foto arriba a la derecha para abrir <b>Mis ajustes</b>.</li><li>Al final de <b>Mis ajustes</b>, toca <b>Eliminar cuenta</b>.</li><li>Confirma tocando <b>Eliminar</b>.</li></ol>
+</header>
+<div class="doc-body">
+<div class="doc-text">
+<section class="steps-sec" id="s1"><h2>Desde la app</h2>
+<ol class="steps"><li>Abre Linwell e inicia sesión.</li><li>Ve a la pestaña <b>Familia</b> (<b>Admin</b> si eres administrador) y toca el engranaje arriba a la derecha para abrir <b>Mis ajustes</b>.</li><li>Al final de <b>Mis ajustes</b>, toca <b>Eliminar cuenta</b>.</li><li>Confirma tocando <b>Eliminar</b>.</li></ol>
 <p class="note">Si eres el único administrador de tu familia, también se borrará la familia para todos sus miembros. Si quieres que siga, nombra antes a otro administrador. Si hay otro administrador, solo se borra tu cuenta y la familia sigue.</p>
 </section>
-<section><h2>Si ya no tienes la app</h2>
+<section class="mail-card" id="s2"><h2>Si ya no tienes la app</h2>
 <p>Escribe a <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a> con el asunto «Borrar mi cuenta» desde el correo de tu cuenta. La borraremos en un máximo de 30 días.</p>
 <p><a class="button" href="mailto:hello@getlinwell.com?subject=Borrar%20mi%20cuenta">Escríbenos</a></p>
 </section>
-<section><h2>Qué se borra</h2>
+<div class="two-cols">
+<section class="col-del" id="s3"><h2>Qué se borra</h2>
 <ul><li>Tu perfil, tu nombre y tu correo</li><li>Tu foto de perfil</li><li>Tu ubicación (la última y el historial de recorridos)</li><li>Tus datos de manejo, tus llegadas y salidas de lugares y tus alertas (velocidad, SOS, batería y clima)</li><li>Tus mensajes del chat (también tus conversaciones privadas, incluidos los mensajes que te enviaron) y las fotos que enviaste</li><li>Tus preferencias de avisos y de privacidad</li><li>Los datos técnicos de tu teléfono, los eventos del servicio de ubicación y tus reportes de problemas</li><li>Tus identificadores de notificaciones y del motor de ubicación</li></ul>
 </section>
-<section id="se-conserva"><h2>Qué se conserva</h2>
+<section class="col-kept" id="se-conserva"><h2>Qué se conserva</h2>
 <p>Si tu familia sigue (porque no eras su único administrador), lo que creaste para la familia se queda para ella, <b>sin tu nombre</b>:</p>
 <ul><li><b>Lugares</b> que creaste (por ejemplo «Casa»): siguen para la familia hasta que un administrador los borre.</li><li><b>Mascotas y objetos</b> que agregaste (con sus fotos): siguen para la familia hasta que los borre. Los avisos de quien los encuentre se borran a los 90 días.</li><li><b>Activaciones del Modo perdido</b> que hiciste como administrador: el mensaje y el teléfono de contacto se quedan, sin decir quién lo activó, y se borran a los 90 días de activarse (si ya está desactivado).</li><li><b>Alertas SOS de otros miembros que marcaste como resueltas</b>: siguen, sin decir quién las resolvió, y se borran a los 90 días.</li></ul>
 <p>Además:</p>
 <ul><li><b>Reportes de tus mensajes</b> que hicieron otros miembros: la copia del mensaje reportado se queda, sin tu nombre, y se borra a los 90 días.</li><li><b>Avisos que ya llegaron</b> a los teléfonos de tu familia (notificaciones): se quedan en esos teléfonos hasta que cada persona los borre. No los podemos borrar a distancia.</li><li><b>Copias temporales de tablas que cambiamos</b>: si borras tu cuenta mientras existe una de esas copias (14 días como máximo; ver la Política de privacidad), tu pertenencia a la familia puede quedar en esa copia hasta que se borre sola.</li><li><b>Tu correo pidiendo el borrado</b> (si lo pediste por correo): lo borramos al terminar la solicitud.</li></ul>
 <p>Nada más: ningún otro registro con tu nombre.</p>
 </section>
-<section><h2>Cuándo</h2>
+</div>
+<section id="s5"><h2>Cuándo</h2>
 <ul><li>Desde la app: tus datos se borran para siempre al confirmar. No se puede deshacer.</li><li>Por correo: en un máximo de 30 días desde tu solicitud.</li></ul>
 <p>Más detalles en la <a href="privacy.html">Política de privacidad</a>.</p>
 </section>
+</div>
+</div>
 </article>
+</div>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <p>¿Preguntas? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
-    <p class="small">© 2026 Linwell · <a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos</a> · <a href="delete-account.html">Borrar cuenta</a></p>
+
+<!-- Pie común a toda la web: lo escribe tools/pie.py (no editar a mano) -->
+<footer class="pie">
+  <div class="pie-glow" aria-hidden="true"></div>
+  <div class="pie-wrap">
+    <div class="pie-cols">
+      <div class="pie-brand"><a href="./"><img src="../assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a><p>Ubicación familiar, con la privacidad primero.</p></div>
+      <nav class="pie-col" aria-label="Producto"><h3>Producto</h3><ul><li><a href="./#funciones">Funciones</a></li><li><a href="./#como-funciona">Cómo funciona</a></li><li><a href="./#privacidad">Privacidad</a></li><li><a href="./#preguntas">Preguntas</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="./privacy.html">Política de privacidad</a></li><li><a href="./terms.html">Términos</a></li><li><a href="./delete-account.html">Borrar cuenta</a></li></ul></nav>
+      <nav class="pie-col" aria-label="Contacto"><h3>Contacto</h3><ul><li><a href="mailto:hello@getlinwell.com">hello<wbr>@getlinwell.com</a></li><li><a href="../delete-account.html" hreflang="en" lang="en">English</a></li></ul></nav>
+    </div>
+    <nav class="pie-mini" aria-label="Legal">
+      <ul class="pie-line" aria-label="Legal"><li><a href="./privacy.html">Política de privacidad</a></li><li><a href="./terms.html">Términos</a></li><li><a href="./delete-account.html">Borrar cuenta</a></li></ul>
+      <ul class="pie-line" aria-label="Contacto"><li><a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></li><li><a href="../delete-account.html" hreflang="en" lang="en">English</a></li></ul>
+    </nav>
+    <p class="pie-copy">© 2026 Linwell · Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
   </div>
 </footer>
 </body>
