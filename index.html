@@ -10,9 +10,9 @@
 <link rel="alternate" hreflang="en" href="https://getlinwell.com/">
 <link rel="alternate" hreflang="es" href="https://getlinwell.com/es/">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/map-en-800.webp" as="image" type="image/webp" imagesrcset="assets/img/map-en-400.webp 400w, assets/img/map-en-800.webp 800w" imagesizes="(min-width: 761px) 322px, 74vw" fetchpriority="high">
+<link rel="preload" href="assets/img/map-en-800.webp" as="image" type="image/webp" imagesrcset="assets/img/map-en-400.webp 400w, assets/img/map-en-800.webp 800w" imagesizes="(min-width: 761px) 300px, 70vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/landing.css">
 <script>document.documentElement.className += ' js';</script>
 <script src="assets/landing.js" defer></script>
@@ -22,7 +22,7 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="Linwell, home"><img src="assets/img/logo-64.webp" alt="" width="32" height="32">Linwell</a>
+    <a class="brand" href="./" aria-label="Linwell, home"><img src="assets/img/logo-64.webp" alt="" width="30" height="30">Linwell</a>
     <nav class="nav" id="nav" aria-label="Linwell">
       <a href="./" aria-current="page">Home</a>
       <a href="privacy.html">Privacy</a>
@@ -36,98 +36,148 @@
 
 <main id="main">
 
-<!-- 2. Hero -->
-<section class="hero">
-  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-  <div class="wrap">
-    <span class="pill">Family location sharing</span>
-    <h1 class="hero-title">
-      <span class="w name" style="--i:0">Linwell</span><br>
-      <span class="w" style="--i:1">Your</span> <span class="w" style="--i:2">family,</span><span class="br"></span> <em class="w serif" style="--i:3">close</em> <span class="w" style="--i:4">by.</span>
-    </h1>
-    <p class="hero-lead">Linwell lets family members see each other on a map, get arrival and departure notices, speed and SOS alerts, and talk in a family chat.</p>
-    <div class="cta">
-      <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
-      <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
-        Try on iPhone<small>TestFlight beta</small>
-      </a>
+<!-- Hero: texto a la izquierda, teléfono a la derecha y mapa vivo dibujado detrás -->
+<section class="hero" data-pause>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="light l1"></div><div class="light l2"></div>
+    <div class="hero-map">
+      <div class="hero-map-move">
+        <div class="layer soft">
+          <svg viewBox="0 0 900 640" preserveAspectRatio="xMaxYMin slice"><use href="#streets"/></svg>
+        </div>
+        <div class="layer sharp">
+          <svg id="hero-map-svg" viewBox="0 0 900 640" preserveAspectRatio="xMaxYMin slice">
+            <defs>
+              <clipPath id="av-clip"><circle cx="17" cy="17" r="13"/></clipPath>
+              <filter id="bub-shadow" x="-30%" y="-40%" width="160%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0D2F8C" flood-opacity=".18"/></filter>
+            </defs>
+            <g id="streets"></g>
+            <path id="route" fill="none" stroke="rgba(13,95,230,.16)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <path id="trail-old" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+            <path id="trail" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
+            <g id="car" transform="translate(250 540)">
+              <g transform="translate(-17 -17) scale(.72)">
+                <ellipse cx="24" cy="26" rx="13" ry="20.5" fill="#000" opacity=".2"/>
+                <rect x="10.5" y="16" width="3.5" height="4" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width=".8"/>
+                <rect x="34" y="16" width="3.5" height="4" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width=".8"/>
+                <rect x="13" y="4.5" width="22" height="38" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/>
+                <path d="M17.5 10Q24 8.2 30.5 10" stroke="#E2E8F0" stroke-width="1" fill="none"/>
+                <rect x="16" y="6.3" width="4.5" height="2" rx="1" fill="#FDE68A"/><rect x="27.5" y="6.3" width="4.5" height="2" rx="1" fill="#FDE68A"/>
+                <path d="M16.5 15.5Q24 11.5 31.5 15.5L30 21.5Q24 20 18 21.5Z" fill="#1E293B" opacity=".9"/>
+                <rect x="18" y="22" width="12" height="10" rx="2.5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width=".8"/>
+                <path d="M18 33Q24 34.5 30 33L31 37.5Q24 39.5 17 37.5Z" fill="#1E293B" opacity=".8"/>
+                <rect x="16" y="39.5" width="4" height="1.6" rx=".8" fill="#EF4444"/><rect x="28" y="39.5" width="4" height="1.6" rx=".8" fill="#EF4444"/>
+              </g>
+            </g>
+            <g id="bubble" transform="translate(250 500)">
+              <g transform="translate(-64 -24)" filter="url(#bub-shadow)">
+                <rect width="128" height="34" rx="17" fill="#fff" stroke="#E3E9F5"/>
+                <path d="M58 33.5l6 6 6-6z" fill="#fff"/>
+                <image href="assets/img/leo-avatar.webp" x="4" y="4" width="26" height="26" clip-path="url(#av-clip)"/>
+                <text id="mph" class="mph" x="38" y="21.5" data-name="Leo">Leo · 24 mph</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
-    <p class="fine">Linwell for iPhone is in beta on TestFlight · For adults 18+ · Free during the launch period</p>
-
-    <div class="hero-visual">
-      <div class="phone-stage">
-        <div class="phone">
-          <div class="screen">
-            <img src="assets/img/map-en-800.webp" srcset="assets/img/map-en-400.webp 400w, assets/img/map-en-800.webp 800w" sizes="(min-width: 761px) 322px, 74vw" width="800" height="1778" alt="Linwell family map with the Rivera Family: three members and their places on a map of New York." fetchpriority="high">
-            <div class="screen-shine"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Family location sharing</span>
+        <h1 class="h1">
+          <span class="w name" style="--i:0">Linwell</span><span class="br"></span>
+          <span class="w" style="--i:1">Your</span> <span class="w" style="--i:2">family,</span> <em class="w serif" style="--i:3">close</em> <span class="w" style="--i:4">by.</span>
+        </h1>
+        <p class="lead">Linwell lets family members see each other on a map, get arrival and departure notices, speed and SOS alerts, and talk in a family chat.</p>
+        <div class="cta">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+          <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+            Try on iPhone<small>TestFlight beta</small>
+          </a>
+        </div>
+        <p class="fine">Linwell for iPhone is in beta on TestFlight · For adults 18+ · Free during the launch period</p>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-stage">
+          <div class="phone">
+            <div class="screen">
+              <img src="assets/img/map-en-800.webp" srcset="assets/img/map-en-400.webp 400w, assets/img/map-en-800.webp 800w" sizes="(min-width: 761px) 300px, 70vw" width="800" height="1778" alt="Linwell family map with the Rivera Family: three members and their places on a map of New York." fetchpriority="high">
+              <div class="screen-shine"></div>
+            </div>
+          </div>
+        </div>
+        <div class="notif-fly" aria-hidden="true">
+          <div class="notif">
+            <span class="notif-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <div><b>Linwell</b><span>Leo arrived at Work</span></div>
+            <span class="when">now</span>
           </div>
         </div>
       </div>
-      <div class="notif-fly" aria-hidden="true">
-        <div class="notif">
-          <span class="notif-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-          <div><b>Linwell</b><span>Leo arrived at Work</span></div>
-          <span class="when">now</span>
-        </div>
+    </div>
+  </div>
+</section>
+
+<!-- Funciones: bento -->
+<section class="section features" data-pause>
+  <div class="light l1" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill reveal">What Linwell does</span>
+      <h2 class="h2" data-lines>Map, SOS and <em class="serif">family</em> chat</h2>
+    </div>
+    <div class="bento">
+      <div class="tilt reveal c-map">
+        <article class="card card--blue">
+          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">01</span></div>
+          <div class="viz mini-map" aria-hidden="true">
+            <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(255,255,255,.2)" stroke-width="10" stroke-linecap="round"><path d="M60 0V190M170 0V190M290 0V190M0 50H400M0 120H400M0 190L200 0"/></g><g stroke="rgba(255,255,255,.1)" stroke-width="4"><path d="M115 0V190M230 0V190M350 0V190M0 85H400M0 160H400"/></g><path d="M100 140H170V76H256" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
+            <span class="pin"><b></b><b></b><i></i></span>
+            <span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7v9H4z"/></svg>Home</span>
+          </div>
+          <h3>Live family map</h3>
+          <p>See each other on a map and get notices when someone arrives at or leaves a place like “Home”.</p>
+        </article>
+      </div>
+      <div class="tilt reveal c-sos" style="--d:90ms">
+        <article class="card">
+          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">02</span></div>
+          <div class="viz mini-sos" aria-hidden="true"><span class="sos"><i></i><i></i><i></i>SOS</span></div>
+          <h3>SOS and alerts</h3>
+          <p>Send an SOS to your family and receive speed, low-battery and weather alerts.</p>
+        </article>
+      </div>
+      <div class="tilt reveal c-chat" style="--d:60ms">
+        <article class="card card--glass">
+          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">03</span></div>
+          <div class="viz mini-chat" aria-hidden="true">
+            <span class="bub"><s style="width:86%"></s><s style="width:58%"></s></span>
+            <span class="bub me"><s style="width:78%"></s></span>
+            <span class="bub loc-b"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><s></s></span>
+          </div>
+          <h3>Family chat</h3>
+          <p>Talk with your family, share photos and send your location in a message.</p>
+        </article>
+      </div>
+      <div class="tilt reveal c-priv" style="--d:150ms">
+        <article class="card">
+          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">04</span></div>
+          <div class="viz mini-priv" aria-hidden="true">
+            <span class="shield"><span class="orbit"></span><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.8 5.6v5.6c0 4.6 3.1 8.6 7.2 9.9 4.1-1.3 7.2-5.3 7.2-9.9V5.6L12 2.8Z" fill="#fff"/><rect x="9" y="11" width="6" height="5" rx="1.2"/><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/></svg></span>
+            <span class="chips"><span>No ads</span><span>No marketing profiles</span></span>
+          </div>
+          <h3>Privacy first</h3>
+          <p>No ads, no marketing profiles, and we never sell your data. Each member can pause sharing, leave the family or delete their account at any time.</p>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="statement">
-  <div class="wrap">
-    <span class="pill reveal">Only your family</span>
-    <p class="reveal" style="--d:90ms">Your location is shown only to family members the admin has allowed <span class="soft">— enforced on our server, not just in the app.</span></p>
-  </div>
-</section>
-
-<!-- 4. Cuatro tarjetas -->
-<section class="section features" data-pause>
-  <div class="glow g1"></div>
-  <div class="wrap">
-    <div class="head">
-      <span class="pill reveal">What Linwell does</span>
-      <h2 class="reveal" style="--d:80ms">Map, SOS and <em class="serif">family</em> chat</h2>
-    </div>
-    <ul class="cards">
-      <li class="card-slot">
-        <article class="card card--blue">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">01</span></div>
-          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <h3>Live family map</h3>
-          <p>See each other on a map and get notices when someone arrives at or leaves a place like “Home”.</p>
-        </article>
-      </li>
-      <li class="card-slot">
-        <article class="card">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">02</span></div>
-          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5"/><path d="M4 16h16v3H4z"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></svg></span>
-          <h3>SOS and alerts</h3>
-          <p>Send an SOS to your family and receive speed, low-battery and weather alerts.</p>
-        </article>
-      </li>
-      <li class="card-slot">
-        <article class="card card--glass">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">03</span></div>
-          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
-          <h3>Family chat</h3>
-          <p>Talk with your family, share photos and send your location in a message.</p>
-        </article>
-      </li>
-      <li class="card-slot">
-        <article class="card">
-          <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">04</span></div>
-          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></svg></span>
-          <h3>Privacy first</h3>
-          <p>No ads, no marketing profiles, and we never sell your data. Each member can pause sharing, leave the family or delete their account at any time.</p>
-        </article>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 3. Franja de palabras -->
+<!-- Franja de palabras -->
 <section class="band" data-pause aria-label="Locate, alert, chat, protect">
   <div class="marquee m1">
     <div class="marquee-track"><span>LOCATE</span><i>·</i><span>ALERT</span><i>·</i><span>CHAT</span><i>·</i><span>PROTECT</span><i>·</i></div>
@@ -139,56 +189,43 @@
   </div>
 </section>
 
-<!-- 5. Segundo teléfono: la ficha de un miembro -->
-<section class="section">
-  <div class="wrap split">
-    <div class="split-text reveal from-left">
-      <span class="pill">Each member</span>
-      <h2 class="h2">Each member, <span class="nw"><em class="serif">close</em> by</span></h2>
-      <p>Your family admin can ring your phone with an alarm when they urgently need to reach you (on Android it rings even on silent).</p>
-    </div>
-    <div class="visual2 reveal from-right" style="--d:120ms">
-      <div class="glow g1"></div>
-      <div class="phone">
-        <div class="screen">
-          <img src="assets/img/member-en-800.webp" srcset="assets/img/member-en-400.webp 400w, assets/img/member-en-800.webp 800w" sizes="(min-width: 900px) 302px, 70vw" width="800" height="1778" alt="Leo's card in Linwell: at Work since 8:10 AM, distance, battery and weather, with the Follow, Message, Refresh and Ring buttons." loading="lazy" decoding="async">
-          <div class="screen-shine"></div>
-        </div>
+<!-- Cada miembro: la ficha de Leo -->
+<section class="section leo">
+  <div class="wrap">
+    <div class="leo-box reveal">
+      <div class="light" aria-hidden="true"></div>
+      <div class="leo-copy copy">
+        <span class="pill">Each member</span>
+        <h2 class="h2" data-lines>When they <em class="serif">urgently</em> need to reach you</h2>
+        <p>Your family admin can ring your phone with an alarm when they urgently need to reach you (on Android it rings even on silent).</p>
       </div>
-      <span class="chip c1" data-parallax="70" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>At Work · since 8:10 AM</span>
-      <span class="chip c2" data-parallax="40" aria-hidden="true"><span class="dot"></span>Live · 3 min ago</span>
+      <div class="leo-visual" data-parallax>
+        <div class="leo-card"><img src="assets/img/leo-card-en-1080.webp" srcset="assets/img/leo-card-en-560.webp 560w, assets/img/leo-card-en-1080.webp 1080w" sizes="(min-width: 900px) 640px, 92vw" width="1080" height="692" alt="Leo's card in Linwell: Live 3 min ago, at Work since 8:10 AM, 1.6 mi from you, 67% battery and 38° weather, with the Follow, Message, Refresh and Ring buttons." loading="lazy" decoding="async"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 6. Privacidad y documentos -->
+<!-- Solo tu familia: privacidad (una sola vez) -->
 <section class="section privacy">
-  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="light l1" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
-      <span class="pill reveal">Privacy first</span>
-      <h2 class="reveal" style="--d:80ms">Privacy <em class="serif">first</em></h2>
+      <span class="pill reveal">Only your family</span>
+      <h2 class="h2" data-lines>Your location is shown <em class="serif">only</em> to family members the admin has allowed <span class="soft">— enforced on our server, not just in the app.</span></h2>
     </div>
-    <div class="glass reveal" style="--d:140ms">
-      <ul class="checks">
-        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Your location is shown only to family members the admin has allowed — enforced on our server, not just in the app.</li>
-        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Routes are deleted automatically after 30 days.</li>
-        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>We do not use your data for advertising and we never sell it.</li>
-      </ul>
-    </div>
-    <h3 class="docs-label reveal">Documents</h3>
-    <div class="docs">
-      <a class="doc reveal" href="privacy.html">Privacy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="doc reveal" style="--d:80ms" href="terms.html">Terms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="doc reveal" style="--d:160ms" href="delete-account.html">Delete account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="promises">
+      <p class="promise reveal"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Routes are deleted automatically after 30 days.</p>
+      <p class="promise reveal" style="--d:90ms"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>We do not use your data for advertising and we never sell it.</p>
     </div>
   </div>
 </section>
 
-<!-- 7. Descarga -->
+<!-- Descarga (el único bloque final) -->
 <section class="final" data-pause>
   <div class="wrap">
     <div class="final-box reveal">
+      <div class="light a" aria-hidden="true"></div><div class="light b" aria-hidden="true"></div>
       <span class="pill">Get Linwell</span>
       <h2 class="h2">Get <em class="serif">Linwell</em></h2>
       <p>Download the app on your phone and join your family with the invite code they sent you.</p>
@@ -206,10 +243,9 @@
 
 </main>
 
-<!-- 8. Pie -->
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="./"><img src="assets/img/logo-64.webp" alt="" width="32" height="32" loading="lazy">Linwell</a>
+    <a class="brand" href="./"><img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a>
     <nav class="foot-links" aria-label="Documents">
       <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="es/" hreflang="es" lang="es">Español</a>
     </nav>
