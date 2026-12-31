@@ -142,6 +142,30 @@ export function start(stage, opts) {
     const bt = new CanvasTexture(shot);
     sprite(bt, PX, PY, 0, 0, 0);
 
+    // abajo, la tira de los 3 botones de Android (☰ ○ ‹) en lugar de la barrita de gestos de la captura,
+    // con el mismo tamaño, gris y separación que el teléfono de la foto de la mano (mano-generico.png).
+    // Para hacerle sitio, la barra de pestañas de la captura sube 40 px sobre el blanco vacío bajo la lista.
+    const NAV = 1698, UP = 40;
+    {
+      const sy = shot.height / PY, y0 = 1570, y1 = NAV + UP;
+      const [c, g] = cv(PX, y1 - y0, shot.width / PX);
+      g.drawImage(shot, 0, y0 * sy, shot.width, (y1 - y0) * sy, 0, 0, PX, y1 - y0);
+      sprite(new CanvasTexture(c), PX, y1 - y0, 0, y0 - UP, 0.5);
+    }
+    {
+      const h = PY - NAV, cy = h / 2;
+      const [c, g] = cv(PX, h, S2);
+      g.fillStyle = '#F3F5FA'; g.fillRect(0, 0, PX, h);
+      g.strokeStyle = '#5F6670'; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+      const mx = 177, ox = 398, bx = 621;
+      g.beginPath();
+      for (const d of [-12, 0, 12]) { g.moveTo(mx - 14, cy + d); g.lineTo(mx + 14, cy + d); }   // ☰
+      g.stroke();
+      g.beginPath(); g.arc(ox, cy, 14, 0, 7); g.stroke();                                       // ○
+      g.beginPath(); g.moveTo(bx + 7, cy - 14); g.lineTo(bx - 7, cy); g.lineTo(bx + 7, cy + 14); g.stroke(); // ‹
+      sprite(new CanvasTexture(c), PX, h, 0, NAV, 0.6);
+    }
+
     // barra de estado a la altura de la cámara, lejos de las esquinas redondeadas
     const CY = 44;
     {

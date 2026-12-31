@@ -417,7 +417,7 @@ def hero(t, mapAlt):
         <!-- Teléfono 3D (Three.js, se carga después de que la página se ve). Mientras tanto, y sin WebGL, la imagen fija del
              mismo teléfono. La historia (carro, notificación, lista, Leo) la lleva landing.js y el 3D sólo la dibuja. -->
         <div class="p3d" data-v="{AV["telefono-3d.js"]}" data-lang="{L}" data-screen="{pre}assets/img/map3-{L}-800.webp" data-from="{SCR[L][0]}" data-to="{SCR[L][1]}">
-          <div class="p3d-in"><img class="p3d-still" src="{pre}assets/img/telefono-3d-{L}-560.webp" srcset="{pre}assets/img/telefono-3d-{L}-560.webp 560w, {pre}assets/img/telefono-3d-{L}-1120.webp 1120w" sizes="(min-width: 1440px) 512px, (min-width: 761px) 480px, min(432px, 112vw)" width="1120" height="1932" alt="{esc(mapAlt)}" fetchpriority="high" draggable="false"></div>
+          <div class="p3d-in"><img class="p3d-still" src="{pre}assets/img/telefono-3d-{L}-560.webp?v={AV['telefono-3d.js']}" srcset="{pre}assets/img/telefono-3d-{L}-560.webp?v={AV['telefono-3d.js']} 560w, {pre}assets/img/telefono-3d-{L}-1120.webp?v={AV['telefono-3d.js']} 1120w" sizes="(min-width: 1440px) 512px, (min-width: 761px) 480px, min(432px, 112vw)" width="1120" height="1932" alt="{esc(mapAlt)}" fetchpriority="high" draggable="false"></div>
         </div>
       </div>
     </div>
@@ -518,10 +518,10 @@ STAT_ICONS = [
 
 def hand(t):
     pre = t['pre']; a, b, c = t['handH2']
-    img = 'hand-summary-' + t['lang']
+    img = 'mano-' + t['lang']
     stats = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{STAT_ICONS[k]}</svg>{esc(s)}</li>' for k, s in enumerate(t['handStats']))
     rng = ''.join(f'<span{" class=on" if k == 1 else ""}>{r}</span>' for k, r in enumerate(t['handRange']))
-    return f'''<!-- La mano con el Resumen de manejo (imagen generada con Gemini para Linwell, ver assets/img/hand-phone-NOTA.md) -->
+    return f'''<!-- La mano con el Resumen de manejo: teléfono Android genérico con la captura real de la app (ver assets/img/hand-phone-NOTA.md) -->
 <section class="section hand" data-pause>
   <div class="wrap">
     <div class="hand-grid">
@@ -699,7 +699,7 @@ def page(t, mapAlt, leoAlt, es_delete):
 <link rel="icon" type="image/png" href="{pre}logo.png">
 <link rel="preload" href="{pre}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{pre}assets/img/telefono-3d-{L}-1120.webp" as="image" type="image/webp" imagesrcset="{pre}assets/img/telefono-3d-{L}-560.webp 560w, {pre}assets/img/telefono-3d-{L}-1120.webp 1120w" imagesizes="(min-width: 1440px) 512px, (min-width: 761px) 480px, min(432px, 112vw)" fetchpriority="high">
+<link rel="preload" href="{pre}assets/img/telefono-3d-{L}-1120.webp?v={AV['telefono-3d.js']}" as="image" type="image/webp" imagesrcset="{pre}assets/img/telefono-3d-{L}-560.webp?v={AV['telefono-3d.js']} 560w, {pre}assets/img/telefono-3d-{L}-1120.webp?v={AV['telefono-3d.js']} 1120w" imagesizes="(min-width: 1440px) 512px, (min-width: 761px) 480px, min(432px, 112vw)" fetchpriority="high">
 <link rel="stylesheet" href="{pre}assets/landing.css?v={AV["landing.css"]}">
 <link rel="stylesheet" href="{pre}assets/pie.css">
 <script>document.documentElement.className += ' js';</script>
@@ -741,7 +741,7 @@ ES_DELETE = ['Desde la app: Mis ajustes → Eliminar cuenta (al final de la pant
 for L, path in (('en', 'index.html'), ('es', 'es/index.html')):
     f = ROOT + '/' + path
     old = open(f).read()
-    mapAlt = re.search(r'<img (?:class="p3d-still" )?src="[^"]*(?:map[23]?-' + L + r'-800|telefono-3d-' + L + r'-560)\.webp"[^>]*alt="([^"]*)"', old).group(1)
+    mapAlt = re.search(r'<img (?:class="p3d-still" )?src="[^"]*(?:map[23]?-' + L + r'-800|telefono-3d-' + L + r'-560)\.webp[^"]*"[^>]*alt="([^"]*)"', old).group(1)
     leoAlt = re.search(r'leo-card-' + L + r'-1080\.webp"[^>]*alt="([^"]*)"', old).group(1)
     html = page(T[L], mapAlt.replace('&amp;', '&'), leoAlt.replace('&amp;', '&'), ES_DELETE)
     open(f, 'w').write(html)

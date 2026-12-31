@@ -45,3 +45,13 @@ letra), para que las dos digan lo mismo.
 ## play-badge-en.png / play-badge-es.png
 Las insignias oficiales de Google Play (google-play-badge-en/es.png) recortadas a su borde, sin el margen
 transparente, para que en EN y ES midan lo mismo y queden alineadas con el texto.
+
+## mano-en / mano-es (520 y 800) — la foto que usa ahora la web
+Base: mano-generico.png (800×1250, fondo transparente), una mano con un teléfono Android genérico
+(cámara perforada, sin marca) con la tira de 3 botones de Android (☰ ○ ‹) abajo. Encima de su pantalla
+se puso la captura real de la app (familia-app docs/play-store/capturas-originales/{en,es}/4-drive.png,
+Familia Rivera): filas 78–2340 (sin su barra de estado ni su barrita de gestos), escalada a 402 px de
+ancho y colocada de x 300, y 90 hasta y 917, recortada con la forma de la pantalla de la foto.
+Para que encaje sin estirarla se quitaron 40 filas de fondo vacío (10 en la 365, 25 en la 1420 y 5 en
+la 1824); no se dibujó ni se cambió ningún dato. Se conservan la barra de estado y la cámara de la foto
+y la tira de los 3 botones queda a la vista. hand-summary-* (aspecto de iPhone) ya no se usa en la web.
