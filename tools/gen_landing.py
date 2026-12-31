@@ -415,7 +415,8 @@ def hero(t, mapAlt):
           <div class="phone-body" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><i style="--z:11"></i><i style="--z:12"></i><i style="--z:13"></i><i style="--z:14"></i></div>
           <div class="phone">
             <div class="screen">
-              <img src="{pre}assets/img/map2-{L}-800.webp" srcset="{pre}assets/img/map2-{L}-400.webp 400w, {pre}assets/img/map2-{L}-800.webp 800w" sizes="(min-width: 761px) 300px, 70vw" width="800" height="1778" alt="{esc(mapAlt)}" fetchpriority="high">
+              <img src="{pre}assets/img/map3-{L}-800.webp" srcset="{pre}assets/img/map3-{L}-400.webp 400w, {pre}assets/img/map3-{L}-800.webp 800w" sizes="(min-width: 761px) 300px, 70vw" width="800" height="1778" alt="{esc(mapAlt)}" fetchpriority="high">
+              <div class="scr-status" aria-hidden="true"><span class="st-time">9:41</span><span class="st-ico"><svg class="st-wifi" viewBox="0 0 20 15"><path d="M10 14.2 6.6 10.1a5.4 5.4 0 0 1 6.8 0Z"/><path d="M3.6 7.2a9.6 9.6 0 0 1 12.8 0M.9 4.1a13.8 13.8 0 0 1 18.2 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="st-bat" viewBox="0 0 27 13"><rect x=".8" y=".8" width="22.4" height="11.4" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4"/><rect x="2.6" y="2.6" width="15.6" height="7.8" rx="1.8"/><rect x="24.4" y="4.2" width="2" height="4.6" rx="1" fill-opacity=".45"/></svg></span></div>
               <div class="scr-leo" aria-hidden="true" data-from="{SCR[L][0]}" data-to="{SCR[L][1]}" style="transform: translate({scr_t(SCR[L][1])})"><img src="{pre}assets/img/av-leo-160.webp" alt="" width="80" height="80"><span>Leo</span></div>
               <div class="scr-live" aria-hidden="true"><span class="scr-a"><span class="scr-chip">{t['scrDriving']}</span></span><span class="scr-b">{t['scrArriving']}</span></div>
               {sysnotif(pre, t['notifWhen'], '<b>Linwell</b>', t['notifBody'])}
@@ -704,7 +705,7 @@ def page(t, mapAlt, leoAlt, es_delete):
 <link rel="icon" type="image/png" href="{pre}logo.png">
 <link rel="preload" href="{pre}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{pre}assets/img/map2-{L}-800.webp" as="image" type="image/webp" imagesrcset="{pre}assets/img/map2-{L}-400.webp 400w, {pre}assets/img/map2-{L}-800.webp 800w" imagesizes="(min-width: 761px) 300px, 70vw" fetchpriority="high">
+<link rel="preload" href="{pre}assets/img/map3-{L}-800.webp" as="image" type="image/webp" imagesrcset="{pre}assets/img/map3-{L}-400.webp 400w, {pre}assets/img/map3-{L}-800.webp 800w" imagesizes="(min-width: 761px) 300px, 70vw" fetchpriority="high">
 <link rel="stylesheet" href="{pre}assets/landing.css">
 <link rel="stylesheet" href="{pre}assets/pie.css">
 <script>document.documentElement.className += ' js';</script>
@@ -746,7 +747,7 @@ ES_DELETE = ['Desde la app: Mis ajustes → Eliminar cuenta (al final de la pant
 for L, path in (('en', 'index.html'), ('es', 'es/index.html')):
     f = ROOT + '/' + path
     old = open(f).read()
-    mapAlt = re.search(r'<img src="[^"]*map2?-' + L + r'-800\.webp"[^>]*alt="([^"]*)"', old).group(1)
+    mapAlt = re.search(r'<img src="[^"]*map[23]?-' + L + r'-800\.webp"[^>]*alt="([^"]*)"', old).group(1)
     leoAlt = re.search(r'leo-card-' + L + r'-1080\.webp"[^>]*alt="([^"]*)"', old).group(1)
     html = page(T[L], mapAlt.replace('&amp;', '&'), leoAlt.replace('&amp;', '&'), ES_DELETE)
     open(f, 'w').write(html)

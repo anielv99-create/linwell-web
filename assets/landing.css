@@ -199,7 +199,17 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
 .phone::before { content: ""; position: absolute; width: 2.5px; border-radius: 3px; background: #1C243F; right: -2.5px; top: 21%; height: 12%; }
 .screen { position: relative; aspect-ratio: 800 / 1778; border-radius: 35px; overflow: hidden; background: #E9EEF7; container-type: inline-size; }
 .screen img { width: 100%; height: 100%; object-fit: contain; }
-.screen::after { content: ""; position: absolute; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #060A18; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .06); }
+.screen::after { content: ""; position: absolute; z-index: 5; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #060A18; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .06); }
+/* barra de estado: la captura va sin la suya (quedaba pegada arriba, bajo la esquina) y aquí se dibuja centrada
+   en la cámara (.screen::after: top 11px, 11px de alto → centro a 16,5px), con un velo blanco suave para leerse sobre el mapa */
+.scr-status { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 8.5% 0 9%; pointer-events: none; color: #0E1730;
+  background: linear-gradient(rgba(255, 255, 255, .82), rgba(255, 255, 255, .5) 60%, rgba(255, 255, 255, 0)); }
+.st-time, .st-ico { height: 33px; display: flex; align-items: center; }
+.st-time { font-size: max(11px, 3.9cqw); font-weight: 620; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.st-ico { gap: 1.6cqw; }
+.st-ico svg { display: block; fill: currentColor; }
+.st-wifi { width: max(13px, 4.6cqw); }
+.st-bat { width: max(18px, 6.2cqw); }
 .screen-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .2), transparent 30%); }
 /* Teléfono en ángulo (3D, dibujado con código). Solo gira en el eje vertical, con perspectiva amplia para que
    no se deforme: unos 10° hacia el texto que bajan a unos 3° con el scroll (teléfono: 5° → 2°).
