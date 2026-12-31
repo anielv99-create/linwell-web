@@ -1,4 +1,4 @@
-// Linwell · página de inicio v8 — sin dependencias.
+// Linwell · página de inicio v10 — sin dependencias.
 // Cabecera, menú móvil, titulares que se revelan por líneas, apariciones, pausa de lo que no se ve,
 // parallax en capas (CSS scroll-driven donde existe; aquí el respaldo para Safari y móviles antiguos),
 // tilt suave con luz en las tarjetas (escritorio) y el carro que recorre el mapa dibujado del hero.
@@ -151,6 +151,79 @@
       card.addEventListener('pointerleave', function () { card.classList.remove('is-hover'); card.style.transform = ''; });
     });
   }
+
+  // ---------- Tarjetas como cartas sobre la mesa, ligadas al scroll (con inercia) ----------
+  // Arriba: inclinadas, un poco desplazadas y más pequeñas; al bajar se enderezan, suben, crecen y
+  // la sombra se hace más profunda, una detrás de otra. Al subir, vuelven en el mismo orden.
+  // El ángulo de cada tarjeta se limita a lo que cabe sin entrar en el texto de la vecina.
+  var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.bento .tilt'));
+  var bentoEl = document.querySelector('.bento');
+  if (tiltEls.length && !reduce) {
+    var ANG = [-8, 6, -5, 7], TXS = [-18, 16, -14, 18], S0 = 0.94;
+    var cards = tiltEls.map(function (el, i) {
+      el.classList.remove('reveal');
+      var sh = document.createElement('span'); sh.className = 'tilt-sh'; sh.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sh, el.firstChild);
+      return { el: el, sh: sh, i: i, cur: 0, top: 0, a: 0, tx: 0, ty: 0 };
+    });
+    var cardsOn = !hasIO, cardsRaf = 0, cardsLast = 0;
+    function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+    function measureCards() {
+      var mobile = window.innerWidth < 761;
+      var gap = parseFloat(getComputedStyle(bentoEl).rowGap) || 20;
+      cards.forEach(function (c) {
+        var w = c.el.offsetWidth, h = c.el.offsetHeight;
+        c.top = docTop(c.el);
+        var a = ANG[c.i % 4] * (mobile ? 0.6 : 1), tx = TXS[c.i % 4] * (mobile ? 0.35 : 1);
+        c.ty = mobile ? 38 : 60;
+        var maxX = mobile ? w / 2 + 14 : w / 2 + gap / 2 + 8, maxY = h / 2 + gap / 2 + 8;
+        for (var k = 0; k < 40; k++) {
+          var r = Math.abs(a) * Math.PI / 180, co = Math.cos(r), si = Math.sin(r);
+          var hx = S0 * w / 2 * co + S0 * h / 2 * si + Math.abs(tx), vy = S0 * w / 2 * si + S0 * h / 2 * co;
+          if (hx <= maxX && vy <= maxY) break;
+          a *= 0.92;
+        }
+        c.a = a; c.tx = tx;
+      });
+    }
+    function targetOf(c, vh) {
+      var raw = (vh - (c.top - window.scrollY)) / (vh * 0.72);
+      return clamp(raw - c.i * 0.09);
+    }
+    function applyCard(c) {
+      var e = 1 - Math.pow(1 - c.cur, 3), k = 1 - e;
+      c.el.style.transform = 'translate3d(' + (c.tx * k).toFixed(2) + 'px,' + (c.ty * k).toFixed(2) + 'px,0) rotate(' + (c.a * k).toFixed(3) + 'deg) scale(' + (S0 + (1 - S0) * e).toFixed(4) + ')';
+      c.el.style.opacity = (0.4 + 0.6 * Math.min(1, c.cur * 1.7)).toFixed(3);
+      c.sh.style.opacity = e.toFixed(3);
+    }
+    function cardsTick(now) {
+      cardsRaf = 0;
+      var dt = cardsLast ? Math.min(0.05, (now - cardsLast) / 1000) : 0.016;
+      cardsLast = now;
+      var vh = window.innerHeight, f = 1 - Math.exp(-dt * 7), moving = false;
+      cards.forEach(function (c) {
+        var t = targetOf(c, vh), d = t - c.cur;
+        if (Math.abs(d) < 0.0008) c.cur = t; else { c.cur += d * f; moving = true; }
+        applyCard(c);
+      });
+      if (moving && cardsOn) cardsRaf = requestAnimationFrame(cardsTick); else cardsLast = 0;
+    }
+    function kickCards() { if (!cardsRaf && cardsOn) cardsRaf = requestAnimationFrame(cardsTick); }
+    measureCards();
+    cards.forEach(function (c) { c.cur = targetOf(c, window.innerHeight); applyCard(c); });
+    window.addEventListener('scroll', kickCards, { passive: true });
+    window.addEventListener('resize', function () { measureCards(); kickCards(); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureCards(); kickCards(); });
+    window.addEventListener('load', function () { measureCards(); kickCards(); });
+    if (hasIO) new IntersectionObserver(function (en) { cardsOn = en[en.length - 1].isIntersecting; if (cardsOn) kickCards(); }, { rootMargin: '300px 0px' }).observe(bentoEl);
+  }
+
+  // ---------- Chat: los mensajes llegan uno a uno cuando se ve la tarjeta ----------
+  document.querySelectorAll('.chat').forEach(function (el) {
+    if (!hasIO) { el.classList.add('is-live'); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { el.classList.add('is-live'); io.disconnect(); } }, { threshold: 0.55 });
+    io.observe(el);
+  });
 
   // ---------- Mapa del hero: mapa genérico dibujado aquí (calles inventadas); el carro de la app rodea el teléfono ----------
   var svg = document.getElementById('hero-map-svg');

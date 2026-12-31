@@ -1,4 +1,4 @@
-/* Linwell · página de inicio v9 (getlinwell.com y /es/). Estático, sin dependencias externas.
+/* Linwell · página de inicio v10 (getlinwell.com y /es/). Estático, sin dependencias externas.
    Fuentes: Geist y Fraunces cursiva (SIL OFL 1.1, ver assets/fonts/OFL-*.txt), servidas desde aquí.
    Solo se animan transform y opacity (y filter en las entradas). «Reducir movimiento»: solo fundidos. */
 
@@ -380,28 +380,39 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
   .is-paused .dot::after, .is-paused .pin b, .is-paused .sos i, .is-paused .bub, .is-paused .orbit { animation-play-state: paused; }
 }
 
-/* Franja de frases de marca: una sola fila, logo + frase, pasa de derecha a izquierda sin cortes */
-.band { position: relative; padding: 8px 0 var(--gap); overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+/* Franja: frases de marca (grande, negro + azul del logo) y funciones (pequeña, gris), en sentidos contrarios */
+.band { position: relative; padding: 8px 0 var(--gap); overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marquee { display: flex; flex-wrap: nowrap; width: max-content; }
 .marquee-track { display: flex; flex: none; flex-wrap: nowrap; align-items: center; }
-.bp { flex: none; display: inline-flex; align-items: center; gap: 14px; margin-right: 64px; white-space: nowrap;
-  font-size: 21px; line-height: 1.3; font-weight: 520; letter-spacing: -.025em; color: var(--text); }
-.bp img { flex: none; width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(10, 47, 184, .2); }
-.bp .serif { font-weight: 300; padding-right: .08em; }
-.bp .grad { background: linear-gradient(100deg, var(--brand-900), var(--brand-600) 55%, var(--brand-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (min-width: 761px) { .bp { font-size: 30px; gap: 16px; margin-right: 88px; } .bp img { width: 32px; height: 32px; } }
-@keyframes marqueeL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-@media (prefers-reduced-motion: no-preference) {
-  .marquee { animation: marqueeL 46s linear infinite; will-change: transform; }
-  .is-paused .marquee { animation-play-state: paused; }
+.bp { flex: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.bp-t { font-size: 32px; line-height: 1.15; font-weight: 560; letter-spacing: -.04em; color: var(--text); }
+.bp-t .blue { color: var(--brand-600); }
+.bp-t .serif { font-weight: 300; }
+.bp img { flex: none; width: 34px; height: 34px; margin: 0 28px; border-radius: 9px; box-shadow: 0 6px 16px rgba(10, 47, 184, .22); }
+.bs { flex: none; font-size: 14.5px; font-weight: 550; letter-spacing: .16em; color: var(--soft); white-space: nowrap; }
+.m2 i { flex: none; font-style: normal; color: var(--brand-300); padding: 0 18px; font-size: 14.5px; }
+@media (min-width: 761px) {
+  .bp-t { font-size: clamp(48px, 3.9vw, 56px); }
+  .bp img { width: 44px; height: 44px; margin: 0 40px; border-radius: 12px; }
+  .bs, .m2 i { font-size: 17px; }
+  .m2 i { padding: 0 24px; }
 }
-@media (prefers-reduced-motion: reduce) { /* quieta: frases en columna, centradas, sin solaparse */
+@keyframes marqueeL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes marqueeR { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .m1 { animation: marqueeL 56s linear infinite; will-change: transform; }
+  .m2 { animation: marqueeR 64s linear infinite; will-change: transform; }
+  .is-paused .m1, .is-paused .m2 { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { /* quieta: frases una debajo de otra, sin solaparse */
   .band { -webkit-mask-image: none; mask-image: none; }
   .marquee { width: auto; display: block; padding: 0 var(--gutter); }
-  .marquee-track[aria-hidden] { display: none; }
-  .marquee-track { flex-direction: column; gap: 14px; }
-  .bp { margin: 0; white-space: normal; text-align: center; justify-content: center; }
+  .marquee-track[aria-hidden], .m2 { display: none; }
+  .marquee-track { flex-direction: column; gap: 10px; }
+  .bp { white-space: normal; text-align: center; justify-content: center; }
+  .bp-t { font-size: 26px; }
+  .bp img { display: none; }
 }
 
 /* Cada miembro: caja de vidrio con la ficha real de Leo (recorte, sin «Lost phone») */
@@ -488,3 +499,89 @@ h1, h2, h3 { margin: 0; font-weight: 560; color: var(--text); }
   .hero-map::after { display: none; }
   #trail, #trail-old { stroke-width: 5; }
 }
+
+/* ---------- v10: dibujos del onboarding de la app (welcome-art.tsx redibujado en SVG) ---------- */
+.bento { gap: 22px; }
+@media (min-width: 1024px) { .bento { gap: 26px; } }
+.viz.art { height: 300px; background: #EEF1F5; border-color: #E2E7EE; }
+.card--blue .viz.art { border-color: rgba(255, 255, 255, .25); }
+.art-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.art-svg text { font-family: var(--sans); letter-spacing: -.005em; }
+@media (min-width: 1024px) {
+  .c-map .viz.art { grid-column: 2; grid-row: 2 / span 2; height: 100%; min-height: 380px; margin: 14px 0 0; }
+  .c-map .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 50%); grid-template-rows: auto 1fr auto; column-gap: 26px; }
+  .c-map .card-top { grid-column: 1 / -1; }
+  .c-map h3 { grid-column: 1; grid-row: 2; align-self: end; }
+  .c-map p { grid-column: 1; grid-row: 3; }
+  .viz.art, .viz.chat-viz { height: 380px; }
+}
+.art-svg .leo-go, .art-svg .ring, .art-svg .wave, .art-svg .bob, .art-svg .sw, .art-svg .sw-k { transform-box: fill-box; transform-origin: center; }
+.art-svg .ring { opacity: 0; }
+.art-svg .wave { opacity: 0; }
+/* Leo llega desde la izquierda por la calle (ciclo de 5 s, como en la app) */
+@keyframes leoGo { 0% { transform: translateX(-120px); opacity: 0; animation-timing-function: cubic-bezier(.33, 1, .68, 1); } 6% { opacity: 1; } 70% { transform: none; } 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes ringOut { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes waveOut { 0% { transform: scale(.45); opacity: .32; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+/* el interruptor se apaga y se enciende solo, despacio */
+@keyframes swOff { 0%, 38%, 88%, 100% { opacity: 1; } 46%, 80% { opacity: .35; } }
+@keyframes swKnob { 0%, 38%, 88%, 100% { transform: none; } 46%, 80% { transform: translateX(-20px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .art-svg .leo-go { animation: leoGo 5s linear infinite; }
+  .art-svg .ring { animation: ringOut 2.2s cubic-bezier(.2, .6, .35, 1) infinite; }
+  .art-svg .wave { animation: waveOut 2.2s cubic-bezier(.25, .46, .45, .94) infinite; }
+  .art-svg .wave.w2 { animation-delay: 1.1s; }
+  .art-svg .bob { animation: bob 3.4s ease-in-out infinite; }
+  .art-svg .b2 { animation-delay: -1.1s; } .art-svg .b3 { animation-delay: -2.2s; }
+  .art-svg .sw { animation: swOff 7s ease-in-out infinite; }
+  .art-svg .sw-k { animation: swKnob 7s cubic-bezier(.45, 0, .2, 1) infinite; }
+  .is-paused .art-svg * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) { .art-svg .wave { opacity: .12; transform: scale(.8); } }
+
+/* Chat con el diseño de las burbujas de la app (chat.tsx): mensajes que llegan uno a uno */
+.viz.chat-viz { height: 376px; background: #F8FAFC; border-color: #E2E8F0; }
+.chat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; padding: 12px; overflow: hidden; }
+.chat .m { display: flex; align-items: flex-end; gap: 6px; }
+.chat .me { justify-content: flex-end; }
+.chat .av { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+.chat span.av { display: block; }
+.chat .b { max-width: 82%; padding: 6px 11px; border-radius: 18px; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.chat .o .b { background: #fff; border: 1px solid #E2E8F0; border-bottom-left-radius: 6px; }
+.chat .me .b { background: #2563EB; border-bottom-right-radius: 6px; }
+.chat .nm { display: block; font-size: 11.5px; line-height: 1.25; font-weight: 700; margin-bottom: 1px; }
+.chat .nm.ana { color: #2563EB; } .chat .nm.manuel { color: #7C3AED; }
+.chat .b span { display: block; font-size: 13px; line-height: 1.3; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat .me .b span { color: #fff; }
+.chat .b small { font-size: 11.5px; line-height: 1.25; color: #fff; margin-top: 1px; white-space: nowrap; }
+.chat time { align-self: flex-end; display: inline-flex; align-items: center; gap: 3px; font-size: 10px; line-height: 1.2; color: #475569; margin-top: 2px; }
+.chat .me time { color: #EFF6FF; }
+.chat .tk { width: 14px; height: 14px; color: #67E8F9; }
+.chat .b.ph { padding: 4px; }
+.chat .b.ph img { width: 96px; height: 64px; object-fit: cover; border-radius: 14px; }
+.chat .b.ph time { margin: 2px 6px 0 0; }
+.js .chat .m { opacity: 0; transform: translateY(12px) scale(.97); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 700ms + 150ms); }
+.js .chat.is-live .m { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .chat .m { transform: none; transition: opacity .5s ease; transition-delay: calc(var(--i) * 200ms); } }
+
+/* Tarjetas: estado de "cartas sobre la mesa" lo pone landing.js ligado al scroll */
+.tilt { position: relative; }
+.tilt-sh { position: absolute; inset: 14% 8% 4%; border-radius: 30px; z-index: -1; pointer-events: none; opacity: 0;
+  box-shadow: 0 46px 60px -34px rgba(13, 47, 140, .5); }
+.features .bento { isolation: isolate; }
+
+/* Tarjetita flotante de la mano: fondo, borde, sombra y logo */
+.float-card {
+  position: absolute; z-index: 2; left: -2%; top: 79%; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 18px;
+  background: #fff; border: 1px solid #E2E8F3; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(14, 23, 48, .06), 0 26px 50px -18px rgba(13, 47, 140, .38);
+}
+.float-card img { flex: none; width: 34px; height: 34px; border-radius: 9px; }
+.float-card span { display: flex; flex-direction: column; line-height: 1.3; }
+.float-card b { font-size: 13.5px; font-weight: 620; color: var(--text); }
+.float-card small { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #15803D; font-weight: 550; }
+.float-card small svg { width: 15px; height: 15px; }
+.js .float-card.reveal { transform: translateX(-50px) scale(.94); transition-duration: 1.1s; transition-delay: .35s; }
+.js .float-card.reveal.is-in { transform: none; }
+@media (min-width: 900px) { .float-card { left: -16%; top: 77%; gap: 11px; padding: 11px 16px 11px 11px; } }
+@media (prefers-reduced-motion: reduce) { .js .float-card.reveal { transform: none; } }
