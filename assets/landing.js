@@ -1,4 +1,4 @@
-// Linwell · página de inicio v7 — sin dependencias.
+// Linwell · página de inicio v8 — sin dependencias.
 // Cabecera, menú móvil, titulares que se revelan por líneas, apariciones, pausa de lo que no se ve,
 // parallax en capas (CSS scroll-driven donde existe; aquí el respaldo para Safari y móviles antiguos),
 // tilt suave con luz en las tarjetas (escritorio) y el carro que recorre el mapa dibujado del hero.
@@ -120,11 +120,11 @@
     }
     if (!cssView) {
       document.querySelectorAll('[data-parallax]').forEach(function (el) {
-        var from = px(el, '--from') || 60, to = px(el, '--to') || -10;
+        var from = px(el, '--from') || 60, to = px(el, '--to') || -10, rf = px(el, '--rfrom'), rt2 = px(el, '--rto');
         addTask(el.parentNode, function (vh) {
           var r = el.parentNode.getBoundingClientRect();
           var p = clamp((vh - r.top) / (vh + r.height));
-          el.style.transform = 'translate3d(0,' + (from + (to - from) * p).toFixed(2) + 'px,0)';
+          el.style.transform = 'translate3d(0,' + (from + (to - from) * p).toFixed(2) + 'px,0)' + (rf || rt2 ? ' rotate(' + (rf + (rt2 - rf) * p).toFixed(3) + 'deg)' : '');
         });
       });
     }
@@ -152,21 +152,26 @@
     });
   }
 
-  // ---------- Mapa del hero: calles inventadas a medida del espacio; el carro rodea el teléfono ----------
+  // ---------- Mapa del hero: mapa genérico dibujado aquí (calles inventadas); el carro de la app rodea el teléfono ----------
   var svg = document.getElementById('hero-map-svg');
   if (svg) {
     var mapEl = document.querySelector('.hero-map');
+    var heroBg = document.querySelector('.hero-bg');
     var softSvg = document.querySelector('.hero-map .soft svg');
     var streets = document.getElementById('streets');
     var route = document.getElementById('route');
     var trail = document.getElementById('trail');
     var trailOld = document.getElementById('trail-old');
     var car = document.getElementById('car');
+    var sprite = document.getElementById('car-sprite');
     var bubble = document.getElementById('bubble');
     var mph = document.getElementById('mph');
     var visual = document.querySelector('.hero-visual');
     var label = mph ? mph.getAttribute('data-name') + ' · ' : '';
-    var L = 1, s = 0, v = 0, VMAX = 118, VMIN = 46, shownMph = 0, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0;
+    var es = doc.lang === 'es';
+    var NAMES = es ? { st: ['Calle Olmo', 'Calle Cedro', 'Av. del Puerto', 'Calle Arce', 'Calle Tilo', 'Av. Mirador'], park: 'Parque del Tilo', water: 'Arroyo Azul' }
+                   : { st: ['Elm St', 'Cedar St', 'Harbor Ave', 'Maple St', 'Linden St', 'Overlook Ave'], park: 'Linden Park', water: 'Blue Creek' };
+    var L = 1, s = 0, v = 0, VMAX = 118, VMIN = 46, shownMph = 0, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0, frameIdx = -1;
 
     function roundedPath(pts, r) {
       var n = pts.length, d = '';
@@ -177,12 +182,25 @@
       }
       return d + 'Z';
     }
-    function lines(list, from, step, max) { // líneas cada `step` desde `from`, hacia los dos lados
-      for (var x = from - step; x > -step; x -= step) list.push(x);
-      for (x = from + step; x < max + step; x += step) list.push(x);
-      return list;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    // calles finas entre las avenidas, con separación irregular (manzanas de tamaños distintos)
+    function fill(av, max, rnd) {
+      var all = av.slice().concat([-40, max + 40]).sort(function (a, b) { return a - b; }), out = [];
+      for (var i = 1; i < all.length; i++) {
+        var a = all[i - 1], b = all[i], x = a + 46 + rnd() * 40;
+        while (b - x > 40) { out.push(Math.round(x)); x += 50 + rnd() * 46; }
+      }
+      return out;
+    }
+    function tag(x, y, txt, rot, cls) {
+      return '<text class="' + (cls || 'st') + '" x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '"' + (rot ? ' transform="rotate(' + rot + ' ' + x.toFixed(0) + ' ' + y.toFixed(0) + ')"' : '') + '>' + txt + '</text>';
     }
     function build() {
+      var wide = window.innerWidth >= 1024;
+      if (!wide && visual && heroBg) { // móvil y tableta: el mapa empieza justo encima del teléfono
+        var vb = visual.getBoundingClientRect(), hb = heroBg.getBoundingClientRect();
+        mapEl.style.setProperty('--map-top', Math.max(0, Math.round(vb.top - hb.top - 56)) + 'px');
+      }
       var box = mapEl.getBoundingClientRect();
       var W = Math.round(box.width), H = Math.round(box.height);
       if (!W || !H) return;
@@ -190,39 +208,85 @@
       var key = W + 'x' + H + ':' + window.innerWidth;
       if (key === built) return;
       built = key;
-      var wide = window.innerWidth >= 1024, pts, R, T, B, M, R2, Lx;
-      if (wide && visual) { // la vuelta rodea el teléfono: se ve a su derecha y por debajo
-        var pv = visual.getBoundingClientRect();
-        var pl = pv.left - box.left, pr = pv.right - box.left, pt = pv.top - box.top, pb = pv.bottom - box.top;
+      var pts, R, T, B, M, R2 = null, Lx;
+      var pv = visual.getBoundingClientRect();
+      var pl = pv.left - box.left, pr = pv.right - box.left, pt = pv.top - box.top, pb = pv.bottom - box.top;
+      if (wide) { // la vuelta rodea el teléfono: se ve a su derecha y por debajo
         Lx = pl - 56; R = pr + Math.max(48, Math.min(120, (W - pr) * 0.42));
         T = pt + (pb - pt) * 0.2; B = Math.min(H - 26, pb + 40); M = T + (B - T) * 0.48;
         R2 = Math.min(W - 34, R + 128);
-        pts = R2 - R > 70 ? [[Lx, T], [R, T], [R, M], [R2, M], [R2, B], [Lx, B]] : [[Lx, T], [R, T], [R, B], [Lx, B]];
-      } else { // móvil y tableta: arriba, detrás del título
-        Lx = W * 0.1; R = W * 0.62; R2 = W * 0.9; T = 84; B = Math.min(H - 40, 330); M = T + (B - T) * 0.45;
-        pts = [[Lx, T], [R, T], [R, M], [R2, M], [R2, B], [Lx, B]];
+        if (R2 - R > 70) pts = [[Lx, T], [R, T], [R, M], [R2, M], [R2, B], [Lx, B]];
+        else { R2 = null; pts = [[Lx, T], [R, T], [R, B], [Lx, B]]; }
+      } else { // alrededor del teléfono, por los lados y por debajo
+        var side = Math.max(26, Math.min(64, (pl) * 0.55));
+        Lx = pl - side; R = pr + side; T = pt + (pb - pt) * 0.16; B = Math.min(H - 22, pb + 26); M = (T + B) / 2;
+        pts = [[Lx, T], [R, T], [R, B], [Lx, B]];
       }
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       if (softSvg) softSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var xs = {}, ys = {};
-      [Lx, R, R2].forEach(function (x) { xs[Math.round(x)] = 1; });
-      [T, M, B].forEach(function (y) { ys[Math.round(y)] = 1; });
-      lines([], R, 136, W).forEach(function (x) { if (Math.abs(x - Lx) > 50 && Math.abs(x - R2) > 50) xs[Math.round(x)] = 1; });
-      lines([], T, 128, H).forEach(function (y) { if (Math.abs(y - M) > 44 && Math.abs(y - B) > 44) ys[Math.round(y)] = 1; });
-      var X = Object.keys(xs).map(Number).sort(function (a, b) { return a - b; });
-      var Y = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
-      var main = '', minor = '';
-      X.forEach(function (x, i) { main += 'M' + x + ' -20V' + (H + 20); if (i) minor += 'M' + ((x + X[i - 1]) / 2).toFixed(0) + ' -20V' + (H + 20); });
-      Y.forEach(function (y, i) { main += 'M-20 ' + y + 'H' + (W + 20); if (i) minor += 'M-20 ' + ((y + Y[i - 1]) / 2).toFixed(0) + 'H' + (W + 20); });
-      main += 'M' + (W * 0.05).toFixed(0) + ' ' + (H + 20) + 'L' + (W * 0.55).toFixed(0) + ' -20'; // una avenida en diagonal
-      // un parque y agua en la esquina
-      var px1 = R + 12, py1 = (Y.filter(function (y) { return y < T; }).pop() || T - 128) + 12;
-      var park = '<rect x="' + px1.toFixed(0) + '" y="' + py1.toFixed(0) + '" width="' + Math.max(60, Math.min(R2, W) - R - 24).toFixed(0) + '" height="' + Math.max(40, T - py1 - 12).toFixed(0) + '" rx="14" fill="#E6EFFB"/>';
-      var water = '<path d="M' + (W - 260) + ' -2H' + (W + 2) + 'V150C' + (W - 70) + ' 128 ' + (W - 170) + ' 70 ' + (W - 260) + ' -2Z" fill="#E1EAFA"/>';
-      streets.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="#F3F6FC"/>' + water + park +
-        '<path d="' + minor + '" stroke="#FFFFFF" stroke-width="6" fill="none"/>' +
-        '<path d="' + main + '" stroke="#E0E6F1" stroke-width="22" stroke-linecap="round" fill="none"/>' +
-        '<path d="' + main + '" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" fill="none"/>' +
+      var rnd = rng(7);
+      var avX = [Lx, R].concat(R2 ? [R2] : []), avY = [T, B].concat(R2 ? [M] : []);
+      var mx = fill(avX, W, rnd).filter(function (x) { return avX.every(function (a) { return Math.abs(a - x) > 34; }); });
+      var my = fill(avY, H, rnd).filter(function (y) { return avY.every(function (a) { return Math.abs(a - y) > 34; }); });
+      var allX = avX.concat(mx).sort(function (a, b) { return a - b; }), allY = avY.concat(my).sort(function (a, b) { return a - b; });
+      // manzanas: rectángulos con tonos un poco distintos; algunas vacías
+      var blocks = '', tones = ['#E8EBF1', '#E4E8EF', '#EBEEF3'];
+      for (var i = 0; i <= allX.length; i++) for (var j = 0; j <= allY.length; j++) {
+        var x1 = (i ? allX[i - 1] : -60) + 7, x2 = (i < allX.length ? allX[i] : W + 60) - 7;
+        var y1 = (j ? allY[j - 1] : -60) + 7, y2 = (j < allY.length ? allY[j] : H + 60) - 7;
+        var r = rnd();
+        if (x2 - x1 < 14 || y2 - y1 < 14 || r < 0.22) continue;
+        if (r > 0.82 && x2 - x1 > 60) { // dos edificios en la misma manzana
+          var cx = x1 + (x2 - x1) * (0.4 + rnd() * 0.2);
+          blocks += '<rect x="' + x1.toFixed(0) + '" y="' + y1.toFixed(0) + '" width="' + (cx - x1 - 3).toFixed(0) + '" height="' + (y2 - y1).toFixed(0) + '" rx="3" fill="' + tones[0] + '"/>';
+          x1 = cx + 3;
+        }
+        blocks += '<rect x="' + x1.toFixed(0) + '" y="' + y1.toFixed(0) + '" width="' + (x2 - x1).toFixed(0) + '" height="' + (y2 - y1).toFixed(0) + '" rx="3" fill="' + tones[Math.floor(rnd() * 3)] + '"/>';
+      }
+      var minor = '';
+      mx.forEach(function (x) { minor += 'M' + x + ' -20V' + (H + 20); });
+      my.forEach(function (y) { minor += 'M-20 ' + y + 'H' + (W + 20); });
+      // avenidas: las de la vuelta, una diagonal y un bulevar curvo
+      var main = '';
+      main += 'M' + Lx.toFixed(0) + ' -20V' + (H + 20) + 'M' + R.toFixed(0) + ' -20V' + (H + 20);
+      if (R2) main += 'M' + R2.toFixed(0) + ' ' + (M - 10).toFixed(0) + 'V' + (H + 20);
+      main += 'M-20 ' + T.toFixed(0) + 'H' + (R2 ? R + 9 : W + 20).toFixed(0) + 'M-20 ' + B.toFixed(0) + 'H' + (W + 20);
+      if (R2) main += 'M' + R.toFixed(0) + ' ' + M.toFixed(0) + 'H' + (W + 20);
+      var diag = 'M' + (W * 0.06).toFixed(0) + ' ' + (H + 20) + 'L' + (W * 0.5).toFixed(0) + ' -20';
+      var curve = 'M' + (W * 0.3).toFixed(0) + ' ' + (H + 20) + 'C' + (W * 0.46).toFixed(0) + ' ' + (H * 0.62).toFixed(0) + ' ' + (W * 0.8).toFixed(0) + ' ' + (H * 0.9).toFixed(0) + ' ' + (W + 20) + ' ' + (H * 0.58).toFixed(0);
+      // parque verde y agua (donde quedan fuera de la vuelta)
+      var extra = '', labels = '';
+      var parkX1 = R + 16, parkX2 = Math.min(W - 6, R + 300), parkY1, parkY2;
+      if (R2) { parkY1 = T + 16; parkY2 = M - 16; }
+      else { parkY1 = T + (B - T) * 0.08; parkY2 = T + (B - T) * 0.46; }
+      if (parkX2 - parkX1 > 70 && parkY2 - parkY1 > 50) {
+        var pw = parkX2 - parkX1, ph = parkY2 - parkY1;
+        extra += '<path d="M' + parkX1 + ' ' + (parkY1 + 18) + 'Q' + parkX1 + ' ' + parkY1 + ' ' + (parkX1 + 18) + ' ' + parkY1 + 'H' + (parkX2 - 30) + 'Q' + parkX2 + ' ' + parkY1 + ' ' + parkX2 + ' ' + (parkY1 + 30) +
+          'V' + (parkY2 - 14) + 'Q' + parkX2 + ' ' + parkY2 + ' ' + (parkX2 - 14) + ' ' + parkY2 + 'H' + (parkX1 + pw * 0.35) + 'L' + parkX1 + ' ' + (parkY2 - ph * 0.3) + 'Z" fill="#D7EED9"/>' +
+          '<path d="M' + (parkX1 + pw * 0.15) + ' ' + (parkY2 - 10) + 'C' + (parkX1 + pw * 0.4) + ' ' + (parkY1 + ph * 0.3) + ' ' + (parkX1 + pw * 0.7) + ' ' + (parkY1 + ph * 0.9) + ' ' + (parkX2 - 12) + ' ' + (parkY1 + 16) + '" stroke="#C4E4C8" stroke-width="3" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>';
+        labels += tag(parkX1 + pw / 2, parkY1 + ph / 2 + 4, NAMES.park, 0, 'pk');
+      }
+      var water = '';
+      if (wide) { // un arroyo que cruza arriba, con puentes donde pasan las calles
+        var wy = Math.max(70, T * 0.42);
+        water = 'M' + (W * 0.2).toFixed(0) + ' -30C' + (W * 0.34).toFixed(0) + ' ' + (wy * 0.9).toFixed(0) + ' ' + (W * 0.55).toFixed(0) + ' ' + (wy * 1.25).toFixed(0) + ' ' + (W * 0.72).toFixed(0) + ' ' + wy.toFixed(0) + 'S' + (W * 0.95).toFixed(0) + ' ' + (wy * 0.35).toFixed(0) + ' ' + (W + 40) + ' ' + (wy * 0.55).toFixed(0);
+        labels += tag(W * 0.64, wy + 4, NAMES.water, -8, 'wt');
+      } else if (Lx > 150) { // tableta: un lago a la izquierda del teléfono
+        extra += '<ellipse cx="' + (Lx * 0.45).toFixed(0) + '" cy="' + (T + (B - T) * 0.62).toFixed(0) + '" rx="' + (Lx * 0.32).toFixed(0) + '" ry="' + ((B - T) * 0.14).toFixed(0) + '" fill="#CFE2F6"/>';
+      }
+      // nombres de calles inventados, gris muy claro
+      var hs = my.filter(function (y) { return y > 30 && y < H - 20; }), vs = mx.filter(function (x) { return x > W * 0.45 && x < W - 20; });
+      if (hs.length) labels += tag(Math.min(W - 70, Math.max(R2 || R, R) + 70), hs[Math.floor(hs.length * 0.7)] + 3.5, NAMES.st[0]);
+      if (hs.length > 2 && !wide) labels += tag(W * 0.5, hs[1] + 3.5, NAMES.st[1]);
+      if (vs.length) labels += tag(vs[vs.length - 1] + 3.5, H * 0.72, NAMES.st[2], -90);
+      labels += tag((R2 || R) + 60, B + 3.5, NAMES.st[3]);
+      labels += tag(R + 3.5, T + (wide ? (M - T) / 2 : (B - T) * 0.62), NAMES.st[4], -90);
+      streets.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="#F1F3F7"/>' + blocks +
+        '<path d="' + minor + '" stroke="#FFFFFF" stroke-width="7" fill="none"/>' + extra +
+        (water ? '<path d="' + water + '" stroke="#CFE2F6" stroke-width="42" fill="none" stroke-linecap="round"/>' : '') +
+        '<path d="' + main + diag + curve + '" stroke="#DDE3EC" stroke-width="20" stroke-linecap="round" fill="none"/>' +
+        '<path d="' + main + diag + curve + '" stroke="#FFFFFF" stroke-width="15.5" stroke-linecap="round" fill="none"/>' +
+        '<path d="' + diag + curve + '" stroke="#FBEFC9" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' + labels +
         '<g transform="translate(' + R.toFixed(0) + ' ' + (T - 44).toFixed(0) + ')"><circle r="15" fill="#fff" stroke="#D6E0F2"/><rect x="-7" y="-4" width="14" height="10" rx="2" fill="#0D5FE6"/><rect x="-3" y="-7" width="6" height="4" rx="1" fill="none" stroke="#0D5FE6" stroke-width="1.6"/></g>';
       var d = roundedPath(pts, 24);
       route.setAttribute('d', d); trail.setAttribute('d', d); trailOld.setAttribute('d', d);
@@ -230,6 +294,7 @@
       L = route.getTotalLength();
       s = frac * L;
       trailOld.style.strokeDasharray = L + ' ' + L;
+      frameIdx = -1;
       place(1e9);
     }
     function headingAt(at) {
@@ -242,8 +307,11 @@
     }
     function place(now) {
       var p = route.getPointAtLength(s);
-      car.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ') rotate(' + headingAt(s).toFixed(2) + ')');
-      bubble.setAttribute('transform', 'translate(' + Math.max(72, Math.min(MW - 72, p.x)).toFixed(2) + ' ' + (p.y - 40).toFixed(2) + ')');
+      car.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')');
+      // el carro 3D de la app: 72 rumbos (cada 5°) en una hoja de 12×6; se elige el cuadro del rumbo
+      var f = Math.round((((headingAt(s) % 360) + 360) % 360) / 5) % 72;
+      if (f !== frameIdx) { frameIdx = f; sprite.setAttribute('viewBox', (f % 12) * 128 + ' ' + Math.floor(f / 12) * 128 + ' 128 128'); }
+      bubble.setAttribute('transform', 'translate(' + Math.max(72, Math.min(MW - 72, p.x)).toFixed(2) + ' ' + (p.y - 34).toFixed(2) + ')');
       trail.style.strokeDasharray = s.toFixed(1) + ' ' + L;
       if (mph && now - lastLabel > 300) {
         lastLabel = now;

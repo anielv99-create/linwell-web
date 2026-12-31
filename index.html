@@ -56,18 +56,7 @@
             <path id="trail-old" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
             <path id="trail" fill="none" stroke="#0D5FE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>
             <g id="car" transform="translate(250 540)">
-              <g transform="translate(-17 -17) scale(.72)">
-                <ellipse cx="24" cy="26" rx="13" ry="20.5" fill="#000" opacity=".2"/>
-                <rect x="10.5" y="16" width="3.5" height="4" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width=".8"/>
-                <rect x="34" y="16" width="3.5" height="4" rx="1.5" fill="#fff" stroke="#94A3B8" stroke-width=".8"/>
-                <rect x="13" y="4.5" width="22" height="38" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/>
-                <path d="M17.5 10Q24 8.2 30.5 10" stroke="#E2E8F0" stroke-width="1" fill="none"/>
-                <rect x="16" y="6.3" width="4.5" height="2" rx="1" fill="#FDE68A"/><rect x="27.5" y="6.3" width="4.5" height="2" rx="1" fill="#FDE68A"/>
-                <path d="M16.5 15.5Q24 11.5 31.5 15.5L30 21.5Q24 20 18 21.5Z" fill="#1E293B" opacity=".9"/>
-                <rect x="18" y="22" width="12" height="10" rx="2.5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width=".8"/>
-                <path d="M18 33Q24 34.5 30 33L31 37.5Q24 39.5 17 37.5Z" fill="#1E293B" opacity=".8"/>
-                <rect x="16" y="39.5" width="4" height="1.6" rx=".8" fill="#EF4444"/><rect x="28" y="39.5" width="4" height="1.6" rx=".8" fill="#EF4444"/>
-              </g>
+              <svg id="car-sprite" x="-28" y="-28" width="56" height="56" viewBox="0 0 128 128"><image href="assets/img/car-sprites.webp" width="1536" height="768"/></svg>
             </g>
             <g id="bubble" transform="translate(250 500)">
               <g transform="translate(-64 -24)" filter="url(#bub-shadow)">
@@ -111,9 +100,8 @@
         </div>
         <div class="notif-fly" aria-hidden="true">
           <div class="notif">
-            <span class="notif-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-            <div><b>Linwell</b><span>Leo arrived at Work</span></div>
-            <span class="when">now</span>
+            <img class="notif-ico" src="assets/img/logo-64.webp" alt="" width="34" height="34">
+            <div class="notif-txt"><p class="notif-head"><b>Linwell</b><span class="when">now</span></p><p class="notif-body">📍 Leo arrived at Work</p></div>
           </div>
         </div>
       </div>
@@ -133,10 +121,8 @@
       <div class="tilt reveal c-map">
         <article class="card card--blue">
           <div class="card-top"><span class="live"><span class="dot"></span>LIVE</span><span class="num">01</span></div>
-          <div class="viz mini-map" aria-hidden="true">
-            <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(255,255,255,.2)" stroke-width="10" stroke-linecap="round"><path d="M60 0V190M170 0V190M290 0V190M0 50H400M0 120H400M0 190L200 0"/></g><g stroke="rgba(255,255,255,.1)" stroke-width="4"><path d="M115 0V190M230 0V190M350 0V190M0 85H400M0 160H400"/></g><path d="M100 140H170V76H256" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
-            <span class="pin"><b></b><b></b><i></i></span>
-            <span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7v9H4z"/></svg>Home</span>
+          <div class="viz shot">
+            <img src="assets/img/onboarding-map-en-828.webp" srcset="assets/img/onboarding-map-en-414.webp 414w, assets/img/onboarding-map-en-828.webp 828w" sizes="(min-width: 1024px) 300px, 90vw" width="828" height="1021" alt="Linwell welcome screen illustration: Leo driving on a map and two family members, one at home." loading="lazy" decoding="async">
           </div>
           <h3>Live family map</h3>
           <p>See each other on a map and get notices when someone arrives at or leaves a place like “Home”.</p>
@@ -177,15 +163,15 @@
   </div>
 </section>
 
-<!-- Franja de palabras -->
-<section class="band" data-pause aria-label="Locate, alert, chat, protect">
+<!-- Franja de avisos de la app (textos reales de Linwell; Familia Rivera) -->
+<section class="band" data-pause aria-label="Examples of Linwell notifications">
   <div class="marquee m1">
-    <div class="marquee-track"><span>LOCATE</span><i>·</i><span>ALERT</span><i>·</i><span>CHAT</span><i>·</i><span>PROTECT</span><i>·</i></div>
-    <div class="marquee-track" aria-hidden="true"><span>LOCATE</span><i>·</i><span>ALERT</span><i>·</i><span>CHAT</span><i>·</i><span>PROTECT</span><i>·</i></div>
+    <div class="marquee-track"><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>📍 Leo arrived at Work</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>🚶 Manuel left Home</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-manuel-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Manuel</b><small>On my way 🚗</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo has 15% battery</b><small>Low battery</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-leo-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo</b><small>Got here safe ✅</small></span></span></div>
+    <div class="marquee-track" aria-hidden="true"><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>📍 Leo arrived at Work</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>🚶 Manuel left Home</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-manuel-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Manuel</b><small>On my way 🚗</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo has 15% battery</b><small>Low battery</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-leo-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo</b><small>Got here safe ✅</small></span></span></div>
   </div>
   <div class="marquee m2">
-    <div class="marquee-track"><span>Live family map</span><i>·</i><span>SOS</span><i>·</i><span>Places</span><i>·</i><span>Driving summary</span><i>·</i><span>Family chat</span><i>·</i><span>Live family map</span><i>·</i><span>SOS</span><i>·</i><span>Places</span><i>·</i><span>Driving summary</span><i>·</i><span>Family chat</span><i>·</i></div>
-    <div class="marquee-track" aria-hidden="true"><span>Live family map</span><i>·</i><span>SOS</span><i>·</i><span>Places</span><i>·</i><span>Driving summary</span><i>·</i><span>Family chat</span><i>·</i><span>Live family map</span><i>·</i><span>SOS</span><i>·</i><span>Places</span><i>·</i><span>Driving summary</span><i>·</i><span>Family chat</span><i>·</i></div>
+    <div class="marquee-track"><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo was going 68 mph</b><small>Limit 65 mph</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Rain near Manuel</b><small>70% chance</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>SOS sent</b><small>Your family has been alerted with your location.</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>📍 Manuel arrived at Park</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-manuel-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Manuel</b><small>Where are you?</small></span></span></div>
+    <div class="marquee-track" aria-hidden="true"><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Leo was going 68 mph</b><small>Limit 65 mph</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Rain near Manuel</b><small>70% chance</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>SOS sent</b><small>Your family has been alerted with your location.</small></span></span><span class="nc"><img class="nc-ico" src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>📍 Manuel arrived at Park</b><small>Linwell · now</small></span></span><span class="nc"><img class="nc-av" src="assets/img/av-manuel-96.webp" alt="" width="30" height="30" loading="lazy"><span class="nc-t"><b>Manuel</b><small>Where are you?</small></span></span></div>
   </div>
 </section>
 
@@ -212,7 +198,8 @@
   <div class="wrap">
     <div class="head">
       <span class="pill reveal">Only your family</span>
-      <h2 class="h2" data-lines>Your location is shown <em class="serif">only</em> to family members the admin has allowed <span class="soft">— enforced on our server, not just in the app.</span></h2>
+      <h2 class="h2" data-lines>Your location is shown <em class="serif">only</em> to family members the admin has allowed</h2>
+      <p class="lead reveal">Enforced on our server, not just in the app.</p>
     </div>
     <div class="promises">
       <p class="promise reveal"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Routes are deleted automatically after 30 days.</p>
@@ -221,22 +208,25 @@
   </div>
 </section>
 
-<!-- Descarga (el único bloque final) -->
-<section class="final" data-pause>
+<!-- La mano con el teléfono (imagen generada con Gemini para Linwell, ver assets/img/hand-phone-NOTA.md) -->
+<section class="section hand" data-pause>
   <div class="wrap">
-    <div class="final-box reveal">
-      <div class="light a" aria-hidden="true"></div><div class="light b" aria-hidden="true"></div>
-      <span class="pill">Get Linwell</span>
-      <h2 class="h2">Get <em class="serif">Linwell</em></h2>
-      <p>Download the app on your phone and join your family with the invite code they sent you.</p>
-      <div class="cta">
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.getlinwell.app"><img src="assets/img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
-        <a class="beta" href="https://testflight.apple.com/join/4VUbCprF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
-          Try on iPhone<small>TestFlight beta</small>
-        </a>
+    <div class="hand-grid">
+      <div class="hand-visual">
+        <div class="light" aria-hidden="true"></div>
+        <div class="hand-move" data-parallax>
+          <img src="assets/img/hand-phone-800.webp" srcset="assets/img/hand-phone-520.webp 520w, assets/img/hand-phone-800.webp 800w" sizes="(min-width: 900px) 440px, 78vw" width="800" height="1250" alt="A hand holding a phone with Linwell open on the Rivera Family map: You, Leo at Work and Manuel at Park." loading="lazy" decoding="async">
+        </div>
+        <div class="float-notif reveal" aria-hidden="true">
+          <img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">
+          <span><b>Linwell</b><small>📍 Leo arrived at Home</small></span>
+        </div>
       </div>
-      <p class="fine">Linwell for iPhone is in beta on TestFlight · For adults 18+</p>
+      <div class="hand-copy copy">
+        <span class="pill reveal">Family map</span>
+        <h2 class="h2" data-lines>See your family <span class="nw">on the <em class="serif">map</em></span></h2>
+        <p class="reveal">Know where everyone is in real time, without having to call or text.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -247,7 +237,7 @@
   <div class="wrap foot-in">
     <a class="brand" href="./"><img src="assets/img/logo-64.webp" alt="" width="30" height="30" loading="lazy">Linwell</a>
     <nav class="foot-links" aria-label="Documents">
-      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="es/" hreflang="es" lang="es">Español</a>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="es/" hreflang="es" lang="es">Español</a><a href="https://play.google.com/store/apps/details?id=com.getlinwell.app">Get it on Google Play</a>
     </nav>
     <p>Questions? <a href="mailto:hello@getlinwell.com">hello@getlinwell.com</a></p>
     <p class="small">© 2026 Linwell · Google Play and the Google Play logo are trademarks of Google LLC.</p>
