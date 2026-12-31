@@ -1,4 +1,4 @@
-// Linwell · página de inicio v11 — sin dependencias.
+// Linwell · página de inicio v12 — sin dependencias.
 // Cabecera, menú móvil, titulares que se revelan por líneas, apariciones, pausa de lo que no se ve,
 // parallax en capas (CSS scroll-driven donde existe; aquí el respaldo para Safari y móviles antiguos),
 // luz en las tarjetas (escritorio), cartas ligadas al scroll y la historia del hero: Leo va en camino,
@@ -106,7 +106,7 @@
     var hero = document.querySelector('.hero');
     var stage = document.querySelector('.phone-stage');
     var fly = document.querySelector('.notif-fly');
-    var mapMove = document.querySelector('.hero-map-move');
+    var mapMoves = document.querySelectorAll('.hero-map-move, .hero-fg-move');
     if (hero && !cssScroll) {
       var nx = 0, ny = 0, nr = 0;
       addTask(hero, function (vh) {
@@ -116,7 +116,7 @@
         var q = clamp((y - 0.03 * vh) / (0.52 * vh));
         if (fly) fly.style.transform = 'translate3d(' + (nx * q).toFixed(2) + 'px,' + (ny * q).toFixed(2) + 'px,0) rotate(' + (nr * q).toFixed(3) + 'deg)';
         var m = clamp(y / vh);
-        if (mapMove) { mapMove.style.transform = 'translate3d(0,' + (110 * m).toFixed(2) + 'px,0)'; mapMove.style.opacity = String(1 - 0.7 * m); }
+        for (var mi = 0; mi < mapMoves.length; mi++) { mapMoves[mi].style.transform = 'translate3d(0,' + (80 * m).toFixed(2) + 'px,0)'; mapMoves[mi].style.opacity = String(1 - 0.75 * m); }
       }, function () { if (fly) { nx = px(fly, '--nx'); ny = px(fly, '--ny'); nr = px(fly, '--nr'); } });
     }
     if (!cssView) {
@@ -220,183 +220,177 @@
     if (hasIO) new IntersectionObserver(function (en) { cardsOn = en[en.length - 1].isIntersecting; if (cardsOn) kickCards(); }, { rootMargin: '300px 0px' }).observe(bentoEl);
   }
 
-  // ---------- Chat: los mensajes llegan uno a uno cuando se ve la tarjeta ----------
-  document.querySelectorAll('.chat').forEach(function (el) {
-    if (!hasIO) { el.classList.add('is-live'); return; }
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { el.classList.add('is-live'); io.disconnect(); } }, { threshold: 0.55 });
-    io.observe(el);
+  // ---------- Chat ligado al scroll: cada tramo de scroll trae el mensaje siguiente; al subir se van en orden inverso ----------
+  // Siempre se ve al menos el primer mensaje (la conversación nunca está vacía).
+  document.querySelectorAll('.chat').forEach(function (chat) {
+    var rows = Array.prototype.slice.call(chat.querySelectorAll('.m'));
+    if (!rows.length) return;
+    function all() { rows.forEach(function (m) { m.classList.add('on'); }); }
+    if (reduce || !hasIO) { all(); return; }
+    var shown = -1, on = false, raf = 0;
+    function update() {
+      raf = 0;
+      var r = chat.getBoundingClientRect(), vh = window.innerHeight;
+      var p = clamp((vh * 0.92 - r.top) / (vh * 0.55));
+      var n = 1 + Math.floor(p * (rows.length - 1) + 0.0001);
+      if (n === shown) return;
+      shown = n;
+      rows.forEach(function (m, k) { m.classList.toggle('on', k < n); });
+    }
+    function kick() { if (on && !raf) raf = requestAnimationFrame(update); }
+    rows[0].classList.add('on');
+    new IntersectionObserver(function (en) { on = en[en.length - 1].isIntersecting; kick(); }, { rootMargin: '200px 0px' }).observe(chat);
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick, { passive: true });
   });
 
-  // ---------- Mapa del hero: mapa genérico dibujado aquí (calles inventadas); el carro de la app rodea el teléfono ----------
+  // ---------- Foto del Resumen de manejo: la alerta de velocidad real baja, se queda unos 3 s y se va ----------
+  document.querySelectorAll('.hand-scr').forEach(function (scr) {
+    if (reduce || !hasIO) { scr.classList.add('n-on'); return; }
+    var t1 = 0, t2 = 0, armed = true;
+    new IntersectionObserver(function (en) {
+      var e = en[en.length - 1];
+      if (e.isIntersecting && armed) {
+        armed = false;
+        t1 = setTimeout(function () { scr.classList.add('n-on'); t2 = setTimeout(function () { scr.classList.remove('n-on'); }, 3200); }, 500);
+      } else if (!e.isIntersecting) { armed = true; clearTimeout(t1); clearTimeout(t2); scr.classList.remove('n-on'); }
+    }, { threshold: 0.45 }).observe(scr.closest('.hand-visual') || scr);
+  });
+
+  // ---------- Mapa del hero: un trozo de mapa propio (calles inventadas) y un recorrido corto, siempre visible ----------
+  // Escritorio: el mapa ocupa la esquina superior derecha y el recorrido va a la derecha del teléfono, sin pasar detrás.
+  // Móvil y tableta: franja tenue arriba del teléfono; el carro sube por la izquierda, cruza por encima y baja por la
+  // derecha hasta Trabajo. Historia: en camino → se detiene en Trabajo → baja la notificación → la lista cambia a
+  // «En Trabajo» → pausa → fundido y vuelve a empezar.
   var svg = document.getElementById('hero-map-svg');
   if (svg) {
-    var mapEl = document.querySelector('.hero-map');
-    var heroBg = document.querySelector('.hero-bg');
-    var softSvg = document.querySelector('.hero-map .soft svg');
+    var mapEl = document.querySelector('.hero-map'), fgEl = document.querySelector('.hero-fg');
+    var fgSvg = document.getElementById('hero-fg-svg');
+    var heroSec = document.querySelector('.hero');
     var streets = document.getElementById('streets');
     var route = document.getElementById('route');
     var trail = document.getElementById('trail');
-    var trail2 = document.getElementById('trail2');
     var story = document.getElementById('story');
     var work = document.getElementById('work');
-    var bubIn = document.getElementById('bubble-in'), bubBg = document.getElementById('bub-bg'), bubTip = document.getElementById('bub-tip');
     var car = document.getElementById('car');
     var sprite = document.getElementById('car-sprite');
     var bubble = document.getElementById('bubble');
+    var bubIn = document.getElementById('bubble-in'), bubBg = document.getElementById('bub-bg'), bubTip = document.getElementById('bub-tip');
     var mph = document.getElementById('mph');
     var visual = document.querySelector('.hero-visual');
     var label = mph ? mph.getAttribute('data-name') + ' · ' : '';
     var atLabel = mph ? mph.getAttribute('data-at') : '';
-    var heroSec = document.querySelector('.hero');
     var es = doc.lang === 'es';
-    var NAMES = es ? { st: ['Calle Olmo', 'Calle Cedro', 'Av. del Puerto', 'Calle Arce', 'Calle Tilo', 'Av. Mirador'], park: 'Parque del Tilo', water: 'Arroyo Azul' }
-                   : { st: ['Elm St', 'Cedar St', 'Harbor Ave', 'Maple St', 'Linden St', 'Overlook Ave'], park: 'Linden Park', water: 'Blue Creek' };
-    var L = 1, s = 0, v = 0, VMAX = 118, VMIN = 46, ACC = 70, shownMph = 0, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0, frameIdx = -1;
-    // historia: Leo sale «en camino» desde sStart, recorre DIST y se detiene en Trabajo (sWork)
-    var sWork = 0, sStart = 0, DIST = 1, went = 0, phase = 'drive', phaseT = 0, bubW = 0;
+    var NAMES = es ? { st: ['Calle Olmo', 'Calle Cedro', 'Av. del Puerto', 'Calle Arce', 'Calle Tilo'], park: 'Parque del Tilo' }
+                   : { st: ['Elm St', 'Cedar St', 'Harbor Ave', 'Maple St', 'Linden St'], park: 'Linden Park' };
+    var SC = 1, L = 1, v = 0, VMAX = 100, VMIN = 50, ACC = 80, went = 0, phase = 'drive', phaseT = 0, bubW = 0;
+    var shownMph = -1, lastLabel = 0, last = 0, running = false, raf2 = 0, built = '', MW = 0, MH = 0, frameIdx = -1, wide = false, bx0 = 0, bx1 = 0;
 
-    function roundedPath(pts, r) {
-      var n = pts.length, d = '';
+    function roundedOpen(pts, r) { // línea abierta con esquinas redondeadas
       function cut(a, b, len) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; len = Math.min(len, l / 2); return [a[0] + dx / l * len, a[1] + dy / l * len]; }
-      for (var i = 0; i < n; i++) {
-        var p = pts[i], a = cut(p, pts[(i - 1 + n) % n], r), b = cut(p, pts[(i + 1) % n], r);
-        d += (i ? 'L' : 'M') + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+      var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (var i = 1; i < pts.length - 1; i++) {
+        var p = pts[i], a = cut(p, pts[i - 1], r), b = cut(p, pts[i + 1], r);
+        d += 'L' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
       }
-      return d + 'Z';
+      var e = pts[pts.length - 1];
+      return d + 'L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1);
     }
     function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-    // calles finas entre las avenidas, con separación irregular (manzanas de tamaños distintos)
     function fill(av, max, rnd) {
       var all = av.slice().concat([-40, max + 40]).sort(function (a, b) { return a - b; }), out = [];
       for (var i = 1; i < all.length; i++) {
-        var a = all[i - 1], b = all[i], x = a + 46 + rnd() * 40;
-        while (b - x > 40) { out.push(Math.round(x)); x += 50 + rnd() * 46; }
+        var a = all[i - 1], b = all[i], x = a + 42 + rnd() * 34;
+        while (b - x > 36) { out.push(Math.round(x)); x += 46 + rnd() * 40; }
       }
       return out;
     }
     function tag(x, y, txt, rot, cls) {
       return '<text class="' + (cls || 'st') + '" x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '"' + (rot ? ' transform="rotate(' + rot + ' ' + x.toFixed(0) + ' ' + y.toFixed(0) + ')"' : '') + '>' + txt + '</text>';
     }
+    function setBox(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
     function build() {
-      var wide = window.innerWidth >= 1024;
-      if (!wide && visual && heroBg) { // móvil y tableta: el mapa empieza justo encima del teléfono
-        var vb = visual.getBoundingClientRect(), hb = heroBg.getBoundingClientRect();
-        mapEl.style.setProperty('--map-top', Math.max(0, Math.round(vb.top - hb.top - 56)) + 'px');
-      }
-      var box = mapEl.getBoundingClientRect();
-      var W = Math.round(box.width), H = Math.round(box.height);
-      if (!W || !H) return;
-      MW = W;
-      var key = W + 'x' + H + ':' + window.innerWidth;
+      var hb = heroSec.getBoundingClientRect(), pv = visual.getBoundingClientRect();
+      var HW = Math.round(hb.width);
+      if (!HW) return;
+      wide = window.innerWidth >= 1280;
+      var pl = pv.left - hb.left, pr = pv.right - hb.left, pt = pv.top - hb.top, pb = pv.bottom - hb.top, ph = pb - pt;
+      var key = HW + ':' + Math.round(pl) + ':' + Math.round(pt) + ':' + Math.round(ph);
       if (key === built) return;
       built = key;
-      var pts, R, T, B, M, R2 = null, Lx;
-      var pv = visual.getBoundingClientRect();
-      var pl = pv.left - box.left, pr = pv.right - box.left, pt = pv.top - box.top, pb = pv.bottom - box.top;
-      if (wide) { // la vuelta rodea el teléfono: se ve a su derecha y por debajo
-        Lx = pl - 56; R = pr + Math.max(48, Math.min(120, (W - pr) * 0.42));
-        T = pt + (pb - pt) * 0.2; B = Math.min(H - 26, pb + 40); M = T + (B - T) * 0.48;
-        R2 = Math.min(W - 34, R + 128);
-        if (R2 - R > 70) pts = [[Lx, T], [R, T], [R, M], [R2, M], [R2, B], [Lx, B]];
-        else { R2 = null; pts = [[Lx, T], [R, T], [R, B], [Lx, B]]; }
-      } else { // alrededor del teléfono, por los lados y por debajo
-        var side = Math.max(26, Math.min(64, (pl) * 0.55));
-        Lx = pl - side; R = pr + side; T = pt + (pb - pt) * 0.16; B = Math.min(H - 22, pb + 26); M = (T + B) / 2;
-        pts = [[Lx, T], [R, T], [R, B], [Lx, B]];
+      var ox, oy, W, H, xa, xc, yTop, yBot, yW;
+      if (wide) {
+        ox = Math.round(Math.max(pr - 170, HW * 0.55)); oy = 0;
+        xa = pr + 40; xc = HW - Math.max(56, Math.min(120, (HW - pr) * 0.2));
+        yTop = 132; yBot = pt + ph * 0.6; yW = yTop + (yBot - yTop) * 0.66;
+        W = HW - ox; H = Math.round(yBot + 110);
+      } else {
+        ox = 0; oy = Math.round(pt - 124);
+        // móvil: la ruta sube por la izquierda y termina en la calle de arriba del teléfono, a la vista
+        xa = Math.max(pl / 2, pl - 90); xc = pr - Math.min(70, (pr - pl) * 0.22);
+        yTop = pt - 62; yBot = pt + ph * 0.36; yW = yTop;
+        W = HW; H = Math.round(yBot + 70 - oy);
       }
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      if (softSvg) softSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      // coordenadas dentro de la caja del mapa
+      xa -= ox; xc -= ox; yTop -= oy; yBot -= oy; yW -= oy;
+      MW = W; MH = H; bx0 = wide ? pr - ox + 8 : 6; bx1 = W - (wide ? 8 : 6);
+      setBox(mapEl, ox, oy, W, H); setBox(fgEl, ox, oy, W, H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); fgSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var pts = wide ? [[xa, yBot], [xa, yTop], [xc, yTop], [xc, yW - 32]] : [[xa, yBot], [xa, yTop], [xc - 32, yTop]];
       var rnd = rng(7);
-      var avX = [Lx, R].concat(R2 ? [R2] : []), avY = [T, B].concat(R2 ? [M] : []);
-      var mx = fill(avX, W, rnd).filter(function (x) { return avX.every(function (a) { return Math.abs(a - x) > 34; }); });
-      var my = fill(avY, H, rnd).filter(function (y) { return avY.every(function (a) { return Math.abs(a - y) > 34; }); });
+      var avX = [xa, xc], avY = [yTop, yBot];
+      var mx = fill(avX, W, rnd).filter(function (x) { return avX.every(function (a) { return Math.abs(a - x) > 30; }); });
+      var my = fill(avY, H, rnd).filter(function (y) { return avY.every(function (a) { return Math.abs(a - y) > 30; }); });
       var allX = avX.concat(mx).sort(function (a, b) { return a - b; }), allY = avY.concat(my).sort(function (a, b) { return a - b; });
-      // manzanas: rectángulos con tonos un poco distintos; algunas vacías
       var blocks = '', tones = ['#E8EBF1', '#E4E8EF', '#EBEEF3'];
       for (var i = 0; i <= allX.length; i++) for (var j = 0; j <= allY.length; j++) {
         var x1 = (i ? allX[i - 1] : -60) + 7, x2 = (i < allX.length ? allX[i] : W + 60) - 7;
         var y1 = (j ? allY[j - 1] : -60) + 7, y2 = (j < allY.length ? allY[j] : H + 60) - 7;
         var r = rnd();
-        if (x2 - x1 < 14 || y2 - y1 < 14 || r < 0.22) continue;
-        if (r > 0.82 && x2 - x1 > 60) { // dos edificios en la misma manzana
-          var cx = x1 + (x2 - x1) * (0.4 + rnd() * 0.2);
-          blocks += '<rect x="' + x1.toFixed(0) + '" y="' + y1.toFixed(0) + '" width="' + (cx - x1 - 3).toFixed(0) + '" height="' + (y2 - y1).toFixed(0) + '" rx="3" fill="' + tones[0] + '"/>';
-          x1 = cx + 3;
-        }
+        if (x2 - x1 < 14 || y2 - y1 < 14 || r < 0.18) continue;
         blocks += '<rect x="' + x1.toFixed(0) + '" y="' + y1.toFixed(0) + '" width="' + (x2 - x1).toFixed(0) + '" height="' + (y2 - y1).toFixed(0) + '" rx="3" fill="' + tones[Math.floor(rnd() * 3)] + '"/>';
       }
       var minor = '';
       mx.forEach(function (x) { minor += 'M' + x + ' -20V' + (H + 20); });
       my.forEach(function (y) { minor += 'M-20 ' + y + 'H' + (W + 20); });
-      // avenidas: las de la vuelta, una diagonal y un bulevar curvo
-      var main = '';
-      main += 'M' + Lx.toFixed(0) + ' -20V' + (H + 20) + 'M' + R.toFixed(0) + ' -20V' + (H + 20);
-      if (R2) main += 'M' + R2.toFixed(0) + ' ' + (M - 10).toFixed(0) + 'V' + (H + 20);
-      main += 'M-20 ' + T.toFixed(0) + 'H' + (R2 ? R + 9 : W + 20).toFixed(0) + 'M-20 ' + B.toFixed(0) + 'H' + (W + 20);
-      if (R2) main += 'M' + R.toFixed(0) + ' ' + M.toFixed(0) + 'H' + (W + 20);
-      var diag = 'M' + (W * 0.06).toFixed(0) + ' ' + (H + 20) + 'L' + (W * 0.5).toFixed(0) + ' -20';
-      var curve = 'M' + (W * 0.3).toFixed(0) + ' ' + (H + 20) + 'C' + (W * 0.46).toFixed(0) + ' ' + (H * 0.62).toFixed(0) + ' ' + (W * 0.8).toFixed(0) + ' ' + (H * 0.9).toFixed(0) + ' ' + (W + 20) + ' ' + (H * 0.58).toFixed(0);
-      // parque verde y agua (donde quedan fuera de la vuelta)
+      var main = 'M' + xa.toFixed(0) + ' -20V' + (H + 20) + 'M' + xc.toFixed(0) + ' -20V' + (H + 20) + 'M-20 ' + yTop.toFixed(0) + 'H' + (W + 20);
+      var curve = 'M' + (W * 0.1).toFixed(0) + ' ' + (H + 20) + 'C' + (W * 0.35).toFixed(0) + ' ' + (H * 0.7).toFixed(0) + ' ' + (W * 0.7).toFixed(0) + ' ' + (H * 0.95).toFixed(0) + ' ' + (W + 20) + ' ' + (H * 0.62).toFixed(0);
       var extra = '', labels = '';
-      var parkX1 = R + 16, parkX2 = Math.min(W - 6, R + 300), parkY1, parkY2;
-      if (R2) { parkY1 = T + 16; parkY2 = M - 16; }
-      else { parkY1 = T + (B - T) * 0.08; parkY2 = T + (B - T) * 0.46; }
-      if (parkX2 - parkX1 > 70 && parkY2 - parkY1 > 50) {
-        var pw = parkX2 - parkX1, ph = parkY2 - parkY1;
-        extra += '<path d="M' + parkX1 + ' ' + (parkY1 + 18) + 'Q' + parkX1 + ' ' + parkY1 + ' ' + (parkX1 + 18) + ' ' + parkY1 + 'H' + (parkX2 - 30) + 'Q' + parkX2 + ' ' + parkY1 + ' ' + parkX2 + ' ' + (parkY1 + 30) +
-          'V' + (parkY2 - 14) + 'Q' + parkX2 + ' ' + parkY2 + ' ' + (parkX2 - 14) + ' ' + parkY2 + 'H' + (parkX1 + pw * 0.35) + 'L' + parkX1 + ' ' + (parkY2 - ph * 0.3) + 'Z" fill="#D7EED9"/>' +
-          '<path d="M' + (parkX1 + pw * 0.15) + ' ' + (parkY2 - 10) + 'C' + (parkX1 + pw * 0.4) + ' ' + (parkY1 + ph * 0.3) + ' ' + (parkX1 + pw * 0.7) + ' ' + (parkY1 + ph * 0.9) + ' ' + (parkX2 - 12) + ' ' + (parkY1 + 16) + '" stroke="#C4E4C8" stroke-width="3" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>';
-        labels += tag(parkX1 + pw / 2, parkY1 + ph / 2 + 4, NAMES.park, 0, 'pk');
+      if (wide && xc - xa > 150) { // parque dentro de la vuelta, a la vista
+        var px1 = xa + 18, px2 = xc - 18, py1 = yTop + 18, py2 = Math.min(yBot, yW - 52);
+        if (py2 - py1 > 60) {
+          extra += '<rect x="' + px1.toFixed(0) + '" y="' + py1.toFixed(0) + '" width="' + (px2 - px1).toFixed(0) + '" height="' + (py2 - py1).toFixed(0) + '" rx="16" fill="#D7EED9"/>';
+          labels += tag((px1 + px2) / 2, (py1 + py2) / 2 + 4, NAMES.park, 0, 'pk');
+        }
       }
-      var water = '';
-      if (wide) { // un arroyo que cruza arriba, con puentes donde pasan las calles
-        var wy = Math.max(70, T * 0.42);
-        water = 'M' + (W * 0.2).toFixed(0) + ' -30C' + (W * 0.34).toFixed(0) + ' ' + (wy * 0.9).toFixed(0) + ' ' + (W * 0.55).toFixed(0) + ' ' + (wy * 1.25).toFixed(0) + ' ' + (W * 0.72).toFixed(0) + ' ' + wy.toFixed(0) + 'S' + (W * 0.95).toFixed(0) + ' ' + (wy * 0.35).toFixed(0) + ' ' + (W + 40) + ' ' + (wy * 0.55).toFixed(0);
-        labels += tag(W * 0.64, wy + 4, NAMES.water, -8, 'wt');
-      } else if (Lx > 150) { // tableta: un lago a la izquierda del teléfono
-        extra += '<ellipse cx="' + (Lx * 0.45).toFixed(0) + '" cy="' + (T + (B - T) * 0.62).toFixed(0) + '" rx="' + (Lx * 0.32).toFixed(0) + '" ry="' + ((B - T) * 0.14).toFixed(0) + '" fill="#CFE2F6"/>';
-      }
-      // nombres de calles inventados, gris muy claro
-      var hs = my.filter(function (y) { return y > 30 && y < H - 20; }), vs = mx.filter(function (x) { return x > W * 0.45 && x < W - 20; });
-      if (hs.length) labels += tag(Math.min(W - 70, Math.max(R2 || R, R) + 70), hs[Math.floor(hs.length * 0.7)] + 3.5, NAMES.st[0]);
-      if (hs.length > 2 && !wide) labels += tag(W * 0.5, hs[1] + 3.5, NAMES.st[1]);
-      if (vs.length) labels += tag(vs[vs.length - 1] + 3.5, H * 0.72, NAMES.st[2], -90);
-      labels += tag((R2 || R) + 60, B + 3.5, NAMES.st[3]);
-      labels += tag(R + 3.5, T + (wide ? (M - T) / 2 : (B - T) * 0.62), NAMES.st[4], -90);
+      labels += tag((xa + xc) / 2, yTop + 3.5, NAMES.st[0]);
+      if (wide) labels += tag(xc + 3.5, yW + 70, NAMES.st[4], -90);
+      if (my.length) labels += tag(Math.min(W - 60, xc + 70), my[my.length - 1] + 3.5, NAMES.st[3]);
       streets.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="#F1F3F7"/>' + blocks +
         '<path d="' + minor + '" stroke="#FFFFFF" stroke-width="7" fill="none"/>' + extra +
-        (water ? '<path d="' + water + '" stroke="#CFE2F6" stroke-width="42" fill="none" stroke-linecap="round"/>' : '') +
-        '<path d="' + main + diag + curve + '" stroke="#DDE3EC" stroke-width="20" stroke-linecap="round" fill="none"/>' +
-        '<path d="' + main + diag + curve + '" stroke="#FFFFFF" stroke-width="15.5" stroke-linecap="round" fill="none"/>' +
-        '<path d="' + diag + curve + '" stroke="#FBEFC9" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' + labels;
-      var d = roundedPath(pts, 24);
-      route.setAttribute('d', d); trail.setAttribute('d', d); trail2.setAttribute('d', d);
-      var keep = L > 1 ? went / DIST : 0;
+        '<path d="' + main + curve + '" stroke="#DDE3EC" stroke-width="20" stroke-linecap="round" fill="none"/>' +
+        '<path d="' + main + curve + '" stroke="#FFFFFF" stroke-width="15.5" stroke-linecap="round" fill="none"/>' +
+        '<path d="' + curve + '" stroke="#FBEFC9" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' + labels;
+      var d = roundedOpen(pts, 26);
+      route.setAttribute('d', d); trail.setAttribute('d', d);
+      var keep = L > 1 ? went / L : 0;
       L = route.getTotalLength();
-      // Trabajo: en la avenida de la derecha, a la vista junto al teléfono
-      // (en móvil y tableta, en la calle de abajo del teléfono, con el icono a la izquierda del círculo)
-      var wx = wide ? R : R - (R - Lx) * 0.2, wy = wide ? (R2 ? M - (M - T) * 0.35 : T + (B - T) * 0.55) : B, best = 1e9;
-      var ico = work.querySelector('g'), geo = work.querySelectorAll('circle');
-      ico.setAttribute('transform', wide ? 'translate(0 -46)' : 'translate(-46 0)');
-      for (var gi = 0; gi < geo.length; gi++) geo[gi].setAttribute('r', wide ? 38 : 30);
-      for (var q = 0; q <= 400; q++) {
-        var pp = route.getPointAtLength(L * q / 400), dd2 = (pp.x - wx) * (pp.x - wx) + (pp.y - wy) * (pp.y - wy);
-        if (dd2 < best) { best = dd2; sWork = L * q / 400; }
-      }
-      var wp = route.getPointAtLength(sWork);
-      work.setAttribute('transform', 'translate(' + wp.x.toFixed(1) + ' ' + wp.y.toFixed(1) + ')');
-      DIST = Math.min(L * 0.86, Math.max(900, L * 0.7));
-      sStart = ((sWork - DIST) % L + L) % L;
-      went = reduce ? DIST : keep * DIST;
+      // el Lugar Trabajo: círculo con el maletín en el centro; el carro se detiene dentro, junto al icono
+      SC = 1;
+      work.setAttribute('transform', 'translate(' + xc.toFixed(1) + ' ' + yW.toFixed(1) + ') scale(' + SC.toFixed(3) + ')');
+      // velocidad para hacer el recorrido en unos 7 s
+      VMAX = Math.max(70, L / 5.4); VMIN = VMAX * 0.5; ACC = VMAX * VMAX / 150;
+      went = reduce || phase !== 'drive' ? L : keep * L;
       frameIdx = -1;
       place(1e9);
     }
     function headingAt(at) {
-      var a = route.getPointAtLength(((at - 7) % L + L) % L), b = route.getPointAtLength(((at + 7) % L + L) % L);
+      var a = route.getPointAtLength(Math.max(0, Math.min(L, at - 7))), b = route.getPointAtLength(Math.max(0, Math.min(L, at + 7)));
+      if (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 0.5) { a = route.getPointAtLength(Math.max(0, L - 14)); b = route.getPointAtLength(L); }
       return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90; // el dibujo del carro mira hacia arriba
     }
     function turnAhead(at) {
-      var dd = Math.abs(((headingAt(at + 34) - headingAt(at) + 540) % 360) - 180);
+      var dd = Math.abs(((headingAt(Math.min(L, at + 30)) - headingAt(at) + 540) % 360) - 180);
       return Math.min(1, dd / 90);
     }
     function setLabel(txt) {
@@ -405,56 +399,56 @@
       var w = Math.ceil(38 + mph.getComputedTextLength() + 13);
       if (w !== bubW) { bubW = w; bubBg.setAttribute('width', w); bubTip.setAttribute('transform', 'translate(' + (w / 2 - 64) + ' 0)'); bubIn.setAttribute('transform', 'translate(' + (-w / 2) + ' -24)'); }
     }
-    function drawTrail() { // la línea va de sStart al carro; si pasa por el final del recorrido, sigue desde el principio
-      var end = sStart + went;
-      if (end <= L) { trail.style.strokeDasharray = went.toFixed(1) + ' ' + (L + 10); trail.style.strokeDashoffset = (-sStart).toFixed(1); trail2.style.strokeDasharray = '0 ' + (L + 10); }
-      else { trail.style.strokeDasharray = (L - sStart).toFixed(1) + ' ' + (L + 10); trail.style.strokeDashoffset = (-sStart).toFixed(1); trail2.style.strokeDasharray = (end - L).toFixed(1) + ' ' + (L + 10); trail2.style.strokeDashoffset = '0'; }
-    }
     function place(now) {
-      s = (sStart + went) % L;
-      var p = route.getPointAtLength(s);
-      car.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')');
-      // el carro 3D de la app: 72 rumbos (cada 5°) en una hoja de 12×6; se elige el cuadro del rumbo
-      var f = Math.round((((headingAt(s) % 360) + 360) % 360) / 5) % 72;
+      var p = route.getPointAtLength(Math.min(went, L));
+      car.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')' + (SC < 1 ? ' scale(' + (0.2 + 0.8 * SC).toFixed(3) + ')' : ''));
+      // el carro 3D de la app: 72 rumbos (cada 5°) en una hoja de 12×6
+      var f = Math.round((((headingAt(Math.min(went, L)) % 360) + 360) % 360) / 5) % 72;
       if (f !== frameIdx) { frameIdx = f; sprite.setAttribute('viewBox', (f % 12) * 128 + ' ' + Math.floor(f / 12) * 128 + ' 128 128'); }
-      bubble.setAttribute('transform', 'translate(' + Math.max(84, Math.min(MW - 84, p.x)).toFixed(2) + ' ' + (p.y - 34).toFixed(2) + ')');
-      drawTrail();
-      if (phase !== 'drive' || reduce) { setLabel(atLabel); return; }
-      if (now - lastLabel > 300) {
+      if (phase !== 'drive' || reduce) setLabel(atLabel);
+      else if (now - lastLabel > 250) {
         lastLabel = now;
-        var m = Math.max(0, Math.round(26 * (v / VMAX)));
+        var m = Math.max(6, Math.round(28 * (v / VMAX)));
         if (m !== shownMph) { shownMph = m; setLabel(label + m + ' mph'); }
       }
+      var hw = (bubW || 128) / 2;
+      var bxp = Math.max(bx0 + hw, Math.min(bx1 - hw, p.x)), byp = Math.max(30, p.y - 34);
+      bubble.setAttribute('transform', 'translate(' + bxp.toFixed(2) + ' ' + byp.toFixed(2) + ')');
+      trail.style.strokeDasharray = Math.min(went, L).toFixed(1) + ' ' + (L + 10);
     }
-    function arrive() { phase = 'here'; phaseT = 0; v = 0; heroSec.classList.add('is-arrived'); }
     function tick(now) {
       raf2 = 0;
       if (!running) return;
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       if (phase === 'drive') {
-        var left = DIST - went;
-        var vt = Math.min(VMAX - (VMAX - VMIN) * turnAhead(s), Math.sqrt(2 * ACC * Math.max(0, left))); // frena para detenerse en Trabajo
-        v += (vt - v) * Math.min(1, dt * (vt < v ? 6 : 2.2));
-        went = Math.min(DIST, went + Math.max(v, left < 40 ? 12 : 0) * dt);
-        if (DIST - went < 0.5) { went = DIST; arrive(); }
+        var left = L - went;
+        var vt = Math.min(VMAX - (VMAX - VMIN) * turnAhead(went), Math.sqrt(2 * ACC * Math.max(0, left)));
+        v += (vt - v) * Math.min(1, dt * (vt < v ? 6 : 1.8));
+        went = Math.min(L, went + Math.max(v, left < 30 ? 10 : 0) * dt);
+        if (L - went < 0.5) { went = L; v = 0; phase = 'here'; phaseT = 0; heroSec.classList.add('n-on'); }
       } else {
         phaseT += dt;
-        if (phase === 'here' && phaseT > 4.6) { phase = 'out'; phaseT = 0; story.classList.add('is-out'); heroSec.classList.remove('is-arrived'); }
-        else if (phase === 'out' && phaseT > 0.8) { phase = 'drive'; went = 0; v = 0; shownMph = -1; story.classList.remove('is-out'); }
+        if (phase === 'here') {
+          if (phaseT > 0.7) heroSec.classList.add('is-arrived');    // la lista cambia a «En Trabajo»
+          if (phaseT > 3.9) heroSec.classList.remove('n-on');        // la notificación vuelve a subir
+          if (phaseT > 5.4) { phase = 'out'; phaseT = 0; story.classList.add('is-out'); bubble.classList.add('is-out'); heroSec.classList.remove('is-arrived'); }
+        } else if (phase === 'out' && phaseT > 0.8) {
+          phase = 'drive'; went = 0; v = 0; shownMph = -1; story.classList.remove('is-out'); bubble.classList.remove('is-out');
+        }
       }
       place(now);
       raf2 = requestAnimationFrame(tick);
     }
     function start() { if (reduce || running) return; running = true; last = 0; if (!raf2) raf2 = requestAnimationFrame(tick); }
-    if (reduce) { phase = 'here'; heroSec.classList.add('is-arrived'); } // quieto: Leo ya llegó a Trabajo
+    if (reduce) { phase = 'here'; heroSec.classList.add('is-arrived'); heroSec.classList.add('n-on'); } // quieto: Leo ya llegó
     build();
     var rt = 0;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); }, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { built = ''; build(); bubW = 0; var t0 = mph.textContent; mph.textContent = ''; setLabel(t0); });
-    var heroEl = document.querySelector('.hero');
-    pauseCbs.push(function (el, vis) { if (el !== heroEl) return; if (vis) start(); else running = false; });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (heroEl.getBoundingClientRect().bottom > 0) start(); });
+    window.addEventListener('load', function () { built = ''; build(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { built = ''; build(); var t0 = mph.textContent; mph.textContent = ''; bubW = 0; setLabel(t0); });
+    pauseCbs.push(function (el, vis) { if (el !== heroSec) return; if (vis) start(); else running = false; });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (heroSec.getBoundingClientRect().bottom > 0) start(); });
     if (!hasIO) start();
   }
 })();
