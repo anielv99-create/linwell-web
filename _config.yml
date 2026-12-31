@@ -1,0 +1,25 @@
+# GitHub Pages (Jekyll): archivos de trabajo que se quedan en el repositorio pero NO se publican en getlinwell.com.
+# Las páginas de la web no llevan cabecera de Jekyll, así que se copian tal cual; esto solo decide qué se sube.
+exclude:
+  - tools
+  - prueba-telefono-3d.html
+  - assets/proto3d
+  - assets/img/hand-phone-NOTA.md
+  - assets/img/hand-summary-520.webp
+  - assets/img/hand-summary-800.webp
+  - assets/img/hand-summary-en-520.webp
+  - assets/img/hand-summary-en-800.webp
+  - assets/img/hand-summary-es-520.webp
+  - assets/img/hand-summary-es-800.webp
+  - assets/img/google-play-badge-en.png
+  - assets/img/google-play-badge-es.png
+  - assets/img/map-en-400.webp
+  - assets/img/map-en-800.webp
+  - assets/img/map-es-400.webp
+  - assets/img/map-es-800.webp
+  - assets/img/map2-en-400.webp
+  - assets/img/map2-en-800.webp
+  - assets/img/map2-es-400.webp
+  - assets/img/map2-es-800.webp
+  - assets/img/map3-en-400.webp
+  - assets/img/map3-es-400.webp
