@@ -57,6 +57,7 @@ T = {
          ('Invite them with a code', 'Share your invite code. Each person downloads Linwell (Android or iPhone), creates their account, chooses “Join with a code” and enters it.'),
          ('Approve and choose who sees whom', 'Only approve people you know. Until approved, they can’t see anyone. Then turn on the people each one will see on the map.')],
   codeLbl='Invite code', joinBtn='Join with a code', approve='Approve',
+  famLbl='Family name', famName='The Rivera Family', famBtn='Create family',  # circle-setup.tsx: setup2.familyName, setup.create
   leoPill='Each member', leoH2=('When they ', 'urgently', ' need to reach you'),
   leoP='Your family admin can ring your phone with an alarm when they urgently need to reach you (on Android it rings even on silent).',
   handPill='Driving summary', handH2=('Driving summary for ', 'your ', 'family'),
@@ -129,6 +130,7 @@ T = {
          ('Invítalos con un código', 'Comparte tu código de invitación. Cada persona descarga Linwell (Android o iPhone), crea su cuenta, elige «Unirme con un código» y lo escribe.'),
          ('Aprueba y elige quién ve a quién', 'Solo aprueba a personas que conoces. Hasta que las apruebes no ven a nadie. Después activa a las personas que cada uno podrá ver en el mapa.')],
   codeLbl='Código de invitación', joinBtn='Unirme con un código', approve='Aprobar',
+  famLbl='Nombre de la familia', famName='Familia Rivera', famBtn='Crear familia',  # circle-setup.tsx: setup2.familyName, setup.create
   leoPill='Cada miembro', leoH2=('Cuando necesita localizarte con ', 'urgencia', ''),
   leoP='El administrador puede hacer sonar tu teléfono con una alarma cuando necesita localizarte con urgencia (en Android sonará aunque esté en silencio).',
   handPill='Resumen de manejo', handH2=('Resumen de manejo para ', 'tu ', 'familia'),
@@ -220,6 +222,7 @@ def map_art(t, pre):
     # escritorio (≥1024, tarjeta ancha y baja): Ana y Manuel se separan a los lados y Leo baja un poco (clases dk-*)
     s += f'<path class="mb-only" d="M84 168C104 146 130 132 156 126S204 116 226 112" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
     s += f'<path class="dk-only" d="M44 168C74 144 112 132 146 127S204 122 226 120" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
+    s += f'<path class="mo-only" d="M64 158C88 140 118 134 150 132S204 132 226 132" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'
     s += '<g class="dk-l"><g class="hop">' + pin(px, 1, 78, 134, 60, 4, '#FFFFFF', pre + 'assets/img/av-ana-160.webp') + '</g></g>'
     p, h = pill(px, 268, 238, t['atHome'], GREEN, (5, 9))
     s += '<g class="dk-r"><g class="hop h2">' + pin(px, 2, 268, 166, 60, 4, '#FFFFFF', pre + 'assets/img/av-manuel-160.webp') + p + '</g></g>'
@@ -243,10 +246,10 @@ def sos_art(t, pre):
     CX, CY = 171, 170   # centro de la foto de Manuel: las ondas salen de ahí
     s += f'<circle cx="{CX}" cy="{CY}" r="104" fill="{RED}" fill-opacity=".07"/><circle cx="{CX}" cy="{CY}" r="74" fill="{RED}" fill-opacity=".1"/><circle cx="{CX}" cy="{CY}" r="47" fill="{RED}" fill-opacity=".16"/>'
     s += f'<circle class="wave" cx="{CX}" cy="{CY}" r="104" fill="{RED}"/><circle class="wave w2" cx="{CX}" cy="{CY}" r="104" fill="{RED}"/>'
-    s += '<g class="hop">' + pin(px, 1, CX, CY - 30, 60, 4, RED, pre + 'assets/img/av-manuel-160.webp') + '</g>'
+    s += '<g class="mo-pin"><g class="hop">' + pin(px, 1, CX, CY - 30, 60, 4, RED, pre + 'assets/img/av-manuel-160.webp') + '</g></g>'
     w = 14 * 2 + 14 + tw(t['sosActive'], 13, 0.6)
-    s += (f'<g filter="url(#{px}pill)"><rect x="{CX - w / 2:.1f}" y="236" width="{w:.1f}" height="30" rx="15" fill="{RED}"/></g>'
-          f'<circle cx="{CX - w / 2 + 18:.1f}" cy="251" r="4" fill="#fff"/><text x="{CX - w / 2 + 28:.1f}" y="255.6" font-size="13" font-weight="700" fill="#fff">{esc(t["sosActive"])}</text>')
+    s += (f'<g class="mo-pill"><g filter="url(#{px}pill)"><rect x="{CX - w / 2:.1f}" y="236" width="{w:.1f}" height="30" rx="15" fill="{RED}"/></g>'
+          f'<circle cx="{CX - w / 2 + 18:.1f}" cy="251" r="4" fill="#fff"/><text x="{CX - w / 2 + 28:.1f}" y="255.6" font-size="13" font-weight="700" fill="#fff">{esc(t["sosActive"])}</text></g>')
     s += notice(px, t, RED, SOS_ICON, t['sosN'], t['sosS']) + '</svg>'
     return s
 
@@ -273,14 +276,14 @@ BRIEFCASE = ('<g transform="translate(221 289)" fill="none" stroke="#fff" stroke
 
 def places_art(t, pre):
     px = 'la' + t['lang']
-    extra = (f'<circle class="geo" cx="236" cy="186" r="62" fill="{BLUE}" fill-opacity=".14" stroke="{BLUE}" stroke-width="2.5" stroke-dasharray="6 6"/>'
-             f'<path d="M40 290 C 80 270, 120 250, 147 220 S 172 188, 185 178" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>')
-    s = svg_open(px, t['placeAlt']) + mapbase(px, extra)
+    extra = ('<g class="mo-grp">' + f'<circle class="geo" cx="236" cy="186" r="62" fill="{BLUE}" fill-opacity=".14" stroke="{BLUE}" stroke-width="2.5" stroke-dasharray="6 6"/>'
+             f'<path d="M40 290 C 80 270, 120 250, 147 220 S 172 188, 185 178" stroke="{BLUE}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>' + '</g>')
+    s = svg_open(px, t['placeAlt']) + mapbase(px, extra) + '<g class="mo-grp">'
     # icono de Trabajo en el centro del círculo (y la etiqueta debajo, fuera del círculo)
     s += f'<g filter="url(#{px}pill)"><rect x="218" y="168" width="36" height="36" rx="12" fill="{BLUE}"/></g>' + BRIEFCASE.replace('translate(221 289)', 'translate(227.2 177) scale(.8)')
     p, h = pill(px, 236, 251, t['work'], None, (4, 10), weight=700)
     s += p
-    s += '<g class="walk"><g class="hop">' + pin(px, 1, 181, 106, 52, 4, BLUE, pre + 'assets/img/av-leo-160.webp') + '</g></g>'
+    s += '<g class="walk"><g class="hop">' + pin(px, 1, 181, 106, 52, 4, BLUE, pre + 'assets/img/av-leo-160.webp') + '</g></g></g>'
     s += notice(px, t, BLUE, PIN_ICON, t['placeN'], t['placeS'], 'arrive')
     s += '</svg>'
     return s
@@ -465,7 +468,11 @@ def band(t):
 
 def how(t):
     pre = t['pre']; i = t['ids']
-    v1 = f'<div class="step-viz v1" aria-hidden="true"><img src="{pre}assets/img/logo-64.webp" alt="" width="56" height="56" loading="lazy"><span class="v1-ring"></span></div>'
+    # paso 1: mini pantalla de «crear familia» (antes, el icono de Linwell); el nombre se escribe letra a letra
+    letters = ''.join(f'<i style="--k:{k}">{esc(ch)}</i>' for k, ch in enumerate(t['famName']))
+    v1 = (f'<div class="step-viz v1" aria-hidden="true"><span class="code-l">{esc(t["famLbl"])}</span>'
+          f'<span class="fam-in"><span class="fam-t">{letters}</span><span class="fam-c"></span></span>'
+          f'<span class="join fam-b">{esc(t["famBtn"])}</span></div>')
     v2 = (f'<div class="step-viz v2" aria-hidden="true"><span class="code-l">{esc(t["codeLbl"])}</span>'
           '<span class="code">' + ''.join('<i></i>' for _ in range(8)) + f'</span><span class="join">{esc(t["joinBtn"])}</span></div>')
     v3 = (f'<div class="step-viz v3" aria-hidden="true"><img src="{pre}assets/img/av-manuel-160.webp" alt="" width="40" height="40" loading="lazy">'
